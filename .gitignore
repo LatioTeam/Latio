@@ -12,6 +12,22 @@ dist
 dist-ssr
 *.local
 
+# External library repos (cloned as references, not submodules)
+ffmpeg/
+goldfire/
+greensock/
+juliangarnier/
+lottiefiles/
+motion-canvas/
+motiondivision/
+mrdoob/
+pmndrs/
+remotion-dev/
+rive-app/
+svg/
+vanilagy/
+vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
