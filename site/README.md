@@ -1,45 +1,45 @@
-# LATIO – Website doanh nghiệp (latio.com.vn)
+# LATIO Group – Site tập đoàn (latio.com.vn)
 
-Site tĩnh 5 trang, viết bằng HTML/CSS/JS thuần, không cần build. Chạy được trên Vercel, Netlify, Cloudflare Pages, GitHub Pages hoặc hosting cPanel/Apache.
+Site giới thiệu tập đoàn: hệ sinh thái, pháp nhân, tuyển dụng, hợp tác và nhà đầu tư. Viết bằng HTML/CSS/JS thuần, không cần build.
 
-## Cấu trúc
+## Phân vai tên miền
+
+| Tên miền | Vai trò |
+|---|---|
+| latio.vn | Site bán hàng: dịch vụ, bảng giá, công cụ, blog SEO/GEO |
+| latioacademy.com | Đào tạo: khóa học, học phí, đăng ký |
+| latio.agency | Portfolio hoặc thị trường quốc tế (chốt một vai trò) |
+| **latio.com.vn** | **Site tập đoàn – thư mục này** |
+
+**Quy tắc của site này:** không đăng nội dung dịch vụ, không viết blog SEO, không sao chép nội dung từ latio.vn, không dùng site để đặt backlink về latio.vn. Nút mua dịch vụ hoặc đăng ký học luôn dẫn về latio.vn hoặc latioacademy.com.
+
+## Trang
 
 ```
-site/
-├── index.html         Trang chủ
-├── gioi-thieu.html    Giới thiệu
-├── dich-vu.html       Dịch vụ + quy trình hợp tác
-├── du-an.html         Dự án tiêu biểu
-├── lien-he.html       Liên hệ + form tư vấn + bản đồ
-├── 404.html
-├── css/style.css      Toàn bộ giao diện (biến màu, chữ ở đầu file)
-├── js/main.js         Menu mobile, form liên hệ
-├── assets/img/        Logo, ảnh (WebP đã nén)
-├── vercel.json        URL gọn (/dich-vu), cache, header bảo mật
-├── .htaccess          URL gọn cho hosting Apache/cPanel
-├── robots.txt, sitemap.xml
+index.html        Hệ sinh thái (Agency, Academy, Tech, Event)
+gioi-thieu.html   Về LATIO: hành trình ba vòng, pháp nhân, tin công ty
+tuyen-dung.html   Tuyển dụng
+hop-tac.html      Production house cho agency, đối tác sự kiện, nhà đầu tư
+lien-he.html      Liên hệ (hợp tác, đầu tư, tuyển dụng, báo chí)
+404.html
 ```
 
-## Chạy thử trên máy
+Tài nguyên: `css/style.css` (màu và font ở `:root`), `js/main.js`, `assets/img/`. Cấu hình hosting: `vercel.json`, `.htaccess`. SEO: `robots.txt`, `sitemap.xml`.
+
+## Chạy thử và deploy
 
 ```bash
 cd site && npx serve .
 ```
 
-## Deploy lên Vercel
+- **Vercel:** import repo, chọn **Root Directory** là `site`, Framework là **Other**, rồi gắn tên miền `latio.com.vn`.
+- **cPanel/Apache:** upload toàn bộ nội dung `site/`, kể cả file `.htaccess`, vào `public_html`.
+- **Chưa cần site tập đoàn:** dùng thư mục `redirect-latio-vn/` để chuyển hướng 301 về latio.vn.
 
-1. Import repo trên vercel.com.
-2. Ở mục **Root Directory**, chọn `site`.
-3. Framework Preset: **Other**. Không cần Build Command.
-4. Gắn tên miền `latio.com.vn` trong Settings → Domains.
+## Chỗ cần cập nhật thường xuyên
 
-## Hosting cPanel
-
-Upload toàn bộ nội dung thư mục `site/` (kể cả `.htaccess`) vào `public_html`.
-
-## Chỉnh nội dung
-
-- **Hotline, email, địa chỉ** nằm ở footer, lặp lại trong cả 5 file HTML. Khi đổi thông tin, dùng tìm và thay thế trên toàn thư mục.
-- **Màu và font**: sửa biến trong `:root` ở đầu `css/style.css`.
-- **Dự án**: `du-an.html` đang mô tả các dạng bài toán, chưa có tên khách hàng hay số liệu. Thay bằng case study thật khi khách đồng ý công bố.
-- **Form liên hệ**: hiện mở ứng dụng email với nội dung soạn sẵn gửi tới `latiodigital@gmail.com`. Muốn nhận form trực tiếp (Formspree, Google Sheets, CRM), thêm `action="..." method="POST"` vào thẻ `<form id="contact-form">`, script sẽ tự nhường cho form gửi thật.
+- **Tin công ty:** khối `#tin-tuc` trong `gioi-thieu.html`. Thêm tin mới lên đầu danh sách.
+- **Vị trí tuyển dụng:** khối `.tiles` trong `tuyen-dung.html`.
+- **Hồ sơ năng lực:** hiện gửi theo yêu cầu qua email. Muốn cho tải trực tiếp thì đặt file vào `assets/` và sửa link trong `gioi-thieu.html`.
+- **Email:** đang dùng latiodigital@gmail.com. Khi chuyển sang email theo tên miền (ví dụ hello@latio.com.vn), tìm và thay trên toàn thư mục, kể cả thuộc tính `data-mailto` của form.
+- **Form liên hệ:** mặc định mở ứng dụng email với nội dung soạn sẵn. Để nhận form trực tiếp (Formspree, Google Sheets, CRM), thêm `action="..." method="POST"` vào `<form id="contact-form">`.
