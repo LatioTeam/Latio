@@ -50,4 +50,8 @@ Thông báo website với Bộ Công Thương được làm riêng cho từng t�
 
 1. Đăng nhập online.gov.vn, mở hồ sơ của tên miền latio.com.vn và lấy đường dẫn chi tiết hồ sơ cùng ảnh logo chính thức.
 2. Lưu ảnh logo vào `assets/img/bct-da-thong-bao.png`.
-3. Điền đường dẫn hồ sơ vào biến `BCT_URL` trong script build (hoặc chèn thẻ `<a class="bct" href="..."><img src="/assets/img/bct-da-thong-bao.png" alt="Đã thông báo Bộ Công Thương"></a>` vào đầu khối `.footer-bottom` của cả 6 file HTML).
+3. Điền đường dẫn hồ sơ vào biến `BCT_URL` trong `tools/build_site.py` rồi chạy `python3 tools/build_site.py` (hoặc chèn thẻ `<a class="bct" href="..."><img src="/assets/img/bct-da-thong-bao.png" alt="Đã thông báo Bộ Công Thương"></a>` vào đầu khối `.footer-bottom` của cả 6 file HTML).
+
+## Sửa nội dung
+
+Header, footer và nội dung 6 trang được sinh từ `tools/build_site.py`. Sửa trong file đó rồi chạy `python3 tools/build_site.py`, thông tin chung như hotline sẽ đổi đồng bộ ở mọi trang. Không sửa tay trực tiếp file HTML, vì lần build sau sẽ ghi đè.
