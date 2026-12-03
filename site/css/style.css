@@ -545,3 +545,13 @@ p { margin: 0; }
   .org-units::before, .org-units::after { display: none; }
 }
 @media (max-width: 480px) { .org-units { grid-template-columns: 1fr; } }
+
+/* Con số trong hero */
+.figures-3 { grid-template-columns: repeat(3, 1fr); }
+.hero-figures { margin-top: 2.75rem; max-width: 34rem; }
+.hero-figures dd { font-size: clamp(1.75rem, 3.4vw, 2.4rem); }
+.hero-figures dt { color: rgba(255, 255, 255, 0.82); opacity: 1; }
+@media (max-width: 880px) { .figures-3 { grid-template-columns: repeat(3, 1fr); } }
+
+/* Logo Bộ Công Thương ở footer */
+.bct img { width: 130px; height: auto; }

@@ -43,3 +43,11 @@ cd site && npx serve .
 - **Hồ sơ năng lực:** hiện gửi theo yêu cầu qua email. Muốn cho tải trực tiếp thì đặt file vào `assets/` và sửa link trong `gioi-thieu.html`.
 - **Email:** đang dùng latiodigital@gmail.com. Khi chuyển sang email theo tên miền (ví dụ hello@latio.com.vn), tìm và thay trên toàn thư mục, kể cả thuộc tính `data-mailto` của form.
 - **Form liên hệ:** mặc định mở ứng dụng email với nội dung soạn sẵn. Để nhận form trực tiếp (Formspree, Google Sheets, CRM), thêm `action="..." method="POST"` vào `<form id="contact-form">`.
+
+## Logo "Đã thông báo Bộ Công Thương"
+
+Thông báo website với Bộ Công Thương được làm riêng cho từng tên miền. Logo chỉ hợp lệ khi bấm vào sẽ mở đúng hồ sơ của latio.com.vn trên online.gov.vn.
+
+1. Đăng nhập online.gov.vn, mở hồ sơ của tên miền latio.com.vn và lấy đường dẫn chi tiết hồ sơ cùng ảnh logo chính thức.
+2. Lưu ảnh logo vào `assets/img/bct-da-thong-bao.png`.
+3. Điền đường dẫn hồ sơ vào biến `BCT_URL` trong script build (hoặc chèn thẻ `<a class="bct" href="..."><img src="/assets/img/bct-da-thong-bao.png" alt="Đã thông báo Bộ Công Thương"></a>` vào đầu khối `.footer-bottom` của cả 6 file HTML).
