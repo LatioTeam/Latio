@@ -16,8 +16,8 @@ Site giới thiệu tập đoàn: hệ sinh thái, pháp nhân, tuyển dụng, 
 ## Trang
 
 ```
-index.html        Hệ sinh thái (Agency, Academy, Tech, Event)
-gioi-thieu.html   Về LATIO: hành trình ba vòng, pháp nhân, tin công ty
+index.html        Trang chủ: lĩnh vực, đơn vị thành viên, nền tảng chung, cam kết
+gioi-thieu.html   Về LATIO: hành trình ba vòng, cơ cấu tập đoàn, pháp nhân
 tuyen-dung.html   Tuyển dụng
 hop-tac.html      Production house cho agency, đối tác sự kiện, nhà đầu tư
 lien-he.html      Liên hệ (hợp tác, đầu tư, tuyển dụng, báo chí)
@@ -38,7 +38,7 @@ cd site && npx serve .
 
 ## Chỗ cần cập nhật thường xuyên
 
-- **Tin công ty:** khối `#tin-tuc` trong `gioi-thieu.html`. Thêm tin mới lên đầu danh sách.
+- **Cơ cấu tập đoàn:** khối `#co-cau` trong `gioi-thieu.html`. Cập nhật khi có đơn vị thành viên mới.
 - **Vị trí tuyển dụng:** khối `.tiles` trong `tuyen-dung.html`.
 - **Hồ sơ năng lực:** hiện gửi theo yêu cầu qua email. Muốn cho tải trực tiếp thì đặt file vào `assets/` và sửa link trong `gioi-thieu.html`.
 - **Email:** đang dùng latiodigital@gmail.com. Khi chuyển sang email theo tên miền (ví dụ hello@latio.com.vn), tìm và thay trên toàn thư mục, kể cả thuộc tính `data-mailto` của form.

@@ -514,3 +514,34 @@ p { margin: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Giá trị trên nền tối */
+.values-ink div { border-top-color: rgba(255, 255, 255, 0.18); }
+.values-ink p { color: rgba(255, 255, 255, 0.72); }
+
+/* Sơ đồ cơ cấu tập đoàn */
+.org { display: grid; gap: 1rem; }
+.org strong { display: block; font-size: var(--fs-md); }
+.org span { display: block; margin-top: 0.25rem; font-size: 0.95rem; color: var(--muted); }
+.org-top {
+  justify-self: center;
+  min-width: min(100%, 26rem);
+  padding: 1.25rem 1.75rem;
+  text-align: center;
+  background: var(--cobalt);
+  color: #fff;
+  border-radius: var(--radius-s);
+  position: relative;
+}
+.org-top span { color: rgba(255, 255, 255, 0.82); }
+.org-units { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; position: relative; padding-top: 1.5rem; }
+.org-units::before { content: ""; position: absolute; top: 0; left: 12.5%; right: 12.5%; height: 1.5rem; border: 2px solid var(--ink); border-bottom: 0; }
+.org-units::after { content: ""; position: absolute; top: -1rem; left: 50%; height: 1rem; border-left: 2px solid var(--ink); }
+.org-units > div { padding: 1.25rem; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius-s); text-align: center; }
+.org-base { padding: 1.1rem 1.5rem; text-align: center; background: var(--sun); border-radius: var(--radius-s); }
+.org-base span { color: var(--ink); }
+@media (max-width: 820px) {
+  .org-units { grid-template-columns: 1fr 1fr; padding-top: 0; }
+  .org-units::before, .org-units::after { display: none; }
+}
+@media (max-width: 480px) { .org-units { grid-template-columns: 1fr; } }
