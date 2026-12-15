@@ -55,21 +55,24 @@ Hoặc điền `content-team/templates/brief-san-pham.md` trước rồi chạy 
 | `/san-xuat-hang-ngay [slug]` | Viết + duyệt nội dung cho 3 ngày tới theo lịch |
 | `/bao-cao-hieu-qua tuan\|thang [slug]` | Đo lường, chẩn đoán phễu, tối ưu, cập nhật kế hoạch |
 
-## 3. Vận hành 24/7 (tác vụ theo lịch trên Claude Code cloud)
+## 3. Vận hành định kỳ – chế độ tiết kiệm token (mặc định)
 
-| Ca | Giờ (Việt Nam) | Lệnh |
-|---|---|---|
-| Radar sáng | Hằng ngày 06:47 | `/radar-doi-thu` |
-| Sản xuất | Hằng ngày 07:53 | `/san-xuat-hang-ngay` |
-| Radar tối (bắt trend giờ vàng) | Hằng ngày 19:13 | `/radar-doi-thu` |
-| Báo cáo tuần | Thứ Hai 08:21 | `/bao-cao-hieu-qua tuan` |
-| Báo cáo & rà soát chiến lược tháng | Ngày 1 hằng tháng 09:07 | `/bao-cao-hieu-qua thang` |
+| Ca | Giờ (Việt Nam) | Lệnh | Ghi chú |
+|---|---|---|---|
+| Ca tuần gộp | Thứ Hai 07:53 | `/ca-tuan` | Báo cáo + radar + sản xuất & duyệt nội dung 7 ngày, **1 lần chạy/tuần** |
+| Rà soát tháng | Ngày 1 hằng tháng 09:07 | `/bao-cao-hieu-qua thang` | Cập nhật đối thủ, giá, giai đoạn thâm nhập |
 
-Mỗi lần chạy là một phiên mới, đọc trạng thái từ repo và **commit + push** kết quả, nên đội có "trí nhớ" liên tục qua `content-team/`.
+Vì sao ít tốn token:
+- Gộp các ca vào 1 lần chạy/tuần (thay vì 5 ca/ngày), nên ngữ cảnh chỉ phải nạp một lần.
+- Chuyên viên chạy Sonnet/Haiku, rẻ hơn nhiều so với mô hình chính. Người điều phối chỉ đọc mục `## Bàn giao` (≤ 150 chữ) của mỗi file.
+- Giới hạn độ dài file, số lượt tìm kiếm, số vòng sửa; không làm lại phần đã có (mục 0 – `playbooks/quy-chuan-chung.md`).
+- Khi cần phản ứng nhanh, chạy tay `/radar-doi-thu` hoặc `/san-xuat-hang-ngay`. Các lệnh này vẫn có sẵn nhưng không đặt lịch.
+
+Mỗi lần chạy là một phiên mới, đọc trạng thái từ repo rồi commit + push, nên đội có "trí nhớ" liên tục qua thư mục `content-team/`.
 
 ## 4. Đưa số liệu thật vào để đo lường
 Xuất CSV từ Meta Ads Manager, TikTok Ads, GA4, Shopee… đặt vào `content-team/san-pham/<slug>/so-lieu/` theo tên file chuẩn trong `playbooks/khung-do-luong.md`. Ca báo cáo sẽ tự tính và đề xuất tối ưu. Không có số liệu → báo cáo ghi rõ, không bịa số.
 
 ## 5. Ranh giới an toàn
-- Đội **không tự đăng bài, không tự chạy hay đổi ngân sách quảng cáo**: mọi nội dung ở trạng thái "Đã duyệt" chờ người phụ trách đăng. Có thể nối Planner/Postiz/Meta Ads sau khi giám đốc phê duyệt quy trình.
+- Đội **không tự đăng bài, không tự chạy hay đổi ngân sách quảng cáo**: mọi nội dung ở trạng thái "Đã duyệt" chờ người phụ trách đăng. **Không dùng dịch vụ bên thứ ba**: không kết nối API quảng cáo, công cụ thiết kế, công cụ lên lịch đăng hay CRM. Số liệu do con người xuất CSV đưa vào; đầu ra là file văn bản trong repo.
 - Nội dung ngành nhạy cảm được gắn cờ **[CẦN PHÁP CHẾ DUYỆT]**.

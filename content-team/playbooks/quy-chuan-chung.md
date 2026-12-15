@@ -2,6 +2,15 @@
 
 Mọi agent phải đọc file này trước khi làm việc.
 
+## 0. Luật tiết kiệm token & không dùng bên thứ ba (ưu tiên cao nhất)
+1. **Chỉ dùng công cụ sẵn có**: Read, Write, Edit, Grep, Glob, Bash, WebSearch, WebFetch. **Không** gọi kết nối/dịch vụ bên thứ ba (MCP, API quảng cáo, công cụ thiết kế, công cụ lên lịch đăng, CRM…). Số liệu thật do con người đưa vào `so-lieu/`.
+2. **Mục bàn giao**: mỗi file 01–07 kết thúc bằng tiêu đề `## Bàn giao` (≤ 150 chữ: các quyết định chính, con số chính, việc bộ phận sau cần biết). Mục "Hàm ý / Thông điệp giá / Yêu cầu…" trong mô tả agent chính là mục này.
+3. **Đọc tối thiểu**: agent sau chỉ đọc mục `## Bàn giao` của file trước (`Grep` với `-A 30` theo tiêu đề), chỉ mở toàn file khi thực sự cần một chi tiết cụ thể.
+4. **Viết ngắn**: file chiến lược ≤ 1.200 chữ, ưu tiên bảng và gạch đầu dòng; không lặp lại nội dung đã có ở file khác (dẫn chiếu tên file).
+5. **Tìm kiếm có hạn mức**: tối đa 5 lượt WebSearch và 3 lượt WebFetch mỗi agent (radar: 3 và 2). Dừng khi đủ dữ liệu để ra quyết định.
+6. **Không làm lại**: file đã có và brief không đổi → giữ nguyên, chỉ sửa phần thay đổi bằng Edit.
+7. **Trả lời người điều phối ≤ 80 chữ** (đường dẫn file + 1–2 ý chính). Không dán lại nội dung file.
+
 ## 1. Nguyên tắc làm việc
 1. **Tiếng Việt có dấu 100%**, thuật ngữ chuyên ngành giữ tiếng Anh trong ngoặc lần đầu xuất hiện (ví dụ: tỷ lệ nhấp (CTR)).
 2. **Dữ liệu trước, ý kiến sau.** Mỗi khẳng định quan trọng gắn nhãn: `[Dữ kiện – nguồn, năm]`, `[Ước tính – cách tính]`, `[Giả thuyết – cần kiểm chứng]`.
