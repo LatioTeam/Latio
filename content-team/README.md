@@ -1,6 +1,6 @@
 # Đội Agent Content Marketing 24/7 – LATIO Agency
 
-Đội gồm **1 Trưởng phòng điều phối + 10 chuyên viên AI** có thể làm chiến dịch cho **bất kỳ sản phẩm nào**: từ nghiên cứu đến chiến lược, kế hoạch, nội dung sẵn đăng, rồi đo lường và tối ưu liên tục.
+Đội gồm **1 Trưởng phòng điều phối + 11 chuyên viên AI** có thể làm chiến dịch cho **bất kỳ sản phẩm nào**: từ nghiên cứu đến chiến lược, kế hoạch, nội dung sẵn đăng, rồi đo lường và tối ưu liên tục.
 
 ## 1. Sơ đồ tổ chức
 
@@ -18,7 +18,7 @@
           ┌───────────────────────┴───────────────────────┐
    ke-hoach-noi-dung (06 + CSV)               do-luong-hieu-qua (07 + KPI)
           │                                               ▲
-   san-xuat-noi-dung ──► thiet-ke (PNG) ──► kiem-duyet-chat-luong │ số liệu thật
+   san-xuat-noi-dung ──► thiet-ke (ảnh) + san-xuat-reels (MP4) ──► kiem-duyet-chat-luong │ số liệu thật
           │                                               │
           └──────────── đăng bài / chạy quảng cáo ─────────┘
 ```
@@ -33,6 +33,7 @@
 | `ke-hoach-noi-dung` | Lịch 90 ngày, lịch chi tiết 30 ngày, sản xuất, ngân sách | `06-ke-hoach-noi-dung.md`, `lich-noi-dung.csv` |
 | `san-xuat-noi-dung` | Bài đăng, kịch bản video, carousel, quảng cáo A/B, blog SEO, email, livestream | `noi-dung/` |
 | `thiet-ke` | Dựng PNG từ mẫu (carousel, quote, ưu đãi, số liệu, thumbnail, story); brief + prompt cho ảnh chụp/video | `noi-dung/thiet-ke/` |
+| `san-xuat-reels` | Dựng video MP4 chữ chuyển động 1080×1920 + ảnh bìa + phụ đề .srt; shot list cho video quay thật | `noi-dung/reels/` |
 | `do-luong-hieu-qua` | North Star, cây KPI, tính ngược phễu, tracking, báo cáo & tối ưu | `07-khung-do-luong.md`, `bang-kpi.csv`, `bao-cao/` |
 | `kiem-duyet-chat-luong` | Chấm điểm, pháp lý quảng cáo VN, chính sách nền tảng, bản sửa | `kiem-duyet/` |
 
@@ -80,6 +81,12 @@ Mỗi lần chạy là một phiên mới, đọc trạng thái từ repo rồi 
 - Thêm mẫu mới: tạo file HTML trong `content-team/thiet-ke/mau/` theo cùng cấu trúc (dòng chú thích kích thước + trường ở đầu file).
 - Ảnh chụp, video, ảnh có người hoặc sản phẩm thật: agent viết brief + prompt, **designer người** thực hiện.
 - Máy chạy cần Node.js và Playwright (Chromium). Trên phiên Claude Code cloud đã có sẵn.
+
+### Video ngắn (Reels/TikTok/Shorts)
+- Agent `san-xuat-reels` viết JSON cảnh; `content-team/reels/render-reels.cjs` dựng MP4 trên máy bằng Chromium + ffmpeg (video 15 giây ≈ 30 giây dựng, ~1,5 MB).
+- Thử: `node content-team/reels/render-reels.cjs content-team/reels/vi-du/dac-ta.json`.
+- Video xuất ra **câm**: thêm nhạc xu hướng ngay trong TikTok/Instagram khi đăng (vừa có bản quyền, vừa được nền tảng ưu tiên phân phối).
+- Video quay người/sản phẩm thật: agent viết shot list + hướng dẫn dựng + phụ đề cho người quay dựng.
 
 ## 5. Đưa số liệu thật vào để đo lường
 Xuất CSV từ Meta Ads Manager, TikTok Ads, GA4, Shopee… đặt vào `content-team/san-pham/<slug>/so-lieu/` theo tên file chuẩn trong `playbooks/khung-do-luong.md`. Ca báo cáo sẽ tự tính và đề xuất tối ưu. Không có số liệu → báo cáo ghi rõ, không bịa số.

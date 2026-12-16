@@ -55,7 +55,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 <div class="hdr">
   <div>
     <h1>Đội Agent Content Marketing · LATIO <span class="badge-sim" id="mode">Đang xem: lần chạy thật gần nhất</span></h1>
-    <div class="sub">1 Trưởng phòng + 10 chuyên viên AI · chế độ tiết kiệm token · không dùng dịch vụ bên thứ ba</div>
+    <div class="sub">1 Trưởng phòng + 11 chuyên viên AI · chế độ tiết kiệm token · không dùng dịch vụ bên thứ ba</div>
   </div>
   <div class="btns">
     <button class="pri" id="b1">▶ Mô phỏng /content-team (khởi tạo sản phẩm)</button>
@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
 </div>
 
 <div class="kpis">
-  <div class="kpi"><b id="k1">3/11</b><span>Agent tham gia</span></div>
+  <div class="kpi"><b id="k1">3/12</b><span>Agent tham gia</span></div>
   <div class="kpi"><b id="k2">~108K</b><span>Token chuyên viên đã dùng</span></div>
   <div class="kpi"><b id="k3">3</b><span>Ảnh đã dựng</span></div>
   <div class="kpi"><b id="k4">4</b><span>Nội dung sẵn đăng</span></div>
@@ -91,7 +91,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;p
     <h2>Lịch vận hành định kỳ (đề xuất – chưa bật)</h2>
     <table class="sched">
       <tr><th>Ca</th><th>Giờ (VN)</th><th>Lệnh</th><th>Agent tham gia</th></tr>
-      <tr><td>Ca tuần gộp</td><td>Thứ Hai 07:53</td><td><code>/ca-tuan</code></td><td>Đo lường → Radar đối thủ → Viết → Thiết kế → Kiểm duyệt</td></tr>
+      <tr><td>Ca tuần gộp</td><td>Thứ Hai 07:53</td><td><code>/ca-tuan</code></td><td>Đo lường → Radar đối thủ → Viết → Thiết kế + Reels → Kiểm duyệt</td></tr>
       <tr><td>Rà soát tháng</td><td>Ngày 1, 09:07</td><td><code>/bao-cao-hieu-qua thang</code></td><td>Đo lường, Đối thủ, Giá, Kế hoạch</td></tr>
       <tr><td>Khi cần (chạy tay)</td><td>—</td><td><code>/radar-doi-thu</code> · <code>/san-xuat-hang-ngay</code></td><td>Theo yêu cầu</td></tr>
     </table>
@@ -116,6 +116,7 @@ const AG=[
  {id:'dl',ic:'📊',nm:'Đo lường hiệu quả',m:'haiku',f:'07 + bang-kpi.csv'},
  {id:'sx',ic:'✍️',nm:'Sản xuất nội dung',m:'sonnet',f:'noi-dung/'},
  {id:'tk',ic:'🎨',nm:'Thiết kế',m:'haiku',f:'noi-dung/thiet-ke/'},
+ {id:'rl',ic:'🎬',nm:'Sản xuất Reels',m:'haiku',f:'noi-dung/reels/'},
  {id:'qa',ic:'🛡️',nm:'Kiểm duyệt chất lượng',m:'haiku',f:'kiem-duyet/'},
 ];
 const $=s=>document.querySelector(s), st={};
@@ -130,7 +131,7 @@ function setA(id,state,task,tok,pct){const c=$('#c-'+id);c.className='card '+(st
  if(pct!=null)$('#p-'+id).style.width=pct+'%';}
 function log(t,cls=''){const d=new Date(),l=$('#log');l.insertAdjacentHTML('afterbegin',`<div><time>${d.toLocaleTimeString('vi-VN')}</time><span class="${cls}">${t}</span></div>`)}
 function phases(list,cur){$('#phases').innerHTML=list.map((p,i)=>`<span class="ph ${i<cur?'done':i===cur?'run':''}">${i+1}. ${p}</span>`).join('')}
-function totals(){const s=Object.values(st).reduce((a,b)=>a+b,0);$('#k2').textContent='~'+Math.round(s/1000)+'K';$('#k1').textContent=Object.keys(st).filter(k=>st[k]>0).length+'/11'}
+function totals(){const s=Object.values(st).reduce((a,b)=>a+b,0);$('#k2').textContent='~'+Math.round(s/1000)+'K';$('#k1').textContent=Object.keys(st).filter(k=>st[k]>0).length+'/12'}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let busy=false;
 async function runSteps(name,PH,steps,final){
@@ -149,21 +150,21 @@ async function runSteps(name,PH,steps,final){
  phases(PH,PH.length);$('#leadtask').textContent='Tổng hợp xong · commit + push';final();log('Hoàn tất. Commit + push lên nhánh làm việc.','o');
  document.querySelectorAll('button').forEach(b=>b.disabled=false);busy=false;}
 
-$('#b1').onclick=()=>runSteps('/content-team',['Thấu hiểu','Chiến lược KD','Chiến lược ND','Kế hoạch & KPI','Sản xuất','Thiết kế','Kiểm duyệt'],[
+$('#b1').onclick=()=>runSteps('/content-team',['Thấu hiểu','Chiến lược KD','Chiến lược ND','Kế hoạch & KPI','Sản xuất','Thiết kế + Reels','Kiểm duyệt'],[
  [['nc','TAM/SAM/SOM, 3 persona, insight',38000,'01 xong – 3 persona, 4 insight'],['dt','5 đối thủ, Ad Library, khoảng trống',41000,'02 xong – 3 khoảng trống thị trường']],
  [['gia','Giá sàn/trần, gói 3 bậc, hòa vốn',30000,'03 xong – đề xuất 3 gói giá'],['tn','Beachhead, kênh, lộ trình 90 ngày',33000,'04 xong – lộ trình 3 giai đoạn']],
  [['cl','Big Idea, message house, 5 trụ cột',36000,'05 xong – chọn Big Idea phương án B']],
  [['kh','Lịch 90 ngày + 30 ngày chi tiết',18000,'06 + CSV 30 ngày'],['dl','North Star, cây KPI, UTM',16000,'07 + bảng KPI']],
  [['sx','7 bài tuần 1 + 9 mẫu quảng cáo',42000,'16 nội dung sẵn đăng']],
- [['tk','Hồ sơ thương hiệu + dựng ảnh',14000,'12 ảnh, 1 lần rút gọn chữ','⚠ Thiết kế: 1 ảnh tràn chữ → đã rút gọn và dựng lại']],
+ [['tk','Hồ sơ thương hiệu + dựng ảnh',14000,'12 ảnh, 1 lần rút gọn chữ','⚠ Thiết kế: 1 ảnh tràn chữ → đã rút gọn và dựng lại'],['rl','Dựng 3 Reels chữ + 1 shot list',12000,'3 MP4 (52 giây) + bìa + .srt']],
  [['qa','Chấm điểm, pháp lý, chính sách',15000,'DUYỆT 14/16 · 2 bài sửa nhỏ']],
 ],()=>{$('#k3').textContent='12';$('#k4').textContent='16';$('#k5').textContent='87/100'});
 
-$('#b2').onclick=()=>runSteps('/ca-tuan',['Đo lường','Radar','Sản xuất','Thiết kế','Kiểm duyệt'],[
+$('#b2').onclick=()=>runSteps('/ca-tuan',['Đo lường','Radar','Sản xuất','Thiết kế + Reels','Kiểm duyệt'],[
  [['dl','Đọc so-lieu/, so với mục tiêu',12000,'Báo cáo tuần – 5 hành động tối ưu','⚠ Đo lường: CTR quảng cáo A2 < 0,8% → đề xuất thay hook']],
  [['dt','Radar: thay đổi đối thủ + xu hướng',14000,'2 thay đổi đối thủ, 3 xu hướng']],
  [['sx','File gộp tuần – 7 ngày tới',30000,'tuan-NN.md: 9 nội dung']],
- [['tk','Dựng ảnh cho carousel/ưu đãi',9000,'8 ảnh']],
+ [['tk','Dựng ảnh cho carousel/ưu đãi',9000,'8 ảnh'],['rl','Dựng Reels tuần',8000,'2 MP4 + 1 shot list']],
  [['qa','Duyệt một lượt file gộp',11000,'DUYỆT 9/9']],
 ],()=>{$('#k3').textContent='8';$('#k4').textContent='9';$('#k5').textContent='90/100'});
 

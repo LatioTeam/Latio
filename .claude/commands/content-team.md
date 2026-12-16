@@ -26,6 +26,7 @@ Sản phẩm / yêu cầu: **$ARGUMENTS**
 | 4 – Kế hoạch & đo lường (song song) | `ke-hoach-noi-dung`, `do-luong-hieu-qua` (chế độ 1) | 06, 07, CSV |
 | 5 – Sản xuất | `san-xuat-noi-dung`: viết trọn nội dung **tuần 1** theo lịch + bộ 10 mẫu quảng cáo (≥3 biến thể/angle cho 3 angle mạnh nhất) | `noi-dung/` |
 | 5b – Thiết kế | `thiet-ke`: tạo hồ sơ thương hiệu (1 lần), dựng PNG cho nội dung tuần 1, brief + prompt cho ảnh chụp/video | `noi-dung/thiet-ke/` |
+| 5c – Reels (song song 5b) | `san-xuat-reels`: dựng MP4 cho video ngắn dạng chữ tuần 1, shot list cho video quay thật | `noi-dung/reels/` |
 | 6 – Kiểm duyệt | `kiem-duyet-chat-luong` cho file 05 và toàn bộ nội dung tuần 1 | `kiem-duyet/` |
 | 7 – Sửa | Nội dung "SỬA LẠI" → gửi lại `san-xuat-noi-dung` kèm báo cáo QA (tối đa 2 vòng) | |
 

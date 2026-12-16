@@ -1,0 +1,16 @@
+{
+  "thuong_hieu": "latio",
+  "thu_muc_ra": "content-team/reels/vi-du/xuat",
+  "reels": [
+    {
+      "ten": "RL-vi-du",
+      "canh": [
+        { "loai": "hook", "chu": "Quảng cáo chạy đều mà **không ra đơn**?", "giay": 3 },
+        { "loai": "y", "so": "1", "chu": "Hook 3 giây đầu quá yếu", "phu": "Người xem lướt qua trước khi hiểu bạn bán gì.", "giay": 3.5 },
+        { "loai": "y", "so": "2", "chu": "Sai tệp khách hàng", "phu": "Nhắm quá rộng, tiền rơi vào người không mua.", "giay": 3.5 },
+        { "loai": "so", "so": "-41%", "chu": "Chi phí mỗi đơn sau khi tối ưu (minh họa)", "giay": 3 },
+        { "loai": "cta", "chu": "Muốn LATIO **audit miễn phí**?", "nut": "Nhắn tin ngay", "giay": 3 }
+      ]
+    }
+  ]
+}
