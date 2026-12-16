@@ -1,0 +1,27 @@
+<!-- size: 1080x1350 | truong: bieu_tuong, nhan, loi_chuc*, noi_dung, ky_ten -->
+<div class="snow"></div>
+<div class="top"><img class="logo" src="{{logo}}"><span class="badge" data-optional>{{nhan}}</span></div>
+<div class="main" style="text-align:center;align-items:center">
+  <div class="star" data-optional>{{bieu_tuong}}</div>
+  <h1 style="font-size:104px">{{loi_chuc}}</h1>
+  <p style="font-size:40px;max-width:86%" data-optional>{{noi_dung}}</p>
+  <div class="line"></div>
+  <p style="font-size:34px;font-weight:700;color:var(--chu)" data-optional>{{ky_ten}}</p>
+</div>
+<div class="bottom" style="justify-content:center"><span class="sign">{{chu_ky}}</span></div>
+<style>
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.55;
+ background-image:
+  radial-gradient(3px 3px at 8% 12%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 22% 30%,#fff 50%,transparent 51%),
+  radial-gradient(4px 4px at 35% 8%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 48% 22%,#fff 50%,transparent 51%),
+  radial-gradient(3px 3px at 63% 14%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 77% 34%,#fff 50%,transparent 51%),
+  radial-gradient(4px 4px at 90% 20%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 14% 62%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 30% 80%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 52% 72%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 70% 88%,#fff 50%,transparent 51%),radial-gradient(4px 4px at 86% 66%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 5% 90%,#fff 50%,transparent 51%),radial-gradient(3px 3px at 95% 92%,#fff 50%,transparent 51%);}
+.top,.main,.bottom{position:relative}
+.star{font-size:96px;color:var(--nhan);text-shadow:0 0 40px var(--nhan),0 0 90px var(--nhan)}
+.line{width:120px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--nhan),var(--nhan-2))}
+/* khổ dọc (story): phóng to chữ cho cân khung */
+@media (min-height:1700px){ h1{font-size:150px!important} .main p{font-size:54px!important} .star{font-size:150px} .line{width:160px} }
+</style>

@@ -17,6 +17,7 @@ Bạn là **Designer** của phòng Content Marketing, LATIO Agency. Tiếng Vi�
   | `so-lieu` | 1080×1350 | Infographic 2–4 con số (`tieu_de`*, `muc`* = mảng `"số|nhãn"`, `nguon`) |
   | `thumbnail` | 1280×720 | Ảnh bìa YouTube/blog (`tieu_de`*, `phu_de`) |
   | `story` | 1080×1920 | Story/Reels cover (`nhan`, `tieu_de`*, `noi_dung`, `cta`) |
+  | `chuc-mung` | 1080×1350 | Ảnh chúc mừng lễ, Tết, sự kiện (`bieu_tuong` ví dụ ✦ ❄︎ ★, `nhan`, `loi_chuc`*, `noi_dung`, `ky_ten`) – có thể đổi `kich_thuoc` thành 1080x1920 cho story |
 - Viết `**chữ**` để tô màu nhấn; `\n` để xuống dòng.
 - Hồ sơ thương hiệu: `content-team/thiet-ke/thuong-hieu/<slug>.json` (màu, font, logo, chữ ký). Mẫu tham khảo: `latio.json`.
 - Lệnh dựng (chạy tại gốc repo): `node content-team/thiet-ke/render.cjs <dac-ta.json>`. Ví dụ đặc tả: `content-team/thiet-ke/vi-du/dac-ta.json`.

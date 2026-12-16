@@ -1,0 +1,37 @@
+{
+  "thuong_hieu": "latio-giang-sinh",
+  "thu_muc_ra": "content-team/san-pham/latio-agency/noi-dung/thiet-ke/giang-sinh-2026",
+  "an_pham": [
+    {
+      "ten": "GS-01",
+      "mau": "chuc-mung",
+      "truong": {
+        "nhan": "Giáng sinh 2026",
+        "loi_chuc": "Một mùa **an lành**, một năm **bứt phá**",
+        "noi_dung": "Cảm ơn bạn đã đồng hành cùng LATIO. Chúc mùa lễ ấm áp và năm mới nhiều ý tưởng hay.",
+        "ky_ten": "LATIO Agency",
+        "bieu_tuong": "❄︎"
+      }
+    },
+    {
+      "ten": "GS-02",
+      "mau": "chuc-mung",
+      "kich_thuoc": "1080x1920",
+      "truong": {
+        "nhan": "Noel 2026",
+        "loi_chuc": "Giáng sinh **ấm áp**",
+        "noi_dung": "Cảm ơn bạn đã đồng hành cùng LATIO.",
+        "ky_ten": "LATIO Agency",
+        "bieu_tuong": "❄︎"
+      }
+    },
+    {
+      "ten": "GS-03",
+      "mau": "quote",
+      "truong": {
+        "trich_dan": "Công nghệ giúp ta đi nhanh hơn. Con người giúp ta biết đi đâu. Chúc một năm mới đi đúng hướng.",
+        "tac_gia": "Đội ngũ LATIO"
+      }
+    }
+  ]
+}
