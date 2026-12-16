@@ -36,6 +36,7 @@ content-team/san-pham/<slug>/
 ├── noi-dung/                    # nội dung sẵn đăng
 │   ├── thiet-ke/                # đặc tả JSON, ảnh, brief ảnh chụp
 │   └── reels/                   # đặc tả JSON, MP4, ảnh bìa, .srt, shot list
+├── tu-lieu/                     # ảnh/logo của khách + danh-muc.md (agent chỉ đọc danh mục)
 ├── kiem-duyet/                  # báo cáo QA
 ├── so-lieu/                     # CSV số liệu thật (người dùng đưa vào)
 └── bao-cao/                     # báo cáo tuần/tháng
