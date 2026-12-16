@@ -1,6 +1,6 @@
 # Đội Agent Content Marketing 24/7 – LATIO Agency
 
-Đội gồm **1 Trưởng phòng điều phối + 9 chuyên viên AI** có thể làm chiến dịch cho **bất kỳ sản phẩm nào**: từ nghiên cứu đến chiến lược, kế hoạch, nội dung sẵn đăng, rồi đo lường và tối ưu liên tục.
+Đội gồm **1 Trưởng phòng điều phối + 10 chuyên viên AI** có thể làm chiến dịch cho **bất kỳ sản phẩm nào**: từ nghiên cứu đến chiến lược, kế hoạch, nội dung sẵn đăng, rồi đo lường và tối ưu liên tục.
 
 ## 1. Sơ đồ tổ chức
 
@@ -18,7 +18,7 @@
           ┌───────────────────────┴───────────────────────┐
    ke-hoach-noi-dung (06 + CSV)               do-luong-hieu-qua (07 + KPI)
           │                                               ▲
-   san-xuat-noi-dung (noi-dung/) ──► kiem-duyet-chat-luong │ số liệu thật
+   san-xuat-noi-dung ──► thiet-ke (PNG) ──► kiem-duyet-chat-luong │ số liệu thật
           │                                               │
           └──────────── đăng bài / chạy quảng cáo ─────────┘
 ```
@@ -32,6 +32,7 @@
 | `chien-luoc-noi-dung` | Big Idea, message house, tông giọng, trụ cột, phễu, ad angles, SEO | `05-chien-luoc-noi-dung.md` |
 | `ke-hoach-noi-dung` | Lịch 90 ngày, lịch chi tiết 30 ngày, sản xuất, ngân sách | `06-ke-hoach-noi-dung.md`, `lich-noi-dung.csv` |
 | `san-xuat-noi-dung` | Bài đăng, kịch bản video, carousel, quảng cáo A/B, blog SEO, email, livestream | `noi-dung/` |
+| `thiet-ke` | Dựng PNG từ mẫu (carousel, quote, ưu đãi, số liệu, thumbnail, story); brief + prompt cho ảnh chụp/video | `noi-dung/thiet-ke/` |
 | `do-luong-hieu-qua` | North Star, cây KPI, tính ngược phễu, tracking, báo cáo & tối ưu | `07-khung-do-luong.md`, `bang-kpi.csv`, `bao-cao/` |
 | `kiem-duyet-chat-luong` | Chấm điểm, pháp lý quảng cáo VN, chính sách nền tảng, bản sửa | `kiem-duyet/` |
 
@@ -70,9 +71,17 @@ Vì sao ít tốn token:
 
 Mỗi lần chạy là một phiên mới, đọc trạng thái từ repo rồi commit + push, nên đội có "trí nhớ" liên tục qua thư mục `content-team/`.
 
-## 4. Đưa số liệu thật vào để đo lường
+## 4. Thiết kế không cần bên thứ ba
+- Agent `thiet-ke` chỉ viết file JSON ngắn; script `content-team/thiet-ke/render.cjs` dựng ảnh JPG (hoặc PNG) bằng trình duyệt trên máy (Playwright), nên rất ít token.
+- Thử ngay: `node content-team/thiet-ke/render.cjs content-team/thiet-ke/vi-du/dac-ta.json` → ảnh mẫu trong `content-team/thiet-ke/vi-du/xuat/`.
+- Mỗi khách hàng một hồ sơ màu/font/logo: `content-team/thiet-ke/thuong-hieu/<slug>.json`.
+- Thêm mẫu mới: tạo file HTML trong `content-team/thiet-ke/mau/` theo cùng cấu trúc (dòng chú thích kích thước + trường ở đầu file).
+- Ảnh chụp, video, ảnh có người hoặc sản phẩm thật: agent viết brief + prompt, **designer người** thực hiện.
+- Máy chạy cần Node.js và Playwright (Chromium). Trên phiên Claude Code cloud đã có sẵn.
+
+## 5. Đưa số liệu thật vào để đo lường
 Xuất CSV từ Meta Ads Manager, TikTok Ads, GA4, Shopee… đặt vào `content-team/san-pham/<slug>/so-lieu/` theo tên file chuẩn trong `playbooks/khung-do-luong.md`. Ca báo cáo sẽ tự tính và đề xuất tối ưu. Không có số liệu → báo cáo ghi rõ, không bịa số.
 
-## 5. Ranh giới an toàn
+## 6. Ranh giới an toàn
 - Đội **không tự đăng bài, không tự chạy hay đổi ngân sách quảng cáo**: mọi nội dung ở trạng thái "Đã duyệt" chờ người phụ trách đăng. **Không dùng dịch vụ bên thứ ba**: không kết nối API quảng cáo, công cụ thiết kế, công cụ lên lịch đăng hay CRM. Số liệu do con người xuất CSV đưa vào; đầu ra là file văn bản trong repo.
 - Nội dung ngành nhạy cảm được gắn cờ **[CẦN PHÁP CHẾ DUYỆT]**.

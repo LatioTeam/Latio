@@ -1,0 +1,13 @@
+<!-- size: 1080x1350 | truong: tieu_de*, muc* (mảng "số|nhãn", 2-4 mục), nguon -->
+<div class="top"><img class="logo" src="{{logo}}"></div>
+<div class="main">
+  <h1 style="font-size:72px">{{tieu_de}}</h1>
+  <div class="stats">{{muc}}</div>
+</div>
+<div class="bottom"><span class="sign" data-optional>Nguồn: {{nguon}}</span><span class="sign">{{chu_ky}}</span></div>
+<style>
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.stats .it{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:36px}
+.stats b{display:block;font-size:92px;font-weight:800;color:var(--nhan);letter-spacing:-.03em;line-height:1}
+.stats span{display:block;margin-top:14px;font-size:32px;color:var(--chu-phu);line-height:1.35}
+</style>

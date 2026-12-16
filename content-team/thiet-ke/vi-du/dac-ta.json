@@ -1,0 +1,62 @@
+{
+  "thuong_hieu": "latio",
+  "thu_muc_ra": "content-team/thiet-ke/vi-du/xuat",
+  "an_pham": [
+    {
+      "ten": "carousel-1",
+      "mau": "carousel",
+      "truong": {
+        "so_trang": "1/5",
+        "tieu_de": "5 lý do quảng cáo của bạn **đốt tiền** mà không ra đơn",
+        "noi_dung": "Lướt để kiểm tra chiến dịch của bạn đang mắc lỗi nào →"
+      }
+    },
+    {
+      "ten": "quote-1",
+      "mau": "quote",
+      "truong": {
+        "trich_dan": "Nội dung tốt không phải nội dung đẹp, mà là nội dung **bán được hàng**.",
+        "tac_gia": "LATIO Agency"
+      }
+    },
+    {
+      "ten": "uu-dai-1",
+      "mau": "uu-dai",
+      "truong": {
+        "nhan": "Ưu đãi 12.12",
+        "tieu_de": "Gói AI Marketing trọn gói 3 tháng",
+        "gia_moi": "29.900.000đ",
+        "gia_cu": "39.900.000đ",
+        "han": "Chỉ áp dụng đến 31/12 cho 10 doanh nghiệp đầu tiên",
+        "cta": "Đăng ký ngay"
+      }
+    },
+    {
+      "ten": "so-lieu-1",
+      "mau": "so-lieu",
+      "truong": {
+        "tieu_de": "Kết quả sau **90 ngày** cùng LATIO (minh họa)",
+        "muc": ["3,2x|ROAS trung bình", "-41%|Chi phí mỗi đơn", "12.000+|Lead mới", "68%|Nội dung do AI hỗ trợ"],
+        "nguon": "số liệu minh họa"
+      }
+    },
+    {
+      "ten": "thumbnail-1",
+      "mau": "thumbnail",
+      "truong": {
+        "tieu_de": "Làm content **24/7** với đội agent AI",
+        "phu_de": "Quy trình thực chiến của LATIO"
+      }
+    },
+    {
+      "ten": "story-1",
+      "mau": "story",
+      "truong": {
+        "nhan": "Mới",
+        "tieu_de": "Audit marketing **miễn phí** trong 48 giờ",
+        "noi_dung": "Nhận báo cáo điểm nghẽn phễu và 5 việc nên làm ngay.",
+        "cta": "Nhắn tin LATIO"
+      }
+    }
+  ]
+}

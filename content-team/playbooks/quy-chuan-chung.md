@@ -34,6 +34,7 @@ content-team/san-pham/<slug>/
 ├── lich-noi-dung.csv
 ├── bang-kpi.csv
 ├── noi-dung/                    # nội dung sẵn đăng
+│   └── thiet-ke/                # đặc tả JSON, ảnh PNG, brief ảnh chụp/video
 ├── kiem-duyet/                  # báo cáo QA
 ├── so-lieu/                     # CSV số liệu thật (người dùng đưa vào)
 └── bao-cao/                     # báo cáo tuần/tháng
