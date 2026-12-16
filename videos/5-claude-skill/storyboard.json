@@ -1,0 +1,12 @@
+[
+ {"id":"hook","voice":"Cài Claude mà chưa cài skill, là bạn đang bỏ phí phần lớn sức mạnh của nó.","on_screen":"5 CLAUDE SKILL|bắt buộc phải cài","visual":"Thẻ số 5 trắng bật vào, chữ vàng khổng lồ trượt lên, chữ đỏ đóng dấu","sfx":"whoosh"},
+ {"id":"intro","voice":"Đây là năm skill đội LATIO dùng mỗi ngày. Xem đến cuối, có một bí mật.","on_screen":"LATIO dùng mỗi ngày|+1 BÍ MẬT","visual":"Năm ô số xếp hàng bật lần lượt, ổ khóa rung","sfx":"pop"},
+ {"id":"s1","voice":"Số một: Marketing Skills của Corey Haines. Hơn năm mươi skill trong một lần cài, từ copywriting, SEO đến tối ưu chuyển đổi.","on_screen":"MARKETING SKILLS|50+ skill · 1 lần cài","visual":"Số 1 khổng lồ, bộ đếm chạy 0 đến 50+, ba nhãn trượt vào","sfx":"whoosh"},
+ {"id":"s2","voice":"Số hai: Frontend Design của Anthropic. Landing page Claude dựng ra hết kiểu na ná AI, mà có gu thiết kế thật sự.","on_screen":"FRONTEND DESIGN|hết kiểu na ná AI","visual":"Khung web xám nhạt bị gạch, khung web mới có màu bật lên","sfx":"whoosh"},
+ {"id":"s3","voice":"Số ba: bộ tài liệu văn phòng của Anthropic. Claude xuất thẳng file PowerPoint, Word, Excel. Proposal, báo cáo khách hàng, xong trong vài phút.","on_screen":"PPTX · DOCX · XLSX|proposal trong vài phút","visual":"Ba thẻ file màu cam, xanh dương, xanh lá rơi xuống xếp chồng","sfx":"whoosh"},
+ {"id":"s4","voice":"Số bốn: Remotion. Claude viết code để dựng video, có chữ động, có nhạc, có giọng đọc.","on_screen":"REMOTION|code thành video","visual":"Dòng code gõ chữ, khung video có nút play phóng to","sfx":"whoosh"},
+ {"id":"s5","voice":"Số năm: Skill Creator. Bạn kể quy trình làm việc của mình, Claude đóng gói nó thành một skill riêng, dùng lại mãi mãi.","on_screen":"SKILL CREATOR|quy trình thành skill","visual":"Ba bước quy trình đi vào chiếc hộp, hộp đóng nắp, hiện nhãn SKILL","sfx":"whoosh"},
+ {"id":"secret","voice":"Và đây là bí mật: video bạn đang xem được dựng hoàn toàn bằng Claude, với một skill do LATIO tự viết. Chi phí gần như bằng không.","on_screen":"VIDEO NÀY|dựng 100% bằng Claude","visual":"Ổ khóa mở, chữ chi phí đếm về 0đ","sfx":"ding"},
+ {"id":"lesson","voice":"Skill không làm bạn giỏi hơn. Nó làm quy trình tốt của bạn chạy nhanh hơn.","on_screen":"QUY TRÌNH TỐT|chạy nhanh hơn","visual":"Trích dẫn lớn, gạch dưới chữ khóa","sfx":"pop"},
+ {"id":"cta","voice":"Lưu video lại để cài dần. Bình luận chữ SKILL để nhận danh sách link cài đặt, và theo dõi LATIO Agency.","on_screen":"Bình luận SKILL|@latioagency","visual":"Thẻ kết: ô bình luận gõ chữ SKILL, logo LATIO","sfx":"ding"}
+]

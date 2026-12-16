@@ -1,0 +1,296 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d;font-family:'Be Vietnam Pro',sans-serif;color:#fff}
+:root{--y:#FFD400;--r:#E8202A}
+#bg{position:absolute;inset:-200px;background:
+ radial-gradient(circle at 30% 25%,rgba(255,212,0,.13),transparent 45%),
+ radial-gradient(circle at 75% 70%,rgba(232,32,42,.12),transparent 45%),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px)}
+.brand{position:absolute;top:120px;left:60px;font-weight:900;font-size:40px;letter-spacing:6px;color:#fff;z-index:50}
+.brand b{color:var(--y)}
+.dots{position:absolute;top:128px;right:60px;display:flex;gap:14px;z-index:50}
+.dots i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.5)}
+.scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
+.c{position:absolute;left:0;right:0;text-align:center}
+.yel{color:var(--y);font-weight:900;text-transform:uppercase;line-height:1.02;text-shadow:0 8px 0 rgba(0,0,0,.55),0 0 40px rgba(255,212,0,.25)}
+.red{color:var(--r);font-weight:900;line-height:1.1;text-shadow:0 6px 0 rgba(0,0,0,.6)}
+.wht{color:#fff;font-weight:800;line-height:1.2}
+.card5{position:absolute;left:390px;top:330px;width:300px;height:400px;background:#fff;border-radius:40px;color:#000;font-weight:900;font-size:300px;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.line{height:12px;background:var(--y);margin:0 auto;border-radius:6px;transform-origin:left}
+.big{position:absolute;left:40px;top:1380px;opacity:.9;font-size:420px;font-weight:900;color:transparent;-webkit-text-stroke:5px rgba(255,212,0,.22);line-height:1}
+.tag{display:inline-block;background:var(--r);color:#fff;font-weight:900;font-size:40px;padding:10px 26px;border-radius:12px;letter-spacing:3px}
+.chip{display:inline-block;background:#1c1c22;border:3px solid var(--y);color:#fff;font-weight:800;font-size:46px;padding:18px 36px;border-radius:60px;margin:12px}
+.win{position:absolute;width:430px;height:470px;border-radius:26px;overflow:hidden;top:700px}
+.win .bar{height:52px;background:#2a2a30;display:flex;gap:10px;align-items:center;padding-left:20px}
+.win .bar i{width:16px;height:16px;border-radius:50%;background:#666}
+.file{position:absolute;width:260px;height:330px;border-radius:24px;top:720px;display:flex;flex-direction:column;justify-content:flex-end;padding:28px;font-weight:900;font-size:58px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.file:before{content:"";position:absolute;right:0;top:0;width:80px;height:80px;background:rgba(255,255,255,.35);border-bottom-left-radius:24px}
+.code{position:absolute;left:90px;right:90px;top:690px;background:#15151b;border:3px solid #333;border-radius:24px;padding:36px 40px;font-family:'DejaVu Sans Mono',monospace;font-size:38px;line-height:1.65;color:#cfd3dc;text-align:left}
+.code div{white-space:nowrap;overflow:hidden}
+.k{color:#ff7a59}.s{color:var(--y)}.g{color:#5fd38d}
+.pill{position:absolute;left:150px;width:780px;height:100px;border-radius:50px;background:#1c1c22;border:3px solid #444;font-size:44px;font-weight:800;display:flex;align-items:center;padding-left:40px}
+.pill b{color:var(--y);margin-right:20px}
+.box{position:absolute;left:340px;top:1010px;width:400px;height:200px;background:var(--y);border-radius:20px;color:#000;font-weight:900;font-size:80px;display:flex;align-items:center;justify-content:center;letter-spacing:6px}
+.stamp{display:inline-block;border:10px solid var(--r);color:var(--r);font-weight:900;font-size:90px;padding:10px 40px;border-radius:20px;transform:rotate(-8deg)}
+.cbox{position:absolute;left:110px;right:110px;top:760px;background:#fff;border-radius:30px;padding:36px 40px;color:#111;font-size:46px;font-weight:700;text-align:left;display:flex;align-items:center;gap:26px}
+.av{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--y),var(--r));flex:none}
+.btn{position:absolute;left:190px;right:190px;top:1010px;height:130px;border-radius:70px;background:var(--r);font-weight:900;font-size:54px;display:flex;align-items:center;justify-content:center}
+#subs{position:absolute;left:70px;right:70px;top:1290px;height:240px;z-index:60}
+#subs div{position:absolute;left:0;right:0;bottom:0;text-align:center;font-weight:800;font-size:54px;line-height:1.28;opacity:0;
+ -webkit-text-stroke:0;text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 5px 0 #000,0 -5px 0 #000,5px 0 0 #000,-5px 0 0 #000,0 10px 20px rgba(0,0,0,.8)}
+</style></head><body>
+<div id="bg"></div>
+<div class="brand">LAT<b>I</b>O</div>
+<div class="dots"><i data-dot="s1"></i><i data-dot="s2"></i><i data-dot="s3"></i><i data-dot="s4"></i><i data-dot="s5"></i></div>
+
+<div class="scene" id="hook">
+ <div class="card5" data-anim="pop" data-at="0">5</div>
+ <div class="c yel" style="top:800px;font-size:132px;white-space:nowrap" data-anim="up" data-at=".35">CLAUDE SKILL</div>
+ <div class="line" style="position:absolute;left:140px;width:800px;top:960px" data-anim="grow" data-at=".7"></div>
+ <div class="c red" style="top:1030px;font-size:110px" data-anim="stamp" data-at="1.0">bắt buộc phải cài</div>
+</div>
+
+<div class="scene" id="intro">
+ <div class="c wht" style="top:330px;font-size:64px" data-anim="up" data-at="0">Đội <span style="color:var(--y)">LATIO</span> dùng mỗi ngày</div>
+ <div class="c" style="top:500px;display:flex;justify-content:center;gap:24px">
+  <div class="chip" style="margin:0;font-size:80px;width:150px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:0" data-anim="pop" data-at=".3">1</div>
+  <div class="chip" style="margin:0;font-size:80px;width:150px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:0" data-anim="pop" data-at=".5">2</div>
+  <div class="chip" style="margin:0;font-size:80px;width:150px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:0" data-anim="pop" data-at=".7">3</div>
+  <div class="chip" style="margin:0;font-size:80px;width:150px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:0" data-anim="pop" data-at=".9">4</div>
+  <div class="chip" style="margin:0;font-size:80px;width:150px;height:150px;border-radius:30px;display:flex;align-items:center;justify-content:center;padding:0" data-anim="pop" data-at="1.1">5</div>
+ </div>
+ <svg style="position:absolute;left:440px;top:760px" width="200" height="240" viewBox="0 0 200 240" data-anim="shake" data-at="2.6">
+  <path d="M50 110 V70 a50 50 0 0 1 100 0 V110" fill="none" stroke="#FFD400" stroke-width="22"/>
+  <rect x="20" y="105" width="160" height="130" rx="22" fill="#FFD400"/><circle cx="100" cy="165" r="18" fill="#0b0b0d"/></svg>
+ <div class="c yel" style="top:1050px;font-size:120px" data-anim="stamp" data-at="2.6">+1 BÍ MẬT</div>
+</div>
+
+<div class="scene" id="s1">
+ <div class="big">01</div>
+ <div class="c" style="top:330px;text-align:right;right:70px"><span class="tag" data-anim="right" data-at="0">SKILL #1</span></div>
+ <div class="c yel" style="top:470px;font-size:118px" data-anim="up" data-at=".2">MARKETING<br>SKILLS</div>
+ <div class="c wht" style="top:730px;font-size:44px;color:#bbb" data-anim="up" data-at=".5">của Corey Haines</div>
+ <div class="c yel" style="top:820px;font-size:210px" data-anim="pop" data-at="2.4"><span data-count="0,50,2.4,1.4">0</span>+</div>
+ <div class="c" style="top:1060px"><span class="chip" data-anim="left" data-at="5.2">Copywriting</span><span class="chip" data-anim="up" data-at="5.9">SEO</span><span class="chip" data-anim="right" data-at="6.6">CRO</span></div>
+</div>
+
+<div class="scene" id="s2">
+ <div class="big">02</div>
+ <div class="c" style="top:330px;text-align:right;right:70px"><span class="tag" data-anim="right" data-at="0">SKILL #2</span></div>
+ <div class="c yel" style="top:470px;font-size:118px" data-anim="up" data-at=".2">FRONTEND<br>DESIGN</div>
+ <div class="c wht" style="top:620px;font-size:0"></div>
+ <div class="win" style="left:70px;background:#3a3a44" data-anim="left" data-at="1.0"><div class="bar"><i></i><i></i><i></i></div>
+  <div style="margin:40px;height:60px;background:linear-gradient(90deg,#8b5cf6,#6366f1);border-radius:10px"></div>
+  <div style="margin:0 40px 20px;height:26px;background:#555;border-radius:8px"></div><div style="margin:0 40px 20px;height:26px;background:#555;border-radius:8px;width:60%"></div>
+  <div style="margin:40px;height:90px;background:#4b4b58;border-radius:14px"></div></div>
+ <svg style="position:absolute;left:130px;top:790px" width="310" height="310" data-anim="stamp" data-at="2.2"><path d="M30 30 L280 280 M280 30 L30 280" stroke="#E8202A" stroke-width="34" stroke-linecap="round"/></svg>
+ <div class="win" style="left:580px;background:#fff8e1;border:4px solid var(--y)" data-anim="right" data-at="5.0"><div class="bar" style="background:#111"><i style="background:#E8202A"></i><i style="background:#FFD400"></i><i style="background:#5fd38d"></i></div>
+  <div style="margin:36px 36px 16px;font:900 64px 'Be Vietnam Pro';color:#111;line-height:1">Có<br><span style="color:#E8202A">gu.</span></div>
+  <div style="margin:0 36px 16px;height:22px;background:#111;border-radius:6px;width:70%"></div>
+  <div style="margin:30px 36px;height:80px;width:210px;background:#E8202A;border-radius:40px"></div>
+  <div style="position:absolute;right:30px;bottom:30px;width:110px;height:110px;border-radius:50%;background:var(--y)"></div></div>
+ <div class="c red" style="top:1200px;font-size:64px" data-anim="up" data-at="5.6">hết kiểu na ná AI</div>
+</div>
+
+<div class="scene" id="s3">
+ <div class="big">03</div>
+ <div class="c" style="top:330px;text-align:right;right:70px"><span class="tag" data-anim="right" data-at="0">SKILL #3</span></div>
+ <div class="c yel" style="top:470px;font-size:100px" data-anim="up" data-at=".2">BỘ VĂN PHÒNG</div>
+ <div class="c wht" style="top:600px;font-size:44px;color:#bbb" data-anim="up" data-at=".5">của Anthropic</div>
+ <div class="file" style="left:70px;background:#E8692A;transform:rotate(-6deg)" data-anim="drop" data-at="1.2">PPTX</div>
+ <div class="file" style="left:410px;background:#2B6BE8" data-anim="drop" data-at="1.6">DOCX</div>
+ <div class="file" style="left:750px;background:#1F9D55;transform:rotate(6deg)" data-anim="drop" data-at="2.0">XLSX</div>
+ <div class="c" style="top:1120px" data-anim="stamp" data-at="7.6"><span class="stamp" style="font-size:66px">PROPOSAL: VÀI PHÚT</span></div>
+</div>
+
+<div class="scene" id="s4">
+ <div class="big">04</div>
+ <div class="c" style="top:330px;text-align:right;right:70px"><span class="tag" data-anim="right" data-at="0">SKILL #4</span></div>
+ <div class="c yel" style="top:470px;font-size:130px" data-anim="up" data-at=".2">REMOTION</div>
+ <div class="c wht" style="top:620px;font-size:0"></div>
+ <div class="code" data-anim="up" data-at=".5">
+  <div data-anim="type" data-at=".8"><span class="k">&lt;Video</span> <span class="g">fps</span>=<span class="s">{30}</span><span class="k">&gt;</span></div>
+  <div data-anim="type" data-at="1.6">&nbsp;&nbsp;<span class="k">&lt;Text</span> <span class="g">anim</span>=<span class="s">"pop"</span><span class="k">/&gt;</span></div>
+  <div data-anim="type" data-at="2.4">&nbsp;&nbsp;<span class="k">&lt;Audio</span> <span class="g">src</span>=<span class="s">"voice"</span><span class="k">/&gt;</span></div>
+  <div data-anim="type" data-at="3.2"><span class="k">&lt;/Video&gt;</span></div>
+ </div>
+ <svg style="position:absolute;left:440px;top:1090px" width="200" height="200" data-anim="pop" data-at="3.8"><circle cx="100" cy="100" r="96" fill="#E8202A"/><path d="M78 58 L148 100 L78 142Z" fill="#fff"/></svg>
+</div>
+
+<div class="scene" id="s5">
+ <div class="big">05</div>
+ <div class="c" style="top:330px;text-align:right;right:70px"><span class="tag" data-anim="right" data-at="0">SKILL #5</span></div>
+ <div class="c yel" style="top:470px;font-size:118px" data-anim="up" data-at=".2">SKILL<br>CREATOR</div>
+ <div class="pill" style="top:730px" data-anim="intobox" data-at="1.0"><b>1</b>Nhận brief</div>
+ <div class="pill" style="top:850px" data-anim="intobox2" data-at="1.5"><b>2</b>Viết nội dung</div>
+ <div class="pill" style="top:970px" data-anim="intobox3" data-at="2.0"><b>3</b>Duyệt và giao</div>
+ <div class="box" data-anim="pop" data-at="4.4">SKILL</div>
+ <div class="c red" style="top:1240px;font-size:0"></div>
+</div>
+
+<div class="scene" id="secret">
+ <svg style="position:absolute;left:420px;top:320px" width="240" height="300" viewBox="0 0 200 250">
+  <path data-anim="unlock" data-at="0.9" d="M50 120 V75 a50 50 0 0 1 100 0 V120" fill="none" stroke="#FFD400" stroke-width="22"/>
+  <rect x="20" y="115" width="160" height="130" rx="22" fill="#FFD400"/><circle cx="100" cy="175" r="18" fill="#0b0b0d"/></svg>
+ <div class="c yel" style="top:680px;font-size:140px" data-anim="up" data-at="1.6">VIDEO NÀY</div>
+ <div class="c wht" style="top:850px;font-size:66px" data-anim="up" data-at="2.4">dựng <span style="color:var(--y)">100%</span> bằng Claude</div>
+ <div class="c" style="top:1020px" data-anim="stamp" data-at="6.4"><span class="stamp">CHI PHÍ ≈ 0Đ</span></div>
+</div>
+
+<div class="scene" id="lesson">
+ <div class="c" style="top:300px;font-size:300px;font-weight:900;color:var(--y);line-height:1" data-anim="pop" data-at="0">“</div>
+ <div class="c wht" style="top:600px;font-size:66px;padding:0 60px" data-anim="up" data-at=".2">Skill không làm bạn giỏi hơn.</div>
+ <div class="c wht" style="top:820px;font-size:74px;padding:0 80px" data-anim="up" data-at="2.0">Nó làm <span class="yel" style="font-size:96px">quy trình tốt</span><br>chạy nhanh hơn.</div>
+ <div class="line" style="position:absolute;left:380px;width:520px;top:935px;background:var(--r)" data-anim="grow" data-at="2.8"></div>
+</div>
+
+<div class="scene" id="cta">
+ <div class="c yel" style="top:330px;font-size:110px" data-anim="up" data-at="0">LƯU LẠI</div>
+ <div class="c wht" style="top:480px;font-size:56px" data-anim="up" data-at=".3">để cài dần từng skill</div>
+ <div class="cbox" data-anim="up" data-at="1.6"><div class="av"></div><div>Bình luận: <span style="color:#E8202A;font-weight:900" data-anim="type" data-at="2.4">SKILL</span></div></div>
+ <div class="btn" data-anim="pop" data-at="5.0">+ Theo dõi @latioagency</div>
+</div>
+
+<div id="subs"></div>
+<script>
+const T = {
+ "total": 75.737,
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0.3,
+   "vstart": 0.3,
+   "vdur": 4.41,
+   "voice": "Cài Claude mà chưa cài skill, là bạn đang bỏ phí phần lớn sức mạnh của nó.",
+   "sfx": "whoosh",
+   "end": 4.86
+  },
+  {
+   "id": "intro",
+   "start": 4.86,
+   "vstart": 4.86,
+   "vdur": 5.483,
+   "voice": "Đây là năm skill đội LATIO dùng mỗi ngày. Xem đến cuối, có một bí mật.",
+   "sfx": "pop",
+   "end": 10.492
+  },
+  {
+   "id": "s1",
+   "start": 10.492,
+   "vstart": 10.492,
+   "vdur": 8.758,
+   "voice": "Số một: Marketing Skills của Corey Haines. Hơn năm mươi skill trong một lần cài, từ copywriting, SEO đến tối ưu chuyển đổi.",
+   "sfx": "whoosh",
+   "end": 19.4
+  },
+  {
+   "id": "s2",
+   "start": 19.4,
+   "vstart": 19.4,
+   "vdur": 8.608,
+   "voice": "Số hai: Frontend Design của Anthropic. Landing page Claude dựng ra hết kiểu na ná AI, mà có gu thiết kế thật sự.",
+   "sfx": "whoosh",
+   "end": 28.157
+  },
+  {
+   "id": "s3",
+   "start": 28.157,
+   "vstart": 28.157,
+   "vdur": 10.694,
+   "voice": "Số ba: bộ tài liệu văn phòng của Anthropic. Claude xuất thẳng file PowerPoint, Word, Excel. Proposal, báo cáo khách hàng, xong trong vài phút.",
+   "sfx": "whoosh",
+   "end": 39.001
+  },
+  {
+   "id": "s4",
+   "start": 39.001,
+   "vstart": 39.001,
+   "vdur": 5.941,
+   "voice": "Số bốn: Remotion. Claude viết code để dựng video, có chữ động, có nhạc, có giọng đọc.",
+   "sfx": "whoosh",
+   "end": 45.092
+  },
+  {
+   "id": "s5",
+   "start": 45.092,
+   "vstart": 45.092,
+   "vdur": 8.159,
+   "voice": "Số năm: Skill Creator. Bạn kể quy trình làm việc của mình, Claude đóng gói nó thành một skill riêng, dùng lại mãi mãi.",
+   "sfx": "whoosh",
+   "end": 53.401
+  },
+  {
+   "id": "secret",
+   "start": 53.401,
+   "vstart": 53.401,
+   "vdur": 8.981,
+   "voice": "Và đây là bí mật: video bạn đang xem được dựng hoàn toàn bằng Claude, với một skill do LATIO tự viết. Chi phí gần như bằng không.",
+   "sfx": "ding",
+   "end": 62.532
+  },
+  {
+   "id": "lesson",
+   "start": 62.532,
+   "vstart": 62.532,
+   "vdur": 4.242,
+   "voice": "Skill không làm bạn giỏi hơn. Nó làm quy trình tốt của bạn chạy nhanh hơn.",
+   "sfx": "pop",
+   "end": 66.924
+  },
+  {
+   "id": "cta",
+   "start": 66.924,
+   "vstart": 66.924,
+   "vdur": 7.613,
+   "voice": "Lưu video lại để cài dần. Bình luận chữ SKILL để nhận danh sách link cài đặt, và theo dõi LATIO Agency.",
+   "sfx": "ding",
+   "end": 75.737
+  }
+ ]
+};
+const KF = {
+ up:[{opacity:0,transform:'translateY(90px)'},{opacity:1,transform:'translateY(0)'}],
+ left:[{opacity:0,transform:'translateX(-260px)'},{opacity:1,transform:'translateX(0)'}],
+ right:[{opacity:0,transform:'translateX(260px)'},{opacity:1,transform:'translateX(0)'}],
+ pop:[{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.12)',offset:.7},{opacity:1,transform:'scale(1)'}],
+ stamp:[{opacity:0,transform:'scale(2.4)'},{opacity:1,transform:'scale(.94)',offset:.75},{opacity:1,transform:'scale(1)'}],
+ grow:[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],
+ drop:[{opacity:0,translate:'0 -700px'},{opacity:1,translate:'0 30px',offset:.75},{opacity:1,translate:'0 0'}],
+ type:[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],
+ shake:[{rotate:'0deg'},{rotate:'-12deg'},{rotate:'12deg'},{rotate:'-8deg'},{rotate:'0deg'}],
+ unlock:[{transform:'translateY(0)'},{transform:'translateY(-40px)'}],
+ intobox:[{opacity:0,transform:'translateX(-300px)'},{opacity:1,transform:'translateX(0)',offset:.25},{opacity:1,transform:'translateX(0)',offset:.7},{opacity:0,transform:'translate(0,320px) scale(.3)'}],
+};
+KF.intobox2=KF.intobox.map(k=>({...k,transform:k.transform.replace('320px','200px')}));
+KF.intobox3=KF.intobox.map(k=>({...k,transform:k.transform.replace('320px','80px')}));
+const DUR={up:450,left:450,right:450,pop:500,stamp:420,grow:500,drop:600,type:700,shake:700,unlock:500,intobox:2600,intobox2:2600,intobox3:2600};
+const EASE={up:'cubic-bezier(.2,.9,.3,1.2)',left:'cubic-bezier(.2,.9,.3,1.1)',right:'cubic-bezier(.2,.9,.3,1.1)',type:'steps(12)',grow:'ease-out'};
+const counters=[];
+T.scenes.forEach((s,i)=>{
+ const el=document.getElementById(s.id); const d=(s.end-s.start)*1000, st=s.start*1000;
+ const fin = i===0?0:200;
+ el.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1.0)',offset:Math.min(.99,(fin+250)/d)},{opacity:1,transform:'scale(1.03)',offset:Math.max(.02,1-180/d)},{opacity:0,transform:'scale(.97)'}],{delay:st,duration:d,fill:'both'});
+ el.querySelectorAll('[data-anim]').forEach(n=>{
+  const a=n.dataset.anim; n.animate(KF[a],{delay:st+(+n.dataset.at)*1000+120,duration:DUR[a]||450,easing:EASE[a]||'ease-out',fill:'both'});
+ });
+ el.querySelectorAll('[data-count]').forEach(n=>{const [a,b,at,dur]=n.dataset.count.split(',').map(Number);counters.push({n,a,b,t0:s.start+at+.1,dur});});
+ const dot=document.querySelector(`[data-dot="${s.id}"]`);
+ if(dot) dot.animate([{background:'transparent',borderColor:'rgba(255,255,255,.5)',transform:'scale(1)'},{background:'#FFD400',borderColor:'#FFD400',transform:'scale(1.3)'}],{delay:st,duration:300,fill:'forwards'});
+ // subtitles: chunks by words
+ const words=s.voice.split(' '); const chunks=[]; let cur=[];
+ words.forEach(w=>{cur.push(w); const L=cur.join(' ').length; if(L>=34 || /[.,:]$/.test(w)&&L>=14){chunks.push(cur.join(' '));cur=[];}});
+ if(cur.length) chunks.push(cur.join(' '));
+ const tot=chunks.reduce((x,c)=>x+c.length,0); let t=s.vstart;
+ const subs=document.getElementById('subs');
+ chunks.forEach(c=>{const dd=s.vdur*c.length/tot; const div=document.createElement('div'); div.textContent=c; subs.appendChild(div);
+  div.animate([{opacity:0,transform:'translateY(20px) scale(.92)'},{opacity:1,transform:'none',offset:Math.min(.5,.12/dd)},{opacity:1,transform:'none',offset:.98},{opacity:0}],{delay:t*1000,duration:dd*1000,fill:'none'}); t+=dd;});
+});
+document.getElementById('bg').animate([{transform:'translate(0,0) rotate(0deg)'},{transform:'translate(-120px,-160px) rotate(4deg)'}],{duration:T.total*1000,fill:'both'});
+function upd(t){counters.forEach(c=>{const p=Math.max(0,Math.min(1,(t-c.t0)/c.dur));const e=1-Math.pow(1-p,3);c.n.textContent=Math.round(c.a+(c.b-c.a)*e);});}
+window.seek=(t)=>{document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000;});upd(t);};
+window.TOTAL=T.total;
+if(!/render/.test(location.hash)){const t0=performance.now();(function loop(){upd((performance.now()-t0)/1000);requestAnimationFrame(loop)})();}
+</script></body></html>
