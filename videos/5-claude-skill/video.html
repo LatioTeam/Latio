@@ -9,8 +9,15 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d;font-fam
  radial-gradient(circle at 75% 70%,rgba(232,32,42,.12),transparent 45%),
  repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px),
  repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 90px)}
-.brand{position:absolute;top:120px;left:60px;font-weight:900;font-size:40px;letter-spacing:6px;color:#fff;z-index:50}
+.brand{position:absolute;top:100px;left:56px;display:flex;align-items:center;gap:18px;z-index:50}
+.brand img{width:104px;height:104px;border-radius:50%;border:5px solid var(--y);object-fit:cover;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.brand .t1{font-weight:900;font-size:38px;letter-spacing:6px;line-height:1;text-shadow:0 3px 8px #000}
+.brand .t2{font-weight:700;font-size:26px;color:#ddd;margin-top:6px;text-shadow:0 3px 8px #000}
+.photo{position:absolute;inset:0;background:url(assets/bg.jpg) center/cover;transform-origin:50% 42%}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.12) 28%,rgba(0,0,0,.08) 44%,rgba(0,0,0,.78) 64%,rgba(0,0,0,.92) 100%)}
+.shade2{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.75) 26%,rgba(0,0,0,.1) 40%,rgba(0,0,0,.1) 58%,rgba(0,0,0,.85) 75%,rgba(0,0,0,.95) 100%)}
 .brand b{color:var(--y)}
+.dots{top:140px!important}
 .dots{position:absolute;top:128px;right:60px;display:flex;gap:14px;z-index:50}
 .dots i{width:22px;height:22px;border-radius:50%;border:3px solid rgba(255,255,255,.5)}
 .scene{position:absolute;left:0;top:0;width:1080px;height:1920px;opacity:0}
@@ -43,14 +50,14 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d;font-fam
  -webkit-text-stroke:0;text-shadow:-4px -4px 0 #000,4px -4px 0 #000,-4px 4px 0 #000,4px 4px 0 #000,0 5px 0 #000,0 -5px 0 #000,5px 0 0 #000,-5px 0 0 #000,0 10px 20px rgba(0,0,0,.8)}
 </style></head><body>
 <div id="bg"></div>
-<div class="brand">LAT<b>I</b>O</div>
+<div class="brand"><img src="assets/avatar.jpg"><div><div class="t1">LAT<b>I</b>O</div><div class="t2">Thạnh · CEO</div></div></div>
 <div class="dots"><i data-dot="s1"></i><i data-dot="s2"></i><i data-dot="s3"></i><i data-dot="s4"></i><i data-dot="s5"></i></div>
 
 <div class="scene" id="hook">
- <div class="card5" data-anim="pop" data-at="0">5</div>
- <div class="c yel" style="top:800px;font-size:132px;white-space:nowrap" data-anim="up" data-at=".35">CLAUDE SKILL</div>
- <div class="line" style="position:absolute;left:140px;width:800px;top:960px" data-anim="grow" data-at=".7"></div>
- <div class="c red" style="top:1030px;font-size:110px" data-anim="stamp" data-at="1.0">bắt buộc phải cài</div>
+ <div class="photo" data-anim="kb" data-at="-0.12"></div><div class="shade"></div>
+ <div class="card5" style="left:60px;top:900px;width:190px;height:250px;font-size:180px;border-radius:30px" data-anim="pop" data-at="0">5</div>
+ <div class="yel" style="position:absolute;left:290px;top:895px;font-size:122px;text-align:left" data-anim="left" data-at=".35">CLAUDE<br>SKILL</div>
+ <div class="red" style="position:absolute;left:60px;top:1165px;font-size:98px;white-space:nowrap" data-anim="stamp" data-at="1.0">bắt buộc phải cài</div>
 </div>
 
 <div class="scene" id="intro">
@@ -141,17 +148,17 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0d;font-fam
 </div>
 
 <div class="scene" id="lesson">
- <div class="c" style="top:300px;font-size:300px;font-weight:900;color:var(--y);line-height:1" data-anim="pop" data-at="0">“</div>
- <div class="c wht" style="top:600px;font-size:66px;padding:0 60px" data-anim="up" data-at=".2">Skill không làm bạn giỏi hơn.</div>
- <div class="c wht" style="top:820px;font-size:74px;padding:0 80px" data-anim="up" data-at="2.0">Nó làm <span class="yel" style="font-size:96px">quy trình tốt</span><br>chạy nhanh hơn.</div>
- <div class="line" style="position:absolute;left:380px;width:520px;top:935px;background:var(--r)" data-anim="grow" data-at="2.8"></div>
+ <div class="photo" data-anim="kb" data-at="-0.12"></div><div class="shade2"></div>
+ <div class="c wht" style="top:290px;font-size:58px;padding:0 60px" data-anim="up" data-at=".1">“Skill không làm bạn giỏi hơn.</div>
+ <div class="c wht" style="top:400px;font-size:58px;padding:0 60px" data-anim="up" data-at="2.0">Nó làm <span class="yel" style="font-size:80px">quy trình tốt</span><br>chạy nhanh hơn.”</div>
 </div>
 
 <div class="scene" id="cta">
- <div class="c yel" style="top:330px;font-size:110px" data-anim="up" data-at="0">LƯU LẠI</div>
- <div class="c wht" style="top:480px;font-size:56px" data-anim="up" data-at=".3">để cài dần từng skill</div>
- <div class="cbox" data-anim="up" data-at="1.6"><div class="av"></div><div>Bình luận: <span style="color:#E8202A;font-weight:900" data-anim="type" data-at="2.4">SKILL</span></div></div>
- <div class="btn" data-anim="pop" data-at="5.0">+ Theo dõi @latioagency</div>
+ <div class="photo" data-anim="kb" data-at="-0.12"></div><div class="shade2"></div>
+ <div class="c yel" style="top:290px;font-size:110px" data-anim="up" data-at="0">LƯU LẠI</div>
+ <div class="c wht" style="top:430px;font-size:56px" data-anim="up" data-at=".3">để cài dần từng skill</div>
+ <div class="cbox" style="top:1000px" data-anim="up" data-at="1.6"><div class="av"></div><div>Bình luận: <span style="color:#E8202A;font-weight:900" data-anim="type" data-at="2.4">SKILL</span></div></div>
+ <div class="btn" style="top:1160px" data-anim="pop" data-at="5.0">+ Theo dõi @latioagency</div>
 </div>
 
 <div id="subs"></div>
@@ -262,6 +269,7 @@ const KF = {
  type:[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],
  shake:[{rotate:'0deg'},{rotate:'-12deg'},{rotate:'12deg'},{rotate:'-8deg'},{rotate:'0deg'}],
  unlock:[{transform:'translateY(0)'},{transform:'translateY(-40px)'}],
+ kb:[{transform:'scale(1)'},{transform:'scale(1.12)'}],
  intobox:[{opacity:0,transform:'translateX(-300px)'},{opacity:1,transform:'translateX(0)',offset:.25},{opacity:1,transform:'translateX(0)',offset:.7},{opacity:0,transform:'translate(0,320px) scale(.3)'}],
 };
 KF.intobox2=KF.intobox.map(k=>({...k,transform:k.transform.replace('320px','200px')}));
@@ -274,7 +282,7 @@ T.scenes.forEach((s,i)=>{
  const fin = i===0?0:200;
  el.animate([{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1.0)',offset:Math.min(.99,(fin+250)/d)},{opacity:1,transform:'scale(1.03)',offset:Math.max(.02,1-180/d)},{opacity:0,transform:'scale(.97)'}],{delay:st,duration:d,fill:'both'});
  el.querySelectorAll('[data-anim]').forEach(n=>{
-  const a=n.dataset.anim; n.animate(KF[a],{delay:st+(+n.dataset.at)*1000+120,duration:DUR[a]||450,easing:EASE[a]||'ease-out',fill:'both'});
+  const a=n.dataset.anim; n.animate(KF[a],{delay:st+(+n.dataset.at)*1000+120,duration:a==='kb'?d:(DUR[a]||450),easing:a==='kb'?'linear':(EASE[a]||'ease-out'),fill:'both'});
  });
  el.querySelectorAll('[data-count]').forEach(n=>{const [a,b,at,dur]=n.dataset.count.split(',').map(Number);counters.push({n,a,b,t0:s.start+at+.1,dur});});
  const dot=document.querySelector(`[data-dot="${s.id}"]`);
