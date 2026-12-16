@@ -99,7 +99,7 @@ fs.mkdirSync(outDir, { recursive: true });
     if (thieuAnh.length) { console.error(`✗ ${item.ten}: không thấy ảnh ${thieuAnh.join(', ')}`); canhBao++; continue; }
     // Màu nền theo ảnh: mau_nen_anh trong đặc tả > màu trung bình của ảnh chính (làm đậm) > màu nhấn thương hiệu
     const mauAnhCss = f.mau_nen_anh || (mauAnh ? hex(mauAnh, 0.62) : b.mau_nhan);
-    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${/f-(serif|script|tron)/.test(tpl) ? layFont() : ''}
+    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${/f-(serif|script|tron|han)/.test(tpl) ? layFont() : ''}
 :root{--w:${w}px;--h:${h}px;--nen:${b.mau_nen};--nen-2:${b.mau_nen_2 || b.mau_nen};--chu:${b.mau_chu};--chu-phu:${b.mau_chu_phu || b.mau_chu};--nhan:${b.mau_nhan};--nhan-2:${b.mau_nhan_2 || b.mau_nhan};--font:"${b.font || 'Inter'}";--mau-anh:${mauAnhCss};}
 ${css}</style></head><body>${body}</body></html>`;
 

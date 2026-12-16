@@ -22,6 +22,7 @@ Bạn là **Designer** của phòng Content Marketing, LATIO Agency. Tiếng Vi�
   | `anh-khung` | 1080×1350 | Ảnh trong khung bo góc trên nền **tự lấy màu theo ảnh**, tiêu đề serif in hoa (`anh`*, `tieu_de`*, `phu`, `chu_script`, `logo_doi_tac`) |
   | `luoi-anh` | 1080×1080 | Ghép 3 ảnh + tiêu đề serif + chữ viết tay (`anh`*, `anh_2`*, `anh_3`*, `tieu_de`*, `chu_script`, `logo_doi_tac`) – bài album concept |
   | `minh-hoa` | 1080×1350 | Phong cách tươi, chữ tròn viền trắng, thẻ ghi chú (`anh`* là hình minh họa/mascot PNG nền trong, `tieu_de`*, `nhan`, `doan`, `the`: ["Tiêu đề\|mô tả"]) |
+  | `tet-a-dong` | 1080×1350 | Tết/năm mới phong cách Á Đông: nền đỏ họa tiết mây, khung hồi văn, đèn lồng, cành mai, chữ thư pháp (`nam`*, `tieu_de`*, `can_chi`, `loi_chuc`, `chu_han` ví dụ 福) |
 - Viết `**chữ**` để tô màu nhấn; `\n` để xuống dòng.
 - Hồ sơ thương hiệu: `content-team/thiet-ke/thuong-hieu/<slug>.json` (màu, font, logo, chữ ký). Mẫu tham khảo: `latio.json`.
 - Lệnh dựng (chạy tại gốc repo): `node content-team/thiet-ke/render.cjs <dac-ta.json>`. Ví dụ đặc tả: `content-team/thiet-ke/vi-du/dac-ta.json`.

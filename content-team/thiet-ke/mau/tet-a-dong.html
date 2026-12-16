@@ -1,0 +1,54 @@
+<!-- size: 1080x1350 | truong: nam*, tieu_de*, can_chi, loi_chuc, chu_han -->
+<style>
+:root{--do:#9B1B1E;--do-2:#7E1417;--vang:#D9B26A;--vang-2:#F1D9A3}
+body{padding:0;color:var(--vang);
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='120'><g fill='none' stroke='%23D9B26A' stroke-opacity='.06' stroke-width='2'><path d='M20 70c0-14 12-24 26-24 6-14 30-16 38 0 14-2 24 8 24 20 0 8-6 14-14 14H36c-9 0-16-4-16-10z'/><path d='M46 66c4-8 14-8 18 0M84 60c5-6 13-5 16 2'/><path d='M110 30c0-9 8-15 16-15 4-9 19-10 24 0 9-1 15 5 15 12 0 5-4 9-9 9h-36c-6 0-10-2-10-6z'/></g></svg>"),
+    radial-gradient(ellipse at 50% 42%,#A82024 0,var(--do) 45%,var(--do-2) 100%)}
+body::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* khung kép kiểu thiệp Á Đông, góc hồi văn */
+.k1{position:absolute;inset:44px;border:2px solid var(--vang)}
+.k2{position:absolute;inset:58px;border:1px solid color-mix(in srgb,var(--vang) 55%,transparent)}
+.g{position:absolute;width:64px;height:64px}
+.g svg{width:100%;height:100%}
+.g.tl{top:34px;left:34px}.g.tr{top:34px;right:34px;transform:scaleX(-1)}.g.bl{bottom:34px;left:34px;transform:scaleY(-1)}.g.br{bottom:34px;right:34px;transform:scale(-1)}
+/* đèn lồng */
+.den{position:absolute;top:58px;width:120px}
+.den.l{left:150px}.den.r{right:150px;top:58px}
+.den.r svg{height:300px}.den.l svg{height:380px}
+/* nội dung */
+.c{position:absolute;left:0;right:0;top:290px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.phuc{width:230px;height:230px;transform:rotate(45deg);background:var(--vang);display:flex;align-items:center;justify-content:center;outline:2px solid var(--vang);outline-offset:10px}
+.phuc span{transform:rotate(-45deg);font-family:"Ma Shan Zheng",serif;font-size:190px;line-height:1;color:var(--do);margin-top:-6px}
+.tt{margin-top:96px;font-family:"Playfair Display",serif;font-weight:400;font-size:38px;letter-spacing:.34em;text-transform:uppercase;color:var(--vang-2);padding-left:.34em}
+.nam{font-family:"Playfair Display",serif;font-weight:700;font-size:250px;line-height:1;letter-spacing:.02em;color:var(--vang);margin-top:6px;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.cc{font-family:"Playfair Display",serif;font-style:italic;font-size:46px;color:var(--vang-2);display:flex;align-items:center;gap:26px;margin-top:2px}
+.cc::before,.cc::after{content:'';width:90px;height:1px;background:var(--vang)}
+.lc{margin-top:46px;font-family:"Playfair Display",serif;font-size:32px;letter-spacing:.06em;color:var(--vang-2)}
+.lc .hl{color:var(--vang)}
+.ft{position:absolute;left:0;right:0;bottom:96px;display:flex;justify-content:center;align-items:center;gap:20px;font-size:24px;letter-spacing:.2em;color:var(--vang-2);text-transform:uppercase}
+.ft img{height:40px;width:auto;filter:grayscale(1) sepia(1) saturate(1.6) brightness(1.15)}
+/* cành mai góc */
+.mai{position:absolute;right:72px;bottom:84px;width:230px;opacity:.95}
+.mai2{position:absolute;left:58px;top:58px;width:240px;transform:scale(-1,-1)}
+</style>
+<i class="f-serif f-han"></i>
+<div class="k1"></div><div class="k2"></div>
+<div class="g tl"><svg viewBox="0 0 64 64" fill="none" stroke="#D9B26A" stroke-width="3"><path d="M4 60V4h56M16 60V16h32v20H28V28h10"/></svg></div>
+<div class="g tr"><svg viewBox="0 0 64 64" fill="none" stroke="#D9B26A" stroke-width="3"><path d="M4 60V4h56M16 60V16h32v20H28V28h10"/></svg></div>
+<div class="g bl"><svg viewBox="0 0 64 64" fill="none" stroke="#D9B26A" stroke-width="3"><path d="M4 60V4h56M16 60V16h32v20H28V28h10"/></svg></div>
+<div class="g br"><svg viewBox="0 0 64 64" fill="none" stroke="#D9B26A" stroke-width="3"><path d="M4 60V4h56M16 60V16h32v20H28V28h10"/></svg></div>
+
+<div class="den l"><svg viewBox="0 0 120 380"><line x1="60" y1="0" x2="60" y2="120" stroke="#D9B26A" stroke-width="2"/><rect x="42" y="118" width="36" height="12" fill="#D9B26A"/><ellipse cx="60" cy="200" rx="56" ry="72" fill="#C8262B"/><g fill="none" stroke="#7E1417" stroke-width="2"><ellipse cx="60" cy="200" rx="30" ry="72"/><line x1="60" y1="128" x2="60" y2="272"/></g><rect x="42" y="270" width="36" height="12" fill="#D9B26A"/><line x1="60" y1="282" x2="60" y2="300" stroke="#D9B26A" stroke-width="3"/><g stroke="#D9B26A" stroke-width="2"><line x1="52" y1="300" x2="52" y2="370"/><line x1="56" y1="300" x2="56" y2="376"/><line x1="60" y1="300" x2="60" y2="380"/><line x1="64" y1="300" x2="64" y2="376"/><line x1="68" y1="300" x2="68" y2="370"/></g><rect x="50" y="296" width="20" height="8" fill="#D9B26A"/></svg></div>
+<div class="den r"><svg viewBox="0 0 120 380"><line x1="60" y1="0" x2="60" y2="120" stroke="#D9B26A" stroke-width="2"/><rect x="42" y="118" width="36" height="12" fill="#D9B26A"/><ellipse cx="60" cy="200" rx="56" ry="72" fill="#C8262B"/><g fill="none" stroke="#7E1417" stroke-width="2"><ellipse cx="60" cy="200" rx="30" ry="72"/><line x1="60" y1="128" x2="60" y2="272"/></g><rect x="42" y="270" width="36" height="12" fill="#D9B26A"/><line x1="60" y1="282" x2="60" y2="300" stroke="#D9B26A" stroke-width="3"/><g stroke="#D9B26A" stroke-width="2"><line x1="52" y1="300" x2="52" y2="370"/><line x1="56" y1="300" x2="56" y2="376"/><line x1="60" y1="300" x2="60" y2="380"/><line x1="64" y1="300" x2="64" y2="376"/><line x1="68" y1="300" x2="68" y2="370"/></g><rect x="50" y="296" width="20" height="8" fill="#D9B26A"/></svg></div>
+
+<svg class="mai" viewBox="0 0 300 220"><g fill="none" stroke="#3A0B0C" stroke-width="5" stroke-linecap="round"><path d="M300 210C230 190 190 150 150 120S80 60 30 40"/><path d="M190 152c-10-30-6-55 10-80M120 98c-20-6-40-2-60 12M240 188c10-20 30-32 52-36"/></g><g fill="#F1D9A3"><g transform="translate(40 44)"><circle r="9" cx="0" cy="-10"/><circle r="9" cx="9.5" cy="-3"/><circle r="9" cx="6" cy="8"/><circle r="9" cx="-6" cy="8"/><circle r="9" cx="-9.5" cy="-3"/><circle r="5" fill="#C8262B"/></g><g transform="translate(200 74)"><circle r="8" cx="0" cy="-9"/><circle r="8" cx="8.5" cy="-3"/><circle r="8" cx="5" cy="7"/><circle r="8" cx="-5" cy="7"/><circle r="8" cx="-8.5" cy="-3"/><circle r="4.5" fill="#C8262B"/></g><g transform="translate(64 108)"><circle r="7" cx="0" cy="-8"/><circle r="7" cx="7.5" cy="-2.5"/><circle r="7" cx="4.5" cy="6"/><circle r="7" cx="-4.5" cy="6"/><circle r="7" cx="-7.5" cy="-2.5"/><circle r="4" fill="#C8262B"/></g><g transform="translate(150 120)"><circle r="9" cx="0" cy="-10"/><circle r="9" cx="9.5" cy="-3"/><circle r="9" cx="6" cy="8"/><circle r="9" cx="-6" cy="8"/><circle r="9" cx="-9.5" cy="-3"/><circle r="5" fill="#C8262B"/></g><g transform="translate(290 150)"><circle r="7" cx="0" cy="-8"/><circle r="7" cx="7.5" cy="-2.5"/><circle r="7" cx="4.5" cy="6"/><circle r="7" cx="-4.5" cy="6"/><circle r="7" cx="-7.5" cy="-2.5"/><circle r="4" fill="#C8262B"/></g><circle cx="100" cy="76" r="5"/><circle cx="176" cy="100" r="4"/><circle cx="250" cy="176" r="5"/></g></svg>
+
+<div class="c">
+  <div class="phuc" data-optional><span>{{chu_han}}</span></div>
+  <div class="tt">{{tieu_de}}</div>
+  <div class="nam">{{nam}}</div>
+  <div class="cc" data-optional>{{can_chi}}</div>
+  <div class="lc" data-optional>{{loi_chuc}}</div>
+</div>
+<div class="ft"><img class="logo" src="{{logo}}"><span>{{chu_ky}}</span></div>
