@@ -35,6 +35,34 @@ const fmtList = (arr) => arr.map((x) => {
 }).join('');
 
 const css = fs.readFileSync(path.join(MAU, '_base.css'), 'utf8');
+const { execFileSync } = require('child_process');
+// Font OFL (Playfair Display, Dancing Script, Baloo 2) nhúng sẵn — chỉ nạp khi mẫu dùng tới
+const FONT_DIR = path.join(GOC, 'fonts');
+let fontCss = null;
+const layFont = () => fontCss ??= fs.readFileSync(path.join(FONT_DIR, 'fonts.css'), 'utf8')
+  .replace(/FILE:([\w.-]+)/g, (_, f) => 'data:font/woff2;base64,' + fs.readFileSync(path.join(FONT_DIR, f)).toString('base64'));
+// Ảnh: thu nhỏ ≤1600px bằng ffmpeg (nhẹ, chạy trên máy) → data URI; kèm màu trung bình để làm nền "ăn" theo ảnh
+const anhCache = {};
+function anh(file) {
+  if (anhCache[file]) return anhCache[file];
+  if (!fs.existsSync(file)) return null;
+  const ext = path.extname(file).toLowerCase();
+  let uri;
+  if (ext === '.svg' || ext === '.png' && /logo/i.test(file)) {
+    uri = `data:image/${ext === '.svg' ? 'svg+xml' : 'png'};base64,` + fs.readFileSync(file).toString('base64');
+  } else {
+    const buf = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', "scale='min(1600,iw)':-2", '-q:v', '3', '-f', 'mjpeg', '-'], { maxBuffer: 1 << 27 });
+    uri = 'data:image/jpeg;base64,' + buf.toString('base64');
+  }
+  let mau = null;
+  try {
+    const px = execFileSync('ffmpeg', ['-v', 'error', '-i', file, '-vf', 'scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
+    mau = [px[0], px[1], px[2]];
+  } catch (e) {}
+  return (anhCache[file] = { uri, mau });
+}
+const hex = (c, k = 1) => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v * k))).toString(16).padStart(2, '0')).join('');
+const laAnh = (k) => /^(anh|logo_doi_tac)/.test(k);
 const outDir = spec.thu_muc_ra || 'content-team/thiet-ke/xuat';
 // jpg (mặc định, nhẹ ~8-10 lần) hoặc png (khi cần nền trong/chữ siêu nét)
 const dinhDang = spec.dinh_dang === 'png' ? 'png' : 'jpg';
@@ -55,20 +83,31 @@ fs.mkdirSync(outDir, { recursive: true });
     if (thieu.length) { console.error(`✗ ${item.ten}: thiếu trường bắt buộc ${thieu.join(', ')}`); canhBao++; continue; }
 
     if (!logoUri) tpl = tpl.replace(/<img class="logo" src="\{\{logo\}\}">/g, `<span class="brand">${esc(b.ten || '')}</span>`);
+    let mauAnh = null, thieuAnh = [];
     const body = tpl.replace(/\{\{(\w+)\}\}/g, (_, k) => {
       if (k === 'logo') return logoUri;
       const v = f[k];
       if (v == null || v === '') return '__TRONG__';
+      if (laAnh(k)) {
+        const a = anh(String(v));
+        if (!a) { thieuAnh.push(v); return '__TRONG__'; }
+        if (!mauAnh && k.startsWith('anh') && a.mau) mauAnh = a.mau;
+        return a.uri;
+      }
       return Array.isArray(v) ? fmtList(v) : fmt(v);
     });
-    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>
-:root{--w:${w}px;--h:${h}px;--nen:${b.mau_nen};--nen-2:${b.mau_nen_2 || b.mau_nen};--chu:${b.mau_chu};--chu-phu:${b.mau_chu_phu || b.mau_chu};--nhan:${b.mau_nhan};--nhan-2:${b.mau_nhan_2 || b.mau_nhan};--font:"${b.font || 'Inter'}";}
+    if (thieuAnh.length) { console.error(`✗ ${item.ten}: không thấy ảnh ${thieuAnh.join(', ')}`); canhBao++; continue; }
+    // Màu nền theo ảnh: mau_nen_anh trong đặc tả > màu trung bình của ảnh chính (làm đậm) > màu nhấn thương hiệu
+    const mauAnhCss = f.mau_nen_anh || (mauAnh ? hex(mauAnh, 0.62) : b.mau_nhan);
+    const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><style>${/f-(serif|script|tron)/.test(tpl) ? layFont() : ''}
+:root{--w:${w}px;--h:${h}px;--nen:${b.mau_nen};--nen-2:${b.mau_nen_2 || b.mau_nen};--chu:${b.mau_chu};--chu-phu:${b.mau_chu_phu || b.mau_chu};--nhan:${b.mau_nhan};--nhan-2:${b.mau_nhan_2 || b.mau_nhan};--font:"${b.font || 'Inter'}";--mau-anh:${mauAnhCss};}
 ${css}</style></head><body>${body}</body></html>`;
 
     const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
     await page.setContent(html, { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
     const tran = await page.evaluate(() => {
-      document.querySelectorAll('[data-optional]').forEach((el) => { if (el.textContent.includes('__TRONG__')) el.remove(); });
+      document.querySelectorAll('[data-optional]').forEach((el) => { if (el.outerHTML.includes('__TRONG__')) el.remove(); });
       document.body.innerHTML = document.body.innerHTML.replace(/__TRONG__/g, '');
       const m = document.querySelector('.main');
       if (document.body.scrollHeight > window.innerHeight + 2 || (m && m.scrollHeight > m.clientHeight + 2)) return true;
@@ -76,7 +115,16 @@ ${css}</style></head><body>${body}</body></html>`;
       return [...document.body.querySelectorAll('*')].some((el) => { const r = el.getBoundingClientRect(); return r.width && (r.right > window.innerWidth + 1 || r.left < -1); });
     });
     const file = path.join(outDir, `${item.ten}.${dinhDang}`);
-    await page.screenshot(dinhDang === 'png' ? { path: file } : { path: file, type: 'jpeg', quality: 90 });
+    const opt = dinhDang === 'png' ? {} : { type: 'jpeg', quality: 90 };
+    await page.screenshot({ path: file, ...opt });
+    // cat_luoi "2x2" | "1x3" | "3x3": cắt thêm thành ô ghép lưới (đăng album/bài ghép trang cá nhân)
+    if (item.cat_luoi) {
+      const [cot, hang] = item.cat_luoi.split('x').map(Number);
+      const cw = Math.floor(w / cot), ch = Math.floor(h / hang);
+      let n = 0;
+      for (let r = 0; r < hang; r++) for (let c = 0; c < cot; c++)
+        await page.screenshot({ path: path.join(outDir, `${item.ten}-o${++n}.${dinhDang}`), clip: { x: c * cw, y: r * ch, width: cw, height: ch }, ...opt });
+    }
     await page.close();
     if (tran) { console.log(`⚠ ${file} — TRÀN CHỮ, cần rút gọn nội dung`); canhBao++; }
     else { console.log(`✓ ${file}`); ok++; }

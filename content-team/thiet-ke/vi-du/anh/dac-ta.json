@@ -1,0 +1,10 @@
+{
+  "thuong_hieu": "latio",
+  "thu_muc_ra": "content-team/thiet-ke/vi-du/anh/xuat",
+  "an_pham": [
+    {"ten": "A1-anh-tieu-de", "mau": "anh-tieu-de", "truong": {"anh": "public/ai_agency_hero_office_1777883503597.png", "tieu_de": "Một ngày\nlàm việc **cùng AI**", "nhan": "Behind The Scenes", "phu": "Nơi đội ngũ và AI cùng tạo ra chiến dịch."}},
+    {"ten": "A2-anh-khung", "mau": "anh-khung", "truong": {"anh": "public/marketing_outsourcing_team_1777883533068.png", "tieu_de": "Từ ý tưởng **đến** doanh số", "phu": "Mỗi chiến dịch bắt đầu từ một câu hỏi đúng.", "chu_script": "Latio Team", "logo_doi_tac": "public/favicon.svg"}},
+    {"ten": "A3-luoi-anh", "mau": "luoi-anh", "truong": {"anh": "public/multiplatform_ads_tech_1777883572690.png", "anh_2": "public/customer_journey_map_3d_1777883447042.png", "anh_3": "public/marketing_audit_visualization_1777883404259.png", "tieu_de": "Concept\nAI Ads", "chu_script": "Đa kênh"}},
+    {"ten": "A4-minh-hoa", "mau": "minh-hoa", "cat_luoi": "2x2", "truong": {"anh": "public/ai_automation_marketing_1777883553649.png", "tieu_de": "Bản sắc\n**sáng tạo**", "nhan": "Khơi nguồn ý tưởng", "doan": "Mỗi thương hiệu có một **cội nguồn**. AI giúp kể câu chuyện đó nhanh hơn, nhưng bản sắc vẫn do con người giữ.", "the": ["Cội|Dữ liệu, insight thật", "Nguồn|Cảm hứng và tinh thần khai mở"]}}
+  ]
+}

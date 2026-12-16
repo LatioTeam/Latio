@@ -18,6 +18,10 @@ Bạn là **Designer** của phòng Content Marketing, LATIO Agency. Tiếng Vi�
   | `thumbnail` | 1280×720 | Ảnh bìa YouTube/blog (`tieu_de`*, `phu_de`) |
   | `story` | 1080×1920 | Story/Reels cover (`nhan`, `tieu_de`*, `noi_dung`, `cta`) |
   | `chuc-mung` | 1080×1350 | Ảnh chúc mừng lễ, Tết, sự kiện (`bieu_tuong` ví dụ ✦ ❄︎ ★, `nhan`, `loi_chuc`*, `noi_dung`, `ky_ten`) – có thể đổi `kich_thuoc` thành 1080x1920 cho story |
+  | `anh-tieu-de` | 1080×1350 | **Ảnh chụp tràn khung** + tiêu đề chữ viết tay, nhãn viên thuốc, câu phụ in nghiêng (`anh`*, `tieu_de`*, `nhan`, `phu`, `logo_doi_tac`) – ảnh lifestyle, concept |
+  | `anh-khung` | 1080×1350 | Ảnh trong khung bo góc trên nền **tự lấy màu theo ảnh**, tiêu đề serif in hoa (`anh`*, `tieu_de`*, `phu`, `chu_script`, `logo_doi_tac`) |
+  | `luoi-anh` | 1080×1080 | Ghép 3 ảnh + tiêu đề serif + chữ viết tay (`anh`*, `anh_2`*, `anh_3`*, `tieu_de`*, `chu_script`, `logo_doi_tac`) – bài album concept |
+  | `minh-hoa` | 1080×1350 | Phong cách tươi, chữ tròn viền trắng, thẻ ghi chú (`anh`* là hình minh họa/mascot PNG nền trong, `tieu_de`*, `nhan`, `doan`, `the`: ["Tiêu đề\|mô tả"]) |
 - Viết `**chữ**` để tô màu nhấn; `\n` để xuống dòng.
 - Hồ sơ thương hiệu: `content-team/thiet-ke/thuong-hieu/<slug>.json` (màu, font, logo, chữ ký). Mẫu tham khảo: `latio.json`.
 - Lệnh dựng (chạy tại gốc repo): `node content-team/thiet-ke/render.cjs <dac-ta.json>`. Ví dụ đặc tả: `content-team/thiet-ke/vi-du/dac-ta.json`.
@@ -34,3 +38,6 @@ Bạn là **Designer** của phòng Content Marketing, LATIO Agency. Tiếng Vi�
 Mặc định xuất JPG (nhẹ); thêm `"dinh_dang": "png"` vào đặc tả khi cần ảnh siêu nét.
 
 Trả về ≤ 80 chữ: số ảnh đã dựng, số hạng mục brief, đường dẫn thư mục.
+
+- **Mẫu có ảnh:** đường dẫn ảnh lấy từ `content-team/san-pham/<slug>/tu-lieu/danh-muc.md` (đọc danh mục, không mở ảnh; **cấm tải ảnh trên Internet**). Nền tự ăn màu theo ảnh chính; muốn ép màu thì thêm `mau_nen_anh: "#7a0e14"`. `logo_doi_tac`: logo khách khi đăng bài đồng thương hiệu. Thêm `"cat_luoi": "2x2"` (hoặc `1x3`, `3x3`) ở ấn phẩm để xuất kèm các ô cắt lưới cho bài ghép. Font viết tay/serif/tròn có sẵn trong mẫu (bản quyền OFL).
+- Không có ảnh chụp đẹp → không dùng mẫu ảnh; ghi brief chụp (concept, ánh sáng, đạo cụ, tông màu, góc máy) vào `brief-anh.md` để thợ chụp/designer người thực hiện.
