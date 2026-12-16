@@ -36,6 +36,8 @@
 | `do-luong-hieu-qua` | North Star, cây KPI, tính ngược phễu, tracking, báo cáo & tối ưu | `07-khung-do-luong.md`, `bang-kpi.csv`, `bao-cao/` |
 | `kiem-duyet-chat-luong` | Chấm điểm, pháp lý quảng cáo VN, chính sách nền tảng, bản sửa | `kiem-duyet/` |
 
+Bảng điều khiển trực quan: mở `content-team/bang-dieu-khien.html` bằng trình duyệt.
+
 Định nghĩa agent: `.claude/agents/` · Lệnh điều phối: `.claude/commands/` · Quy chuẩn: `content-team/playbooks/`.
 
 ## 2. Cách dùng

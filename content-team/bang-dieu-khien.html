@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bảng điều khiển – Đội Agent Content Marketing LATIO</title>
+<style>
+:root{--bg:#050505;--panel:#0d1117;--line:#1f2937;--txt:#e5e7eb;--mute:#8b95a5;--acc:#64CEFB;--ok:#22C55E;--warn:#F5C451;--run:#64CEFB}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:14px/1.45 Inter,system-ui,sans-serif;padding:20px}
+h1{font-size:20px;font-weight:800}h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin-bottom:10px}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.sub{color:var(--mute);font-size:13px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+button{background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font:600 13px Inter,sans-serif;cursor:pointer}
+button.pri{background:var(--acc);color:#04121a;border-color:var(--acc)}
+button:disabled{opacity:.5;cursor:default}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:22px;font-weight:800;color:var(--acc)}.kpi span{color:var(--mute);font-size:12px}
+.grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lead{display:flex;align-items:center;gap:12px;border:1px dashed var(--acc);border-radius:14px;padding:12px;margin-bottom:12px}
+.agents{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:12px;background:#0a0e14;transition:.3s;position:relative;overflow:hidden}
+.card.run{border-color:var(--run);box-shadow:0 0 0 1px var(--run),0 0 24px #64cefb33}
+.card.done{border-color:#22c55e66}
+.av{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:#111827;flex:none}
+.row{display:flex;gap:10px;align-items:center}
+.nm{font-weight:700;font-size:13.5px}.role{color:var(--mute);font-size:12px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.tag.sonnet{color:#c4b5fd;border-color:#7c3aed66}.tag.haiku{color:#86efac;border-color:#16a34a66}.tag.opus{color:#fcd34d;border-color:#d9770666}
+.st{margin-top:10px;font-size:12px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;background:#374151;display:inline-block;margin-right:6px}
+.run .dot{background:var(--run);animation:p 1s infinite}.done .dot{background:var(--ok)}
+@keyframes p{50%{opacity:.25}}
+.task{color:var(--mute);font-size:12px;margin-top:6px;min-height:34px}
+.bar{height:4px;background:#111827;border-radius:4px;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),var(--ok));transition:width .4s}
+.tok{font-variant-numeric:tabular-nums;color:var(--txt)}
+.phases{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 4px}
+.ph{font-size:11.5px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.ph.run{color:#04121a;background:var(--acc);border-color:var(--acc)}.ph.done{color:var(--ok);border-color:#22c55e66}
+.log{height:420px;overflow:auto;font:12.5px/1.5 "JetBrains Mono",ui-monospace,monospace}
+.log div{padding:4px 0;border-bottom:1px solid #111827}.log time{color:var(--mute);margin-right:8px}
+.log .a{color:var(--acc)}.log .o{color:var(--ok)}.log .w{color:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600;font-size:12px}
+.sched td:first-child{font-weight:700}
+.note{color:var(--mute);font-size:12px;margin-top:10px}
+.badge-sim{font-size:11px;color:var(--warn);border:1px solid #f5c45166;border-radius:999px;padding:2px 10px}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div>
+    <h1>Đội Agent Content Marketing · LATIO <span class="badge-sim" id="mode">Đang xem: lần chạy thật gần nhất</span></h1>
+    <div class="sub">1 Trưởng phòng + 10 chuyên viên AI · chế độ tiết kiệm token · không dùng dịch vụ bên thứ ba</div>
+  </div>
+  <div class="btns">
+    <button class="pri" id="b1">▶ Mô phỏng /content-team (khởi tạo sản phẩm)</button>
+    <button id="b2">▶ Mô phỏng /ca-tuan</button>
+    <button id="b3">↺ Lần chạy thật: Giáng sinh</button>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><b id="k1">3/11</b><span>Agent tham gia</span></div>
+  <div class="kpi"><b id="k2">~108K</b><span>Token chuyên viên đã dùng</span></div>
+  <div class="kpi"><b id="k3">3</b><span>Ảnh đã dựng</span></div>
+  <div class="kpi"><b id="k4">4</b><span>Nội dung sẵn đăng</span></div>
+  <div class="kpi"><b id="k5">88/100</b><span>Điểm kiểm duyệt</span></div>
+</div>
+
+<div class="grid">
+  <div class="panel">
+    <div class="lead"><div class="av">🧭</div><div style="flex:1"><div class="nm">Trưởng phòng – Điều phối</div><div class="role" id="leadtask">Giao việc · kiểm soát chất lượng · tổng hợp 00-tong-hop</div></div><span class="tag opus">mô hình phiên chính</span></div>
+    <h2>Tiến độ theo giai đoạn</h2>
+    <div class="phases" id="phases"></div>
+    <h2 style="margin-top:14px">Chuyên viên</h2>
+    <div class="agents" id="agents"></div>
+  </div>
+  <div class="panel">
+    <h2>Nhật ký hoạt động</h2>
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<div class="grid" style="margin-top:16px">
+  <div class="panel">
+    <h2>Lịch vận hành định kỳ (đề xuất – chưa bật)</h2>
+    <table class="sched">
+      <tr><th>Ca</th><th>Giờ (VN)</th><th>Lệnh</th><th>Agent tham gia</th></tr>
+      <tr><td>Ca tuần gộp</td><td>Thứ Hai 07:53</td><td><code>/ca-tuan</code></td><td>Đo lường → Radar đối thủ → Viết → Thiết kế → Kiểm duyệt</td></tr>
+      <tr><td>Rà soát tháng</td><td>Ngày 1, 09:07</td><td><code>/bao-cao-hieu-qua thang</code></td><td>Đo lường, Đối thủ, Giá, Kế hoạch</td></tr>
+      <tr><td>Khi cần (chạy tay)</td><td>—</td><td><code>/radar-doi-thu</code> · <code>/san-xuat-hang-ngay</code></td><td>Theo yêu cầu</td></tr>
+    </table>
+  </div>
+  <div class="panel">
+    <h2>Sản phẩm đang vận hành</h2>
+    <table><tr><th>Slug</th><th>Việc gần nhất</th><th>Trạng thái</th></tr>
+      <tr><td>latio-agency</td><td>Bộ Giáng sinh 2026</td><td style="color:var(--ok)">Đã duyệt · chờ đăng</td></tr>
+    </table>
+    <p class="note">Các nút ▶ là <b>mô phỏng</b> luồng làm việc (thời gian rút ngắn). Số liệu token khi mô phỏng là ước tính; số liệu "Lần chạy thật" lấy từ phiên chạy 16/12/2026.</p>
+  </div>
+</div>
+
+<script>
+const AG=[
+ {id:'nc',ic:'🔎',nm:'Nghiên cứu thị trường',m:'sonnet',f:'01-nghien-cuu-thi-truong.md'},
+ {id:'dt',ic:'🎯',nm:'Phân tích đối thủ',m:'sonnet',f:'02-phan-tich-doi-thu.md'},
+ {id:'gia',ic:'💰',nm:'Chiến lược giá',m:'sonnet',f:'03-chien-luoc-gia.md'},
+ {id:'tn',ic:'🚀',nm:'Chiến lược thâm nhập',m:'sonnet',f:'04-chien-luoc-tham-nhap.md'},
+ {id:'cl',ic:'🧠',nm:'Chiến lược nội dung',m:'sonnet',f:'05-chien-luoc-noi-dung.md'},
+ {id:'kh',ic:'🗓️',nm:'Kế hoạch nội dung',m:'haiku',f:'06 + lich-noi-dung.csv'},
+ {id:'dl',ic:'📊',nm:'Đo lường hiệu quả',m:'haiku',f:'07 + bang-kpi.csv'},
+ {id:'sx',ic:'✍️',nm:'Sản xuất nội dung',m:'sonnet',f:'noi-dung/'},
+ {id:'tk',ic:'🎨',nm:'Thiết kế',m:'haiku',f:'noi-dung/thiet-ke/'},
+ {id:'qa',ic:'🛡️',nm:'Kiểm duyệt chất lượng',m:'haiku',f:'kiem-duyet/'},
+];
+const $=s=>document.querySelector(s), st={};
+function render(){ $('#agents').innerHTML=AG.map(a=>`<div class="card" id="c-${a.id}">
+  <div class="row"><div class="av">${a.ic}</div><div style="flex:1"><div class="nm">${a.nm}</div><div class="role">${a.f}</div></div><span class="tag ${a.m}">${a.m}</span></div>
+  <div class="task" id="t-${a.id}">Chờ việc</div><div class="bar"><i id="p-${a.id}"></i></div>
+  <div class="st"><span id="s-${a.id}"><span class="dot"></span>Rảnh</span><span class="tok" id="k-${a.id}">0 token</span></div></div>`).join(''); }
+function setA(id,state,task,tok,pct){const c=$('#c-'+id);c.className='card '+(state||'');
+ if(task!=null)$('#t-'+id).textContent=task;
+ $('#s-'+id).innerHTML=`<span class="dot"></span>${state==='run'?'Đang làm':state==='done'?'Xong':'Rảnh'}`;
+ if(tok!=null){st[id]=tok;$('#k-'+id).textContent=tok.toLocaleString('vi-VN')+' token'}
+ if(pct!=null)$('#p-'+id).style.width=pct+'%';}
+function log(t,cls=''){const d=new Date(),l=$('#log');l.insertAdjacentHTML('afterbegin',`<div><time>${d.toLocaleTimeString('vi-VN')}</time><span class="${cls}">${t}</span></div>`)}
+function phases(list,cur){$('#phases').innerHTML=list.map((p,i)=>`<span class="ph ${i<cur?'done':i===cur?'run':''}">${i+1}. ${p}</span>`).join('')}
+function totals(){const s=Object.values(st).reduce((a,b)=>a+b,0);$('#k2').textContent='~'+Math.round(s/1000)+'K';$('#k1').textContent=Object.keys(st).filter(k=>st[k]>0).length+'/11'}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let busy=false;
+async function runSteps(name,PH,steps,final){
+ if(busy)return;busy=true;document.querySelectorAll('button').forEach(b=>b.disabled=true);
+ $('#mode').textContent='Đang xem: MÔ PHỎNG '+name;render();for(const k in st)delete st[k];$('#log').innerHTML='';
+ ['k3','k4','k5'].forEach(k=>$('#'+k).textContent='—');totals();
+ log(`Trưởng phòng nhận lệnh <b>${name}</b>`,'a');
+ for(let i=0;i<steps.length;i++){phases(PH,i);const grp=steps[i];
+  $('#leadtask').textContent='Đang điều phối giai đoạn: '+PH[i];
+  log(`Giao việc song song: ${grp.map(g=>AG.find(a=>a.id===g[0]).nm).join(', ')}`,'a');
+  grp.forEach(g=>setA(g[0],'run',g[1],0,5));
+  const n=12;for(let s=1;s<=n;s++){await sleep(160);grp.forEach(g=>setA(g[0],'run',null,Math.round(g[2]*s/n),Math.round(100*s/n)));totals();}
+  grp.forEach(g=>{setA(g[0],'done',g[1],g[2],100);log(`✓ ${AG.find(a=>a.id===g[0]).nm}: ${g[3]}`,'o')});
+  if(grp.some(g=>g[4]))log(grp.find(g=>g[4])[4],'w');
+ }
+ phases(PH,PH.length);$('#leadtask').textContent='Tổng hợp xong · commit + push';final();log('Hoàn tất. Commit + push lên nhánh làm việc.','o');
+ document.querySelectorAll('button').forEach(b=>b.disabled=false);busy=false;}
+
+$('#b1').onclick=()=>runSteps('/content-team',['Thấu hiểu','Chiến lược KD','Chiến lược ND','Kế hoạch & KPI','Sản xuất','Thiết kế','Kiểm duyệt'],[
+ [['nc','TAM/SAM/SOM, 3 persona, insight',38000,'01 xong – 3 persona, 4 insight'],['dt','5 đối thủ, Ad Library, khoảng trống',41000,'02 xong – 3 khoảng trống thị trường']],
+ [['gia','Giá sàn/trần, gói 3 bậc, hòa vốn',30000,'03 xong – đề xuất 3 gói giá'],['tn','Beachhead, kênh, lộ trình 90 ngày',33000,'04 xong – lộ trình 3 giai đoạn']],
+ [['cl','Big Idea, message house, 5 trụ cột',36000,'05 xong – chọn Big Idea phương án B']],
+ [['kh','Lịch 90 ngày + 30 ngày chi tiết',18000,'06 + CSV 30 ngày'],['dl','North Star, cây KPI, UTM',16000,'07 + bảng KPI']],
+ [['sx','7 bài tuần 1 + 9 mẫu quảng cáo',42000,'16 nội dung sẵn đăng']],
+ [['tk','Hồ sơ thương hiệu + dựng ảnh',14000,'12 ảnh, 1 lần rút gọn chữ','⚠ Thiết kế: 1 ảnh tràn chữ → đã rút gọn và dựng lại']],
+ [['qa','Chấm điểm, pháp lý, chính sách',15000,'DUYỆT 14/16 · 2 bài sửa nhỏ']],
+],()=>{$('#k3').textContent='12';$('#k4').textContent='16';$('#k5').textContent='87/100'});
+
+$('#b2').onclick=()=>runSteps('/ca-tuan',['Đo lường','Radar','Sản xuất','Thiết kế','Kiểm duyệt'],[
+ [['dl','Đọc so-lieu/, so với mục tiêu',12000,'Báo cáo tuần – 5 hành động tối ưu','⚠ Đo lường: CTR quảng cáo A2 < 0,8% → đề xuất thay hook']],
+ [['dt','Radar: thay đổi đối thủ + xu hướng',14000,'2 thay đổi đối thủ, 3 xu hướng']],
+ [['sx','File gộp tuần – 7 ngày tới',30000,'tuan-NN.md: 9 nội dung']],
+ [['tk','Dựng ảnh cho carousel/ưu đãi',9000,'8 ảnh']],
+ [['qa','Duyệt một lượt file gộp',11000,'DUYỆT 9/9']],
+],()=>{$('#k3').textContent='8';$('#k4').textContent='9';$('#k5').textContent='90/100'});
+
+function real(){ if(busy)return; render();for(const k in st)delete st[k];$('#log').innerHTML='';
+ $('#mode').textContent='Đang xem: lần chạy thật gần nhất (16/12/2026)';
+ phases(['Viết nội dung','Thiết kế + Kiểm duyệt (song song)','Trưởng phòng soát & sửa'],3);
+ $('#leadtask').textContent='Bộ Giáng sinh 2026 – đã duyệt, chờ đăng';
+ setA('sx','done','Lời chúc, caption FB, bài LinkedIn (GS-01→04)',32891,100);
+ setA('tk','done','3 ảnh: feed 1080×1350, story 1080×1920, quote',34720,100);
+ setA('qa','done','88/100 – DUYỆT, sửa 3 lỗi nhỏ caption',40937,100);
+ totals();$('#k3').textContent='3';$('#k4').textContent='4';$('#k5').textContent='88/100';
+ [['Trưởng phòng nhận yêu cầu: ảnh chào mừng Giáng sinh','a'],['Thêm mẫu chuc-mung + hồ sơ latio-giang-sinh','a'],
+  ['✓ Sản xuất nội dung: 4 nội dung (32.891 token, 3 lượt công cụ)','o'],
+  ['Giao song song: Thiết kế + Kiểm duyệt','a'],['✓ Thiết kế: 3 ảnh, 0 cảnh báo (34.720 token)','o'],
+  ['✓ Kiểm duyệt: DUYỆT 88/100, 0 lỗi nghiêm trọng (40.937 token)','o'],
+  ['⚠ Trưởng phòng: story trống trải → phóng to chữ; ✦ → ❄; "Merry Christmas" → "Noel 2026"','w'],
+  ['Dựng lại 3 ảnh · commit + push','o']].forEach(x=>log(...x));
+}
+$('#b3').onclick=real; render(); real();
+</script>
+</body>
+</html>
