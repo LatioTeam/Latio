@@ -13,9 +13,13 @@ Sai tệp khách hàng
 Nhắm quá rộng, tiền rơi vào người không mua.
 
 4
-00:00:10,000 --> 00:00:13,000
-Chi phí mỗi đơn sau khi tối ưu (minh họa)
+00:00:10,000 --> 00:00:13,500
+Không đo được điểm nghẽn
 
 5
-00:00:13,000 --> 00:00:16,000
+00:00:13,500 --> 00:00:16,500
+Chi phí mỗi đơn sau khi tối ưu (minh họa)
+
+6
+00:00:16,500 --> 00:00:19,500
 Muốn LATIO audit miễn phí?

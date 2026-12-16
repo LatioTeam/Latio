@@ -4,12 +4,14 @@
   "reels": [
     {
       "ten": "RL-vi-du",
+      "am_thanh": { "nhac": "soi-dong" },
       "canh": [
-        { "loai": "hook", "chu": "Quảng cáo chạy đều mà **không ra đơn**?", "giay": 3 },
+        { "loai": "hook", "chu": "Quảng cáo chạy đều mà **không ra đơn**?", "anh": "public/multiplatform_ads_tech_1777883572690.png", "anh_kieu": "nen", "giay": 3 },
         { "loai": "y", "so": "1", "chu": "Hook 3 giây đầu quá yếu", "phu": "Người xem lướt qua trước khi hiểu bạn bán gì.", "giay": 3.5 },
-        { "loai": "y", "so": "2", "chu": "Sai tệp khách hàng", "phu": "Nhắm quá rộng, tiền rơi vào người không mua.", "giay": 3.5 },
+        { "loai": "y", "chu": "Sai **tệp khách hàng**", "phu": "Nhắm quá rộng, tiền rơi vào người không mua.", "icon": "target", "giay": 3.5 },
+        { "loai": "y", "chu": "Không đo được **điểm nghẽn**", "anh": "public/marketing_audit_visualization_1777883404259.png", "giay": 3.5 },
         { "loai": "so", "so": "-41%", "chu": "Chi phí mỗi đơn sau khi tối ưu (minh họa)", "giay": 3 },
-        { "loai": "cta", "chu": "Muốn LATIO **audit miễn phí**?", "nut": "Nhắn tin ngay", "giay": 3 }
+        { "loai": "cta", "chu": "Muốn LATIO **audit miễn phí**?", "nut": "Nhắn tin ngay", "icon": "rocket", "giay": 3 }
       ]
     }
   ]

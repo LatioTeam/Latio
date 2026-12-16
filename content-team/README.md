@@ -83,9 +83,10 @@ Mỗi lần chạy là một phiên mới, đọc trạng thái từ repo rồi 
 - Máy chạy cần Node.js và Playwright (Chromium). Trên phiên Claude Code cloud đã có sẵn.
 
 ### Video ngắn (Reels/TikTok/Shorts)
-- Agent `san-xuat-reels` viết JSON cảnh; `content-team/reels/render-reels.cjs` dựng MP4 trên máy bằng Chromium + ffmpeg (video 15 giây ≈ 30 giây dựng, ~1,5 MB).
+- Agent `san-xuat-reels` viết JSON cảnh; `content-team/reels/render-reels.cjs` dựng MP4 trên máy bằng Chromium + ffmpeg (video 20 giây ≈ 40 giây dựng, ~3 MB).
 - Thử: `node content-team/reels/render-reels.cjs content-team/reels/vi-du/dac-ta.json`.
-- Video xuất ra **câm**: thêm nhạc xu hướng ngay trong TikTok/Instagram khi đăng (vừa có bản quyền, vừa được nền tảng ưu tiên phân phối).
+- **Âm thanh tự tạo trên máy**: nhạc nền theo tâm trạng (sôi động, công nghệ, nhẹ nhàng, lễ hội) + hiệu ứng khớp từng chữ, chuyển cảnh, con số. Không bản quyền. Có thể ghép giọng đọc do người thu.
+- **Minh họa**: ảnh từ kho tư liệu của khách (`san-pham/<slug>/tu-lieu/danh-muc.md`, xem `content-team/tu-lieu/README.md`) và 112 icon mã nguồn mở. Không tự lấy ảnh trên mạng.
 - Video quay người/sản phẩm thật: agent viết shot list + hướng dẫn dựng + phụ đề cho người quay dựng.
 
 ## 5. Đưa số liệu thật vào để đo lường
