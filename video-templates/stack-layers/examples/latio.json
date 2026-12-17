@@ -1,0 +1,66 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "pill": "5 tầng · 18 công cụ ·<b>một luồng dữ liệu</b>",
+  "title1": "Bộ máy Marketing AI",
+  "title2": "5 tầng LATIO vận hành",
+  "sub": "Dữ liệu đi từ trên xuống, qua từng tầng, và <b>đổ ra khách hàng, doanh thu</b>.",
+  "layers": [
+    {
+      "t": "DỮ LIỆU",
+      "d": "Hiểu khách đang làm gì",
+      "chips": [
+        "CRM",
+        "GA4",
+        "Pixel",
+        "Inbox Zalo"
+      ]
+    },
+    {
+      "t": "TRÍ TUỆ",
+      "d": "Phân tích và ra quyết định",
+      "chips": [
+        "Claude",
+        "Agent nghiên cứu",
+        "Chấm điểm lead"
+      ]
+    },
+    {
+      "t": "SÁNG TẠO",
+      "d": "Nội dung đúng người, đúng lúc",
+      "chips": [
+        "Bài viết",
+        "Ảnh AI",
+        "Video ngắn",
+        "Kịch bản"
+      ]
+    },
+    {
+      "t": "PHÂN PHỐI",
+      "d": "Đưa nội dung tới khách",
+      "chips": [
+        "Meta",
+        "TikTok",
+        "Google",
+        "Zalo OA"
+      ]
+    },
+    {
+      "t": "ĐO LƯỜNG",
+      "d": "Biết đồng nào sinh lời",
+      "chips": [
+        "Dashboard",
+        "Báo cáo CEO",
+        "A/B test"
+      ]
+    }
+  ],
+  "result": "Khách hàng & doanh thu",
+  "ctaText": "Bình luận",
+  "ctaWord": "STACK",
+  "duration": 12
+}

@@ -11,6 +11,10 @@ Hướng dẫn đầy đủ (chọn dạng theo loại thông tin, dựng dạng
 | `funnel-compare` | So sánh 2 hành trình | 1080x608, 8 giây |
 | `roadmap-track` | Lộ trình theo mốc (30-60-90 ngày) | 1080x1350, 13 giây |
 | `flywheel` | Vòng lặp tăng trưởng | 1080x1080, 12 giây |
+| `matrix-2x2` | Ma trận ưu tiên/định vị | 1080x1080, 11 giây |
+| `stack-layers` | Bộ công cụ theo tầng | 1080x1350, 12 giây |
+| `checklist-grid` | Bộ prompt/checklist | 1080x1350, 12 giây |
+| `stat-counters` | Case study, số liệu kết quả | 1080x1350, 12 giây |
 
 ## Xuất video
 ```bash

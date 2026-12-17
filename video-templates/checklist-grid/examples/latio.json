@@ -1,0 +1,78 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "title1": "12 prompt marketing",
+  "title2": "LATIO dùng mỗi ngày",
+  "sub": "Copy là chạy, <b>mỗi prompt một việc</b>, từ insight đến báo cáo.",
+  "progressLabel": "sẵn sàng",
+  "items": [
+    {
+      "tag": "INSIGHT",
+      "t": "Đào câu hỏi từ inbox",
+      "d": "Gom 100 tin nhắn thành 10 chủ đề"
+    },
+    {
+      "tag": "INSIGHT",
+      "t": "Soi đối thủ trong 10 phút",
+      "d": "Điểm mạnh, điểm hở, giá"
+    },
+    {
+      "tag": "INSIGHT",
+      "t": "Chân dung khách mua",
+      "d": "Nỗi đau, mong muốn, rào cản"
+    },
+    {
+      "tag": "NỘI DUNG",
+      "t": "Biến phản đối thành bài",
+      "d": "Mỗi lời từ chối là một chủ đề"
+    },
+    {
+      "tag": "NỘI DUNG",
+      "t": "Kịch bản video 30 giây",
+      "d": "Hook, thân, CTA rõ ràng"
+    },
+    {
+      "tag": "NỘI DUNG",
+      "t": "Lịch nội dung 30 ngày",
+      "d": "Theo trụ cột và mùa vụ"
+    },
+    {
+      "tag": "QUẢNG CÁO",
+      "t": "10 mẫu tiêu đề quảng cáo",
+      "d": "Chia theo góc thông điệp"
+    },
+    {
+      "tag": "QUẢNG CÁO",
+      "t": "Đọc số liệu ads",
+      "d": "Cắt gì, tăng gì tuần này"
+    },
+    {
+      "tag": "QUẢNG CÁO",
+      "t": "Landing page bán hàng",
+      "d": "Bố cục và nội dung từng khối"
+    },
+    {
+      "tag": "BÁN HÀNG",
+      "t": "Tin nhắn chăm sóc lead",
+      "d": "Theo nội dung khách đã xem"
+    },
+    {
+      "tag": "BÁN HÀNG",
+      "t": "Kịch bản chốt qua Zalo",
+      "d": "Xử lý 5 lời từ chối hay gặp"
+    },
+    {
+      "tag": "BÁO CÁO",
+      "t": "Báo cáo 1 trang cho CEO",
+      "d": "Kết quả, rủi ro, đề xuất"
+    }
+  ],
+  "cols": 3,
+  "ctaText": "Bình luận",
+  "ctaWord": "PROMPT",
+  "duration": 12
+}

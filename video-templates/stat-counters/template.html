@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi" data-size="1080x1350">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Stat Counters</title>
+<style>
+  :root{--bg:#07050d;--bg2:#120a24;--ink:#f4f1ff;--muted:#a49cc0;--a:#8900ff;--b:#64cefb;--card:#130e24;--line:#2a2145}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:1350px;background:radial-gradient(900px 900px at 50% 50%,var(--bg2),var(--bg) 70%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
+  .pill{position:absolute;top:36px;left:50%;transform:translateX(-50%);height:40px;padding:0 20px;border-radius:20px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);display:flex;align-items:center;font-size:17px;font-weight:700;color:var(--muted);white-space:nowrap;letter-spacing:.5px}
+  .pill b{color:#ffcf5c;margin-left:6px}
+  h1{position:absolute;top:92px;width:100%;text-align:center;font-size:66px;line-height:1.04;font-weight:800;letter-spacing:-2px}
+  h1 .l2{display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+  .card{position:absolute;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
+  #hero{left:40px;right:40px;top:262px;height:220px;display:flex;align-items:center;padding:0 40px;gap:30px}
+  #hnum{font-size:150px;font-weight:900;letter-spacing:-6px;line-height:1;font-variant-numeric:tabular-nums;
+    background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;min-width:460px}
+  #hero .hl{font-size:30px;font-weight:800;line-height:1.2}
+  #hero .hs{font-size:18px;color:var(--muted);margin-top:8px;line-height:1.35}
+  #chart{left:40px;right:40px;top:500px;height:360px;padding:22px 26px}
+  #chart .ct{font-size:20px;font-weight:800}
+  #chart .cs{font-size:15px;color:var(--muted);margin-top:2px}
+  #chart svg{position:absolute;left:26px;top:80px}
+  #wk{position:absolute;padding:3px 9px;border-radius:8px;background:var(--b);color:#07050d;font-size:13px;font-weight:900;transform:translate(-50%,-140%);white-space:nowrap}
+  .tile{top:878px;width:322px;height:160px;padding:20px 22px}
+  .tile .v{font-size:58px;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums;line-height:1.05}
+  .tile .l{font-size:16px;color:var(--muted);margin-top:8px;font-weight:600;line-height:1.3}
+  #ins{left:40px;right:40px;top:1056px;height:76px;display:flex;align-items:center;gap:14px;padding:0 24px;font-size:20px;font-weight:600;color:var(--muted)}
+  #ins b{color:var(--ink)}
+  #ins .ic{flex:none;width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--a),var(--b));display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:#fff}
+  .cta{position:absolute;left:50px;right:50px;top:1196px;height:110px;border-radius:55px;
+    background:linear-gradient(90deg,var(--a),#5b3bff 55%,var(--b));display:flex;align-items:center;justify-content:center;
+    font-size:46px;font-weight:800;color:#fff;box-shadow:0 18px 60px rgba(137,0,255,.35)}
+  .cta span{color:#07050d;background:#fff;border-radius:14px;padding:2px 16px;margin-left:14px}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div class="pill" id="pill"></div>
+  <h1 id="title"></h1>
+  <div class="card" id="hero"><div id="hnum">0</div><div><div class="hl" id="hl"></div><div class="hs" id="hs"></div></div></div>
+  <div class="card" id="chart"><div class="ct" id="ct"></div><div class="cs" id="cs"></div><svg id="cv"></svg><div id="wk"></div></div>
+  <div id="tiles"></div>
+  <div class="card" id="ins"><div class="ic">!</div><div id="inst"></div></div>
+  <div class="cta" id="cta"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const DEFAULT={
+  colors:{a:"#8900ff",b:"#64cefb",bg:"#07050d",bg2:"#120a24"},
+  pill:'CASE STUDY ·<b>SỐ LIỆU MINH HỌA</b>',
+  title1:"Chuỗi spa 3 chi nhánh", title2:"sau 90 ngày cùng LATIO",
+  hero:{v:212,pre:"+",suf:"%",label:"lead từ Zalo & Messenger",sub:"So với 90 ngày trước khi triển khai"},
+  chart:{title:"Lịch hẹn mỗi tuần",sub:"12 tuần triển khai",points:[38,41,40,52,58,63,71,79,84,96,104,118],xLabel:"Tuần"},
+  tiles:[{v:38,pre:"-",suf:"%",l:"chi phí mỗi lead"},{v:1240,l:"lịch hẹn mới"},{v:4.6,dec:1,suf:"x",l:"ROAS quảng cáo"}],
+  insight:'<b>Điều tạo khác biệt:</b> nội dung viết từ chính câu hỏi trong inbox.',
+  ctaText:"Bình luận", ctaWord:"CASE", duration:12
+};
+const C=Object.assign({},DEFAULT,window.CONFIG||{});for(const k of['colors','hero','chart'])C[k]=Object.assign({},DEFAULT[k],(window.CONFIG||{})[k]||{});
+const rs=document.documentElement.style;for(const k of['a','b','bg','bg2'])rs.setProperty('--'+k,C.colors[k]);
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg';
+const svg=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+const fmt=(v,dec=0)=>dec?v.toFixed(dec).replace('.',','):Math.round(v).toLocaleString('vi-VN');
+$('pill').innerHTML=C.pill;$('title').innerHTML=C.title1+'<span class="l2">'+C.title2+'</span>';
+$('hl').textContent=C.hero.label;$('hs').textContent=C.hero.sub;$('ct').textContent=C.chart.title;$('cs').textContent=C.chart.sub;
+$('inst').innerHTML=C.insight;$('cta').innerHTML=C.ctaText+' <span>“'+C.ctaWord+'”</span>';
+const tiles=C.tiles.map((x,i)=>{const d=document.createElement('div');d.className='card tile';d.style.left=(40+i*339)+'px';
+  d.innerHTML=`<div class="v">0</div><div class="l">${x.l}</div>`;$('tiles').appendChild(d);return d});
+/* biểu đồ */
+const CV=$('cv'),W=948,H=250;CV.setAttribute('width',W);CV.setAttribute('height',H);
+const P=C.chart.points,maxV=Math.max(...P)*1.12,px=i=>20+i*(W-40)/(P.length-1),py=v=>H-20-v/maxV*(H-40);
+for(let k=0;k<=3;k++)svg('line',{x1:0,x2:W,y1:20+k*(H-40)/3,y2:20+k*(H-40)/3,stroke:'#1f1838','stroke-width':1},CV);
+const defs=svg('defs',{},CV),ag=svg('linearGradient',{id:'ag',x1:0,y1:0,x2:0,y2:1},defs);
+ag.innerHTML=`<stop offset="0" stop-color="${hexA(C.colors.a,.45)}"/><stop offset="1" stop-color="${hexA(C.colors.a,0)}"/>`;
+const lg=svg('linearGradient',{id:'lg',x1:0,y1:0,x2:1,y2:0},defs);lg.innerHTML=`<stop offset="0" stop-color="${C.colors.a}"/><stop offset="1" stop-color="${C.colors.b}"/>`;
+const area=svg('path',{fill:'url(#ag)'},CV),line=svg('path',{fill:'none',stroke:'url(#lg)','stroke-width':5,'stroke-linecap':'round','stroke-linejoin':'round'},CV);
+const dots=P.map((v,i)=>svg('circle',{cx:px(i),cy:py(v),r:5,fill:'#130e24',stroke:'#2a2145','stroke-width':2.5},CV));
+const head=svg('circle',{r:9,fill:'#fff'},CV);
+/* timeline */
+const T=C.duration,H0=0.7,H1=2.8,C0=2.4,C1=6.4,TI0=6.2,TD=0.4,TL=1.2,I0=8.4,END=I0;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},lerp=(a,b,v)=>a+(b-a)*v;
+const outQ=v=>1-Math.pow(1-clamp(v),3);
+const ptT=i=>C0+i/(P.length-1)*(C1-C0);
+window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[{t:H0,type:'whoosh'}];for(let k=0;k<12;k++)c.push({t:H0+outQ(k/12)*(H1-H0)*0.9,type:'tick',pitch:k/12});
+  c.push({t:H1,type:'pluck',pitch:.9});P.forEach((_,i)=>c.push({t:ptT(i),type:'tick',pitch:.2+i/P.length*.7,pan:-.7+i/(P.length-1)*1.4}));
+  tiles.forEach((_,i)=>c.push({t:TI0+i*TD,type:'pop',pan:-.6+i*.6},{t:TI0+i*TD+TL,type:'pluck',pitch:.5+i*.1,pan:-.6+i*.6}));
+  c.push({t:I0,type:'chime'},{t:I0+1,type:'ding'});return c};
+window.renderAt=function(t){
+  const hp=outQ((t-H0)/(H1-H0));$('hnum').textContent=(C.hero.pre||'')+fmt(C.hero.v*hp,C.hero.dec)+(C.hero.suf||'');
+  $('hero').style.borderColor=t>=H1?hexA(C.colors.b,.6):'#2a2145';$('hero').style.boxShadow=t>=H1?`0 0 ${30*Math.exp(-(t-H1)*1.5)+8}px ${hexA(C.colors.a,.45)}`:'none';
+  const cp=clamp((t-C0)/(C1-C0)),f=cp*(P.length-1),k=Math.floor(f),u=f-k;
+  const pts=[];for(let i=0;i<=Math.min(k,P.length-1);i++)pts.push([px(i),py(P[i])]);
+  if(k<P.length-1&&cp>0)pts.push([lerp(px(k),px(k+1),u),lerp(py(P[k]),py(P[k+1]),u)]);
+  if(cp>0){line.setAttribute('d','M'+pts.map(p=>p.join(',')).join(' L'));
+    area.setAttribute('d','M'+pts[0][0]+','+(H-20)+' L'+pts.map(p=>p.join(',')).join(' L')+' L'+pts[pts.length-1][0]+','+(H-20)+'Z');
+    const hd=pts[pts.length-1];head.setAttribute('cx',hd[0]);head.setAttribute('cy',hd[1]);head.style.opacity=1;head.style.filter=`drop-shadow(0 0 10px ${C.colors.b})`;
+    $('wk').style.left=(26+hd[0])+'px';$('wk').style.top=(80+hd[1])+'px';$('wk').style.opacity=1;
+    $('wk').textContent=`${C.chart.xLabel} ${Math.min(P.length,k+1)}: ${Math.round(k<P.length-1?lerp(P[k],P[k+1],u):P[P.length-1])}`}
+  else{line.setAttribute('d','');area.setAttribute('d','');head.style.opacity=0;$('wk').style.opacity=0}
+  dots.forEach((d,i)=>{const on=t>=ptT(i);d.setAttribute('fill',on?C.colors.b:'#130e24');d.setAttribute('stroke',on?'#fff':'#2a2145')});
+  tiles.forEach((d,i)=>{const x=C.tiles[i],p=clamp((t-TI0-i*TD)/0.3),q=outQ((t-TI0-i*TD)/TL);
+    d.style.opacity=lerp(.35,1,p);d.style.transform=`translateY(${lerp(16,0,ease(p))}px)`;
+    d.querySelector('.v').textContent=(x.pre||'')+fmt(x.v*q,x.dec)+(x.suf||'');d.querySelector('.v').style.color=q>0?C.colors.b:'#a49cc0';
+    d.style.borderColor=q>=1?hexA(C.colors.a,.7):'#2a2145'});
+  const ip=ease((t-I0)/0.5);$('ins').style.opacity=lerp(.3,1,ip);$('ins').style.borderColor=ip>0?hexA(C.colors.b,.6):'#2a2145';
+  $('cta').style.transform=`scale(${t>END?1+0.025*Math.sin((t-END)*7):1})`;
+  $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+renderAt(0);
+if(location.hash==='#play'){const s0=performance.now();(function f(){renderAt(((performance.now()-s0)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>

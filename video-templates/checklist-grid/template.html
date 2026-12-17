@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi" data-size="1080x1350">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Checklist Grid</title>
+<style>
+  :root{--bg:#07050d;--bg2:#120a24;--ink:#f4f1ff;--muted:#a49cc0;--a:#8900ff;--b:#64cefb;--card:#130e24;--line:#2a2145}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:1350px;background:radial-gradient(900px 900px at 50% 55%,var(--bg2),var(--bg) 70%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
+  h1{position:absolute;top:40px;width:100%;text-align:center;font-size:74px;line-height:1.02;font-weight:800;letter-spacing:-2.4px}
+  h1 .l2{display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+  .sub{position:absolute;top:208px;left:90px;right:90px;text-align:center;font-size:21px;line-height:1.4;color:var(--muted);font-weight:500}
+  .sub b{color:var(--ink)}
+  .prog{position:absolute;left:40px;right:40px;top:290px;height:46px;display:flex;align-items:center;gap:16px}
+  .prog .bar{flex:1;height:12px;border-radius:6px;background:#1c1533;overflow:hidden}
+  .prog .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+  .prog .lb{font-size:19px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .cd{position:absolute;width:322px;height:176px;perspective:900px}
+  .cd .in{position:absolute;inset:0;border-radius:18px;background:var(--card);border:1.5px solid var(--line);padding:16px 18px;transform-origin:center;backface-visibility:hidden}
+  .cd .top{display:flex;align-items:center;gap:10px}
+  .cd .no{font-size:15px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+  .cd .tg{font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:10px;border:1.5px solid var(--line);color:var(--b);letter-spacing:.5px}
+  .cd .t{font-size:21px;font-weight:800;line-height:1.2;margin-top:12px}
+  .cd .d{font-size:15px;color:var(--muted);margin-top:6px;line-height:1.3}
+  .cd svg{position:absolute;right:14px;top:12px;width:34px;height:34px}
+  .cta{position:absolute;left:50px;right:50px;top:1196px;height:110px;border-radius:55px;
+    background:linear-gradient(90deg,var(--a),#5b3bff 55%,var(--b));display:flex;align-items:center;justify-content:center;
+    font-size:46px;font-weight:800;color:#fff;box-shadow:0 18px 60px rgba(137,0,255,.35)}
+  .cta span{color:#07050d;background:#fff;border-radius:14px;padding:2px 16px;margin-left:14px}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="prog"><div class="lb" id="plb"></div><div class="bar"><i id="pbar"></i></div></div>
+  <div id="grid"></div>
+  <div class="cta" id="cta"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const DEFAULT={
+  colors:{a:"#8900ff",b:"#64cefb",bg:"#07050d",bg2:"#120a24"},
+  title1:"12 prompt marketing", title2:"LATIO dùng mỗi ngày",
+  sub:'Copy là chạy, <b>mỗi prompt một việc</b>, từ insight đến báo cáo.',
+  progressLabel:"sẵn sàng",
+  items:[
+    {tag:"INSIGHT",t:"Đào câu hỏi từ inbox",d:"Gom 100 tin nhắn thành 10 chủ đề"},
+    {tag:"INSIGHT",t:"Soi đối thủ trong 10 phút",d:"Điểm mạnh, điểm hở, giá"},
+    {tag:"INSIGHT",t:"Chân dung khách mua",d:"Nỗi đau, mong muốn, rào cản"},
+    {tag:"NỘI DUNG",t:"Biến phản đối thành bài",d:"Mỗi lời từ chối là một chủ đề"},
+    {tag:"NỘI DUNG",t:"Kịch bản video 30 giây",d:"Hook, thân, CTA rõ ràng"},
+    {tag:"NỘI DUNG",t:"Lịch nội dung 30 ngày",d:"Theo trụ cột và mùa vụ"},
+    {tag:"QUẢNG CÁO",t:"10 mẫu tiêu đề quảng cáo",d:"Chia theo góc thông điệp"},
+    {tag:"QUẢNG CÁO",t:"Đọc số liệu ads",d:"Cắt gì, tăng gì tuần này"},
+    {tag:"QUẢNG CÁO",t:"Landing page bán hàng",d:"Bố cục và nội dung từng khối"},
+    {tag:"BÁN HÀNG",t:"Tin nhắn chăm sóc lead",d:"Theo nội dung khách đã xem"},
+    {tag:"BÁN HÀNG",t:"Kịch bản chốt qua Zalo",d:"Xử lý 5 lời từ chối hay gặp"},
+    {tag:"BÁO CÁO",t:"Báo cáo 1 trang cho CEO",d:"Kết quả, rủi ro, đề xuất"}],
+  cols:3, ctaText:"Bình luận", ctaWord:"PROMPT", duration:12
+};
+const C=Object.assign({},DEFAULT,window.CONFIG||{});C.colors=Object.assign({},DEFAULT.colors,(window.CONFIG||{}).colors||{});
+const rs=document.documentElement.style;for(const k of['a','b','bg','bg2'])rs.setProperty('--'+k,C.colors[k]);
+const $=id=>document.getElementById(id);
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+$('title').innerHTML=C.title1+'<span class="l2">'+C.title2+'</span>';$('sub').innerHTML=C.sub;$('cta').innerHTML=C.ctaText+' <span>“'+C.ctaWord+'”</span>';
+const N=C.items.length,COLS=C.cols,ROWS=Math.ceil(N/COLS),GX=16,GY=16,GW=(1000-(COLS-1)*GX)/COLS,GH=Math.min(176,(1166-360-(ROWS-1)*GY)/ROWS);
+const cards=C.items.map((it,i)=>{const r=Math.floor(i/COLS),c=i%COLS;
+  const d=document.createElement('div');d.className='cd';d.style.cssText=`left:${40+c*(GW+GX)}px;top:${360+r*(GH+GY)}px;width:${GW}px;height:${GH}px`;
+  d.innerHTML=`<div class="in"><div class="top"><div class="no">${String(i+1).padStart(2,'0')}</div><div class="tg">${it.tag}</div></div><div class="t">${it.t}</div><div class="d">${it.d}</div>
+   <svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="none" stroke="#2a2145" stroke-width="2.5"/><path d="M10 17.5l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="24" stroke-dashoffset="24"/></svg></div>`;
+  $('grid').appendChild(d);const s=d.querySelector('svg');return{el:d,in:d.querySelector('.in'),ring:s.querySelector('circle'),tick:s.querySelector('path'),tg:d.querySelector('.tg')}});
+const T=C.duration,I0=0.8,DI=Math.min(0.62,6.8/N),END=I0+(N-1)*DI+0.7;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},lerp=(a,b,v)=>a+(b-a)*v;
+const flipT=i=>I0+i*DI,tickT=i=>flipT(i)+0.35;
+window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[];cards.forEach((cd,i)=>{const col=(parseFloat(cd.el.style.left)-40)/(GW+GX),pan=(col/(COLS-1||1))*1.2-.6;
+  c.push({t:flipT(i),type:'whoosh',pan},{t:tickT(i),type:'click',pan},{t:tickT(i),type:'tick',pitch:i/N,pan})});
+  c.push({t:END,type:'chime'},{t:END+1,type:'ding'});return c};
+window.renderAt=function(t){let done=0;
+  cards.forEach((cd,i)=>{const p=clamp((t-flipT(i))/0.45),tk=clamp((t-tickT(i))/0.3),on=t>=tickT(i);if(on)done++;
+    cd.in.style.transform=`rotateY(${lerp(90,0,ease(p))}deg)`;cd.in.style.opacity=p>0?1:0;
+    const wave=t>=END?Math.max(0,Math.sin((t-END)*3-i*0.35))*Math.exp(-(t-END)*.6):0;
+    cd.in.style.borderColor=on?hexA(C.colors.a,.5+.5*wave):'#2a2145';
+    cd.in.style.background=on?`linear-gradient(135deg,${hexA(C.colors.a,.12+.25*wave)},transparent),#130e24`:'#130e24';
+    cd.in.style.boxShadow=on?`0 0 ${8+36*wave+(1-tk)*24}px ${hexA(C.colors.a,.45)}`:'none';
+    cd.ring.setAttribute('fill',on?C.colors.a:'none');cd.ring.setAttribute('stroke',on?C.colors.b:'#2a2145');
+    cd.tick.setAttribute('stroke-dashoffset',24*(1-ease(tk)));cd.tg.style.borderColor=on?hexA(C.colors.b,.6):'#2a2145'});
+  $('plb').textContent=`${done}/${N} ${C.progressLabel}`;$('pbar').style.width=(done/N*100)+'%';
+  $('cta').style.transform=`scale(${t>END?1+0.025*Math.sin((t-END)*7):1})`;
+  $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+renderAt(0);
+if(location.hash==='#play'){const s0=performance.now();(function f(){renderAt(((performance.now()-s0)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>

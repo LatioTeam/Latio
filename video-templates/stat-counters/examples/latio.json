@@ -1,0 +1,59 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "pill": "CASE STUDY ·<b>SỐ LIỆU MINH HỌA</b>",
+  "title1": "Chuỗi spa 3 chi nhánh",
+  "title2": "sau 90 ngày cùng LATIO",
+  "hero": {
+    "v": 212,
+    "pre": "+",
+    "suf": "%",
+    "label": "lead từ Zalo & Messenger",
+    "sub": "So với 90 ngày trước khi triển khai"
+  },
+  "chart": {
+    "title": "Lịch hẹn mỗi tuần",
+    "sub": "12 tuần triển khai",
+    "points": [
+      38,
+      41,
+      40,
+      52,
+      58,
+      63,
+      71,
+      79,
+      84,
+      96,
+      104,
+      118
+    ],
+    "xLabel": "Tuần"
+  },
+  "tiles": [
+    {
+      "v": 38,
+      "pre": "-",
+      "suf": "%",
+      "l": "chi phí mỗi lead"
+    },
+    {
+      "v": 1240,
+      "l": "lịch hẹn mới"
+    },
+    {
+      "v": 4.6,
+      "dec": 1,
+      "suf": "x",
+      "l": "ROAS quảng cáo"
+    }
+  ],
+  "insight": "<b>Điều tạo khác biệt:</b> nội dung viết từ chính câu hỏi trong inbox.",
+  "ctaText": "Bình luận",
+  "ctaWord": "CASE",
+  "duration": 12
+}

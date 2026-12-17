@@ -19,13 +19,13 @@ Mọi thứ nằm trong `video-templates/` của repo này:
 | Playbook/framework gồm 3-6 giai đoạn, mỗi giai đoạn 4 việc | Fan Playbook: rẻ quạt giai đoạn, hàng thẻ quy trình sáng theo từng giai đoạn | `fan-playbook` | 1080x1350, 14 giây | Có sẵn |
 | So sánh 2 hành trình/2 cách làm (cũ - mới, Google - AI, trước - sau) | So sánh 2 phễu: sơ đồ luồng 2 làn, hạt sáng chạy dọc đường nối | `funnel-compare` | 1080x608, 8 giây | Có sẵn |
 | Lộ trình theo mốc (30-60-90 ngày, roadmap quý): các giai đoạn, mỗi giai đoạn 2-4 cột mốc, kèm mục tiêu cuối kỳ | Roadmap: trục dọc có bộ đếm ngày chạy xuống, cột mốc trượt vào hai bên, mục tiêu đếm lên | `roadmap-track` | 1080x1350, 13 giây | Có sẵn |
-| Ma trận ưu tiên/định vị 2x2 | Matrix: 4 ô, các chấm bay vào đúng ô | `matrix-2x2` | 1080x1080 | Chưa dựng |
+| Ma trận ưu tiên/định vị 2x2: 6-10 hạng mục có toạ độ x, y từ 0 đến 1 | Matrix: các chấm bay theo đường cong vào đúng ô, ô trọng tâm sáng lên cuối | `matrix-2x2` | 1080x1080, 11 giây | Có sẵn |
 | Vòng lặp tăng trưởng/flywheel: 4-8 khâu nối vòng | Flywheel: sao chổi chạy quanh vòng, mỗi vòng nhanh hơn, hệ số "đà" ở giữa tăng dần | `flywheel` | 1080x1080, 12 giây | Có sẵn |
-| Bộ công cụ theo tầng (tech stack, kiến trúc agent) | Stack: các tầng xếp chồng, dữ liệu chảy lên | `stack-layers` | 1080x1350 | Chưa dựng |
-| Bộ prompt/checklist nhiều mục | Grid: lưới thẻ lật/tick lần lượt, bộ đếm | `checklist-grid` | 1080x1350 | Chưa dựng |
-| Số liệu kết quả, case study | Stat counters: các số đếm lên, biểu đồ mọc | `stat-counters` | 1080x1350 | Chưa dựng |
+| Bộ công cụ theo tầng (tech stack, kiến trúc agent): 3-6 tầng, mỗi tầng 2-4 công cụ | Stack: các tầng rơi xuống xếp chồng, dữ liệu chảy qua, đổ vào ô kết quả | `stack-layers` | 1080x1350, 12 giây | Có sẵn |
+| Bộ prompt/checklist 6-15 mục, có nhãn nhóm | Grid: thẻ lật ra, được tick lần lượt, thanh tiến độ chạy | `checklist-grid` | 1080x1350, 12 giây | Có sẵn |
+| Số liệu kết quả, case study: 1 số chính, 1 chuỗi theo thời gian, 3 chỉ số phụ | Stat counters: số lớn đếm lên, biểu đồ đường tự vẽ, 3 ô chỉ số, câu rút ra | `stat-counters` | 1080x1350, 12 giây | Có sẵn |
 
-Nếu thông tin hợp một dạng "Chưa dựng", dựng template mới theo Bước 4 rồi cập nhật bảng này thành "Có sẵn".
+Cả 9 dạng đều có sẵn. Nếu thông tin không hợp dạng nào, dựng dạng mới theo Bước 4 rồi thêm một dòng vào bảng.
 Nếu không chắc, hỏi người dùng một câu, kèm 2 dạng gợi ý.
 
 ## Bước 2: viết nội dung (config JSON)
@@ -37,7 +37,8 @@ Nếu không chắc, hỏi người dùng một câu, kèm 2 dạng gợi ý.
    - Funnel: câu hỏi ~38 ký tự.
    - Roadmap: tiêu đề cột mốc ~30 ký tự, mô tả ~40 ký tự, một dòng.
    - Flywheel: tên khâu ~18 ký tự, mô tả ~26 ký tự.
-4. Mục tiêu và hệ số trong Roadmap, Flywheel là số minh họa. Gọi là "mục tiêu", không gọi là "kết quả".
+4. Với Stat counters: chỉ dùng số thật khi khách đã đồng ý công bố. Nếu không, giữ nhãn "SỐ LIỆU MINH HỌA" và không ghi tên thật của khách.
+   Mục tiêu và hệ số trong Roadmap, Flywheel là số minh họa. Gọi là "mục tiêu", không gọi là "kết quả".
 3. Không đặt số liệu như thể là kết quả thật nếu người dùng không đưa. Ghi rõ là số minh họa và nhắc người dùng duyệt.
 5. Màu mặc định là màu LATIO (`#8900ff`, `#64cefb` trên nền `#07050d`). Làm cho ngành/khách khác thì đổi `colors`.
 6. Từ khóa CTA ngắn, viết hoa (ví dụ "SPA", "SEO"). Không dùng logo hay thương hiệu của bên khác.

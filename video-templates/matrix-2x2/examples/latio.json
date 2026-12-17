@@ -1,0 +1,77 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "title1": "Ma trận ưu tiên kênh",
+  "title2": "cách LATIO chọn việc làm trước",
+  "sub": "Mỗi kênh được chấm theo <b>tác động doanh thu</b> và <b>công sức bỏ ra</b>. Ô trên bên trái làm trước.",
+  "xAxis": "CÔNG SỨC  →",
+  "yAxis": "TÁC ĐỘNG  →",
+  "quads": [
+    {
+      "h": "LÀM NGAY",
+      "x": "Tác động cao, ít công sức"
+    },
+    {
+      "h": "ĐẦU TƯ DÀI HẠN",
+      "x": "Tác động cao, nhiều công sức"
+    },
+    {
+      "h": "GIAO CHO AI",
+      "x": "Ít tác động, làm tự động"
+    },
+    {
+      "h": "TẠM GÁC",
+      "x": "Ít tác động, tốn công"
+    }
+  ],
+  "focus": 0,
+  "items": [
+    {
+      "t": "Review Google Maps",
+      "x": 0.14,
+      "y": 0.2
+    },
+    {
+      "t": "Video ngắn từ câu hỏi khách",
+      "x": 0.27,
+      "y": 0.34
+    },
+    {
+      "t": "SEO trang dịch vụ",
+      "x": 0.38,
+      "y": 0.12
+    },
+    {
+      "t": "Website mới",
+      "x": 0.8,
+      "y": 0.24
+    },
+    {
+      "t": "Chương trình KOC",
+      "x": 0.64,
+      "y": 0.4
+    },
+    {
+      "t": "Báo cáo tuần",
+      "x": 0.16,
+      "y": 0.7
+    },
+    {
+      "t": "Chatbot Zalo",
+      "x": 0.33,
+      "y": 0.58
+    },
+    {
+      "t": "Hội chợ triển lãm",
+      "x": 0.76,
+      "y": 0.8
+    }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "KÊNH",
+  "duration": 11
+}
