@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-size="1080x1350">
 <head>
 <meta charset="utf-8">
 <title>LATIO – Dial Infographic</title>
@@ -209,6 +209,13 @@ window.renderAt=function(t){
   $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
 };
 window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[];
+  cards.forEach((cd,i)=>{const t0=START+i*STEP,pan=cd.left?-.6:.6;
+    c.push({t:t0,type:'whoosh',pan},{t:t0,type:'pluck',pitch:i/N,pan});
+    for(let j=0;j<D;j++)c.push({t:t0+(j+.5)/D*STEP,type:'tick',pitch:(i*D+j)/TOTAL,pan})});
+  c.push({t:START+N*STEP,type:'chime'});
+  C.outputs.forEach((_,i)=>c.push({t:OUT0+i*.25,type:'pop'}));
+  c.push({t:CLICK,type:'click',pan:.5},{t:CLICK+.06,type:'ding',pan:.5});return c};
 renderAt(window.PREVIEW_T!==undefined?window.PREVIEW_T:0);
 /* xem trực tiếp trong trình duyệt: mở file với #play */
 if(location.hash==='#play'){const s=performance.now();(function f(){renderAt(((performance.now()-s)/1000)%T);requestAnimationFrame(f)})()}

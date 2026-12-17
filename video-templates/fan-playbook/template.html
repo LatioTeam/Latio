@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Fan Playbook</title>
+<style>
+  :root{--bg:#07050d;--bg2:#120a24;--ink:#f4f1ff;--muted:#a49cc0;--a:#8900ff;--b:#64cefb;--card:#130e24;--line:#2a2145}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:1350px;background:radial-gradient(1000px 800px at 20% 52%,var(--bg2),var(--bg) 70%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
+  h1{position:absolute;top:44px;width:100%;text-align:center;font-size:74px;line-height:1.02;font-weight:800;letter-spacing:-2.4px}
+  h1 .l2{display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+  .sub{position:absolute;top:224px;left:40px;right:40px;text-align:center;font-size:21px;line-height:1.4;color:var(--muted);font-weight:500}
+  .sub b{color:var(--ink)}
+  svg#g{position:absolute;inset:0}
+  .wl{position:absolute;text-align:center;transform:translate(-50%,-50%);pointer-events:none}
+  .wl .k{font-size:15px;font-weight:800;letter-spacing:1px}
+  .wl .nm{font-size:21px;font-weight:800;letter-spacing:.5px;margin-top:2px;white-space:nowrap}
+  #hub{position:absolute;left:32px;top:592px;width:236px;height:236px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#24124a,#0b0716 75%);border:3px solid #3a2a66;
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #hub .brand{font-size:30px;font-weight:900;letter-spacing:2px}
+  #hnum{font-size:64px;font-weight:800;line-height:1;letter-spacing:-2px;font-variant-numeric:tabular-nums;margin-top:4px}
+  #hub .lbl{font-size:13px;font-weight:800;letter-spacing:2px;color:var(--b);margin-top:4px}
+  .card{position:absolute;width:137px;height:144px;overflow:hidden;border-radius:12px;padding:10px 9px;border:1.5px solid transparent}
+  .card .ic{width:22px;height:22px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card .t{font-size:15px;font-weight:800;line-height:1.15;margin-top:6px;color:#cfc8e6}
+  .card .d{font-size:12px;line-height:1.3;color:var(--muted);margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .s{font-family:ui-monospace,Menlo,monospace;font-size:10px;color:#6f6790;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .feat{position:absolute;top:1118px;width:320px;display:flex;gap:12px;align-items:flex-start}
+  .feat svg{flex:none;width:30px;height:30px;stroke:var(--b);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .feat .h{font-size:17px;font-weight:800;letter-spacing:.5px}
+  .feat .x{font-size:15px;color:var(--muted);margin-top:3px}
+  .cta{position:absolute;left:40px;right:40px;top:1200px;height:110px;border-radius:24px;
+    background:linear-gradient(90deg,var(--a),#5b3bff 55%,var(--b));display:flex;align-items:center;justify-content:center;
+    font-size:48px;font-weight:900;letter-spacing:-.5px;color:#fff;box-shadow:0 18px 60px rgba(137,0,255,.35)}
+  .cta span{color:#07050d;background:#fff;border-radius:14px;padding:2px 18px;margin-left:16px}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <svg id="g" width="1080" height="1350"></svg>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div id="labels"></div>
+  <div id="hub"><div class="brand" id="brand"></div><div id="hnum">0</div><div class="lbl" id="hlbl"></div></div>
+  <div id="cards"></div>
+  <div id="feats"></div>
+  <div class="cta" id="cta"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const ICONS={
+ search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',
+ chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ sparkle:'<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+ down:'<path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/>',
+ wrench:'<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ coin:'<circle cx="12" cy="12" r="9"/><path d="M15 9c-1-1-5-1.5-5 1s5 1.5 5 4-4 2-5 1M12 6v2M12 16v2"/>',
+ refresh:'<path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6"/><circle cx="17" cy="8" r="2.5"/><path d="M17 14c3 0 5 2 5 5"/>',
+ flag:'<path d="M5 21V4h11l-2 4 2 4H5"/>',
+ doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',
+ ticket:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h10M7 14h6"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+ check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ pie:'<path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3a7 7 0 0 1 6 6h-6z"/>',
+ history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/>',
+ board:'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 3 2 4-4M8 21h8"/>'
+};
+const DEFAULT={
+  colors:{a:"#8900ff",b:"#64cefb",bg:"#07050d",bg2:"#120a24"},
+  title1:"Playbook SEO thời AI", title2:"trọn bộ của LATIO",
+  sub:'<b>20 quy trình</b> trong 5 giai đoạn, từ tín hiệu tìm kiếm đến báo cáo CEO.<br><b>Chạy cùng đội AI của LATIO.</b>',
+  brand:"LATIO", hubLabel:"QUY TRÌNH",
+  stages:[
+    {k:"01",name:"QUÉT",items:[
+      {i:"search",t:"Từ khóa có ý định mua",d:"Gom theo mua, so sánh, tìm hiểu",s:"Search Console"},
+      {i:"chat",t:"Câu hỏi từ inbox",d:"Hotline, Zalo, Messenger thành chủ đề",s:"Nguồn: đội sales"},
+      {i:"target",t:"Đối thủ đang thắng ở đâu",d:"Trang nào kéo khách của họ",s:"Ahrefs, SimilarWeb"},
+      {i:"sparkle",t:"AI nói gì về bạn",d:"ChatGPT, Gemini nhắc tên ai",s:"Theo dõi hàng tuần"}]},
+    {k:"02",name:"CHẨN ĐOÁN",items:[
+      {i:"trend",t:"Traffic cao, đơn thấp",d:"Trang đông khách nhưng không ra tiền",s:"Analytics + CRM"},
+      {i:"down",t:"Bài đang tụt hạng",d:"Sửa, gộp hay bỏ",s:"Search Console"},
+      {i:"wrench",t:"Lỗi tốc độ & index",d:"Điều chặn Google và AI đọc trang",s:"Audit kỹ thuật"},
+      {i:"eye",t:"Vắng mặt trên AI",d:"Câu hỏi nào bạn chưa xuất hiện",s:"AI visibility"}]},
+    {k:"03",name:"LỰA CHỌN",items:[
+      {i:"coin",t:"Ưu tiên trang ra tiền",d:"Trang dịch vụ, bảng giá làm trước",s:"Doanh thu theo trang"},
+      {i:"refresh",t:"Sửa cũ hay viết mới",d:"Tận dụng bài sẵn trước",s:"Dữ liệu tụt hạng"},
+      {i:"users",t:"Nội bộ, agency hay AI",d:"Ai làm, tốn bao nhiêu",s:"Ngân sách của bạn"},
+      {i:"flag",t:"Kế hoạch 90 ngày",d:"Thử với 3 kịch bản kết quả",s:"Từ mọi bước trên"}]},
+    {k:"04",name:"TRIỂN KHAI",items:[
+      {i:"doc",t:"Brief từng trang",d:"Người viết cầm là làm được",s:"Từ trang đã chọn"},
+      {i:"ticket",t:"Việc giao cho dev",d:"Mỗi lỗi một yêu cầu rõ ràng",s:"Lỗi kỹ thuật"},
+      {i:"link",t:"Backlink & báo chí",d:"Chỗ đáng xuất hiện",s:"Nguồn AI hay trích"},
+      {i:"check",t:"Quy trình duyệt",d:"Chỉ đăng khi bạn đồng ý",s:"Đặt một lần"}]},
+    {k:"05",name:"ĐO LƯỜNG",items:[
+      {i:"chart",t:"Doanh thu theo trang",d:"Từ Google và từ AI",s:"Analytics + CRM"},
+      {i:"pie",t:"Thị phần trên AI",d:"Được nhắc, xếp hạng, trích dẫn",s:"Hàng tuần"},
+      {i:"history",t:"Nhật ký thay đổi",d:"Giữ hay hoàn tác từng thay đổi",s:"Change log"},
+      {i:"board",t:"Báo cáo 1 trang cho CEO",d:"Tiến độ, rủi ro, đề xuất",s:"Mọi số liệu trên"}]}
+  ],
+  features:[{i:"doc",h:"PROMPT ĐẦY ĐỦ",x:"Mỗi quy trình, copy là chạy"},{i:"chart",h:"SỐ LIỆU CÓ NGUỒN",x:"Biết mỗi con số từ đâu"},{i:"check",h:"BẠN QUYẾT ĐỊNH",x:"Lựa chọn cuối là của bạn"}],
+  ctaText:"Bình luận", ctaWord:"SEO", duration:14
+};
+const C=Object.assign({},DEFAULT,window.CONFIG||{}); C.colors=Object.assign({},DEFAULT.colors,(window.CONFIG||{}).colors||{});
+const rs=document.documentElement.style; for(const k of ['a','b','bg','bg2']) rs.setProperty('--'+k,C.colors[k]);
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const svg=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||$('g')).appendChild(e);return e};
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+$('title').innerHTML=C.title1+'<span class="l2">'+C.title2+'</span>';
+$('sub').innerHTML=C.sub; $('brand').textContent=C.brand; $('hlbl').textContent=C.hubLabel;
+$('cta').innerHTML=C.ctaText+' <span>“'+C.ctaWord+'”</span>';
+
+const S=C.stages, NS_=S.length, HX=150, HY=710, R1=128, R2=312, SPAN=132, GAP=2.2;
+const defs=svg('defs',{}); const lg=svg('linearGradient',{id:'gw',x1:0,y1:0,x2:1,y2:1},defs);
+svg('stop',{offset:0,'stop-color':C.colors.a},lg); svg('stop',{offset:1,'stop-color':C.colors.b},lg);
+const rad=d=>d*Math.PI/180, P=(r,a)=>[HX+r*Math.cos(rad(a)),HY+r*Math.sin(rad(a))];
+const step=SPAN/NS_, stages=[];
+const ROW0=296, ROWH=164, CX0=470, CW=137, CG=11;
+S.forEach((st,i)=>{
+  const a0=-SPAN/2+i*step+GAP/2, a1=a0+step-GAP, am=(a0+a1)/2;
+  const [x1,y1]=P(R1,a0),[x2,y2]=P(R2,a0),[x3,y3]=P(R2,a1),[x4,y4]=P(R1,a1);
+  const w=svg('path',{d:`M${x1},${y1} L${x2},${y2} A${R2},${R2} 0 0 1 ${x3},${y3} L${x4},${y4} A${R1},${R1} 0 0 0 ${x1},${y1}Z`,fill:'#1a1330',stroke:'#2a2145','stroke-width':1.5});
+  const [lx,ly]=P(222,am);
+  const lab=document.createElement('div'); lab.className='wl'; lab.style.left=lx+'px'; lab.style.top=ly+'px';
+  lab.innerHTML='<div class="k">'+st.k+'</div><div class="nm">'+st.name+'</div>'; $('labels').appendChild(lab);
+  const ry=ROW0+i*ROWH, [ox,oy]=P(R2+4,am);
+  const hc=Math.max(18,(CX0-ox)/2);
+  const conn=svg('path',{d:`M${ox},${oy} C${ox+hc},${oy} ${CX0-hc},${ry} ${CX0},${ry}`,fill:'none',stroke:'#2a2145','stroke-width':2});
+  const row=svg('line',{x1:CX0,y1:ry,x2:CX0+4*CW+3*CG,y2:ry,stroke:'#2a2145','stroke-width':2});
+  const knots=[0,1,2,3,4].map(k=>svg('circle',{cx:CX0+k*(CW+CG)-(k?CG/2:0),cy:ry,r:4,fill:'#2a2145'}));
+  const spark=svg('circle',{r:6,fill:C.colors.b,opacity:0});
+  const cards=st.items.map((it,k)=>{
+    const el=document.createElement('div'); el.className='card';
+    el.style.left=(CX0+k*(CW+CG))+'px'; el.style.top=(ry+12)+'px';
+    el.innerHTML='<svg class="ic" viewBox="0 0 24 24">'+(ICONS[it.i]||ICONS.sparkle)+'</svg><div class="t">'+it.t+'</div><div class="d">'+it.d+'</div><div class="s">'+it.s+'</div>';
+    $('cards').appendChild(el); return {el,ic:el.querySelector('.ic'),t:el.querySelector('.t')};
+  });
+  stages.push({w,lab,conn,clen:conn.getTotalLength(),row,knots,spark,cards,ry});
+});
+C.features.forEach((f,i)=>{const el=document.createElement('div');el.className='feat';el.style.left=(44+i*340)+'px';
+  el.innerHTML='<svg viewBox="0 0 24 24">'+ICONS[f.i]+'</svg><div><div class="h">'+f.h+'</div><div class="x">'+f.x+'</div></div>';$('feats').appendChild(el)});
+const feats=[...document.querySelectorAll('.feat')];
+
+/* ===== timeline ===== */
+const T=C.duration, ST0=0.8, STW=(T-3.4)/NS_, CARD0=0.45, CARDW=(STW-0.6)/4, END=ST0+NS_*STW;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2}, lerp=(a,b,v)=>a+(b-a)*v;
+const cardAt=(i,k)=>ST0+i*STW+CARD0+k*CARDW;
+window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[];
+  stages.forEach((s,i)=>{c.push({t:ST0+i*STW,type:'whoosh',pan:-.5},{t:ST0+i*STW,type:'pluck',pitch:i/NS_,pan:-.4});
+    s.cards.forEach((_,k)=>c.push({t:cardAt(i,k),type:'pop',pan:-.1+k*.25},{t:cardAt(i,k),type:'tick',pitch:(i*4+k)/(NS_*4),pan:-.1+k*.25}))});
+  c.push({t:END+0.1,type:'chime'}); feats.forEach((_,i)=>c.push({t:END+0.3+i*0.2,type:'pop',pan:-.5+i*.5}));
+  c.push({t:END+1.0,type:'ding'}); return c};
+
+window.renderAt=function(t){
+  let lit=0; const cur=Math.floor((t-ST0)/STW);
+  stages.forEach((s,i)=>{
+    const s0=ST0+i*STW, active=(i===cur&&t<END), done=t>=s0+STW||t>=END&&t>=s0, started=t>=s0;
+    const pin=ease((t-s0)/0.35);
+    s.w.setAttribute('fill',active?'url(#gw)':done?hexA(C.colors.a,.28):'#1a1330');
+    s.w.setAttribute('stroke',active||done?hexA(C.colors.a,.8):'#2a2145');
+    s.w.style.filter=active?`drop-shadow(0 0 ${18*pin}px ${hexA(C.colors.a,.7)})`:'none';
+    s.lab.style.color=active?'#fff':done?'#e2dcf7':'#6f6790';
+    s.conn.setAttribute('stroke',started?(active?C.colors.b:hexA(C.colors.a,.55)):'#2a2145');
+    s.conn.setAttribute('stroke-dasharray',s.clen); s.conn.setAttribute('stroke-dashoffset',started?s.clen*(1-pin):0);
+    if(!started) s.conn.setAttribute('stroke-dashoffset',0);
+    s.row.setAttribute('stroke',active?hexA(C.colors.b,.8):done?hexA(C.colors.a,.5):'#2a2145');
+    s.knots.forEach(k=>k.setAttribute('fill',active?C.colors.b:done?hexA(C.colors.a,.8):'#2a2145'));
+    let sp=-1;
+    s.cards.forEach((c,k)=>{
+      const ta=cardAt(i,k), on=t>=ta, isCur=active&&on&&(k===3||t<cardAt(i,k+1));
+      if(on) lit++;
+      if(active&&t>=ta-0.3&&t<ta) sp=k+ (t-ta)/0.3;
+      c.el.style.background=isCur?hexA(C.colors.a,.22):on?'rgba(255,255,255,.035)':'transparent';
+      c.el.style.borderColor=isCur?C.colors.b:on?hexA(C.colors.a,.35):'transparent';
+      c.el.style.boxShadow=isCur?`0 0 28px ${hexA(C.colors.a,.45)}`:'none';
+      c.ic.style.stroke=on?C.colors.b:'#6f6790';
+      c.t.style.color=on?'#fff':'#a49cc0';
+    });
+    if(sp>=0){const x=CX0+sp*(CW+CG);s.spark.setAttribute('cx',x);s.spark.setAttribute('cy',s.ry);s.spark.setAttribute('opacity',1)}
+    else s.spark.setAttribute('opacity',0);
+  });
+  $('hnum').textContent=lit;
+  const fin=t>=END;
+  $('hub').style.borderColor=lit?C.colors.a:'#3a2a66';
+  $('hub').style.boxShadow=lit?`0 0 ${lerp(10,60,lit/(NS_*4))}px ${hexA(C.colors.a,.55)}`:'none';
+  $('hub').style.transform=`scale(${fin?1+0.035*Math.sin((t-END)*6):1})`;
+  feats.forEach((f,i)=>{const p=ease((t-END-0.3-i*0.2)/0.4);f.style.opacity=lerp(.4,1,p);f.style.transform=`translateY(${lerp(6,0,p)}px)`});
+  $('cta').style.transform=`scale(${fin?1+0.025*Math.sin((t-END)*7):1})`;
+  $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+renderAt(0);
+if(location.hash==='#play'){const s0=performance.now();(function f(){renderAt(((performance.now()-s0)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>

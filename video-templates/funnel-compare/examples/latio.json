@@ -1,0 +1,50 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "old": "#5b8cff",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "top": {
+    "name": "Phễu Google",
+    "query": "spa trị mụn quận 1",
+    "results": "Google trả về 10 kết quả",
+    "actions": [
+      "mở từng trang",
+      "so sánh",
+      "đọc review"
+    ],
+    "loop": "Không ưng thì tìm lại."
+  },
+  "bottom": {
+    "name": "Phễu ChatGPT",
+    "buyer": "Khách mô tả điều họ cần.",
+    "capChips": "5 yếu tố quyết định",
+    "chips": [
+      "đối tượng",
+      "tình huống dùng",
+      "tiêu chí chọn",
+      "uy tín",
+      "liên tưởng thương hiệu"
+    ],
+    "questions": [
+      {
+        "q": "Ngân sách và loại da của bạn?",
+        "tag": "tiêu chí chọn"
+      },
+      {
+        "q": "Bạn muốn trị mụn hay dưỡng sáng?",
+        "tag": "tình huống dùng"
+      },
+      {
+        "q": "Bạn cần spa gần khu nào?",
+        "tag": "tình huống dùng"
+      }
+    ],
+    "loop": "hỏi lại khi khách thêm chi tiết",
+    "rec": "Gợi ý thương hiệu"
+  },
+  "watermark": "LATIO",
+  "duration": 8
+}

@@ -1,0 +1,185 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "title1": "Playbook SEO thời AI",
+  "title2": "trọn bộ của LATIO",
+  "sub": "<b>20 quy trình</b> trong 5 giai đoạn, từ tín hiệu tìm kiếm đến báo cáo CEO.<br><b>Chạy cùng đội AI của LATIO.</b>",
+  "brand": "LATIO",
+  "hubLabel": "QUY TRÌNH",
+  "stages": [
+    {
+      "k": "01",
+      "name": "QUÉT",
+      "items": [
+        {
+          "i": "search",
+          "t": "Từ khóa có ý định mua",
+          "d": "Gom theo mua, so sánh, tìm hiểu",
+          "s": "Search Console"
+        },
+        {
+          "i": "chat",
+          "t": "Câu hỏi từ inbox",
+          "d": "Hotline, Zalo, Messenger thành chủ đề",
+          "s": "Nguồn: đội sales"
+        },
+        {
+          "i": "target",
+          "t": "Đối thủ đang thắng ở đâu",
+          "d": "Trang nào kéo khách của họ",
+          "s": "Ahrefs, SimilarWeb"
+        },
+        {
+          "i": "sparkle",
+          "t": "AI nói gì về bạn",
+          "d": "ChatGPT, Gemini nhắc tên ai",
+          "s": "Theo dõi hàng tuần"
+        }
+      ]
+    },
+    {
+      "k": "02",
+      "name": "CHẨN ĐOÁN",
+      "items": [
+        {
+          "i": "trend",
+          "t": "Traffic cao, đơn thấp",
+          "d": "Trang đông khách nhưng không ra tiền",
+          "s": "Analytics + CRM"
+        },
+        {
+          "i": "down",
+          "t": "Bài đang tụt hạng",
+          "d": "Sửa, gộp hay bỏ",
+          "s": "Search Console"
+        },
+        {
+          "i": "wrench",
+          "t": "Lỗi tốc độ & index",
+          "d": "Điều chặn Google và AI đọc trang",
+          "s": "Audit kỹ thuật"
+        },
+        {
+          "i": "eye",
+          "t": "Vắng mặt trên AI",
+          "d": "Câu hỏi nào bạn chưa xuất hiện",
+          "s": "AI visibility"
+        }
+      ]
+    },
+    {
+      "k": "03",
+      "name": "LỰA CHỌN",
+      "items": [
+        {
+          "i": "coin",
+          "t": "Ưu tiên trang ra tiền",
+          "d": "Trang dịch vụ, bảng giá làm trước",
+          "s": "Doanh thu theo trang"
+        },
+        {
+          "i": "refresh",
+          "t": "Sửa cũ hay viết mới",
+          "d": "Tận dụng bài sẵn trước",
+          "s": "Dữ liệu tụt hạng"
+        },
+        {
+          "i": "users",
+          "t": "Nội bộ, agency hay AI",
+          "d": "Ai làm, tốn bao nhiêu",
+          "s": "Ngân sách của bạn"
+        },
+        {
+          "i": "flag",
+          "t": "Kế hoạch 90 ngày",
+          "d": "Thử với 3 kịch bản kết quả",
+          "s": "Từ mọi bước trên"
+        }
+      ]
+    },
+    {
+      "k": "04",
+      "name": "TRIỂN KHAI",
+      "items": [
+        {
+          "i": "doc",
+          "t": "Brief từng trang",
+          "d": "Người viết cầm là làm được",
+          "s": "Từ trang đã chọn"
+        },
+        {
+          "i": "ticket",
+          "t": "Việc giao cho dev",
+          "d": "Mỗi lỗi một yêu cầu rõ ràng",
+          "s": "Lỗi kỹ thuật"
+        },
+        {
+          "i": "link",
+          "t": "Backlink & báo chí",
+          "d": "Chỗ đáng xuất hiện",
+          "s": "Nguồn AI hay trích"
+        },
+        {
+          "i": "check",
+          "t": "Quy trình duyệt",
+          "d": "Chỉ đăng khi bạn đồng ý",
+          "s": "Đặt một lần"
+        }
+      ]
+    },
+    {
+      "k": "05",
+      "name": "ĐO LƯỜNG",
+      "items": [
+        {
+          "i": "chart",
+          "t": "Doanh thu theo trang",
+          "d": "Từ Google và từ AI",
+          "s": "Analytics + CRM"
+        },
+        {
+          "i": "pie",
+          "t": "Thị phần trên AI",
+          "d": "Được nhắc, xếp hạng, trích dẫn",
+          "s": "Hàng tuần"
+        },
+        {
+          "i": "history",
+          "t": "Nhật ký thay đổi",
+          "d": "Giữ hay hoàn tác từng thay đổi",
+          "s": "Change log"
+        },
+        {
+          "i": "board",
+          "t": "Báo cáo 1 trang cho CEO",
+          "d": "Tiến độ, rủi ro, đề xuất",
+          "s": "Mọi số liệu trên"
+        }
+      ]
+    }
+  ],
+  "features": [
+    {
+      "i": "doc",
+      "h": "PROMPT ĐẦY ĐỦ",
+      "x": "Mỗi quy trình, copy là chạy"
+    },
+    {
+      "i": "chart",
+      "h": "SỐ LIỆU CÓ NGUỒN",
+      "x": "Biết mỗi con số từ đâu"
+    },
+    {
+      "i": "check",
+      "h": "BẠN QUYẾT ĐỊNH",
+      "x": "Lựa chọn cuối là của bạn"
+    }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "SEO",
+  "duration": 14
+}

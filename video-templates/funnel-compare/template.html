@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi" data-size="1080x608">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Funnel Compare</title>
+<style>
+  :root{--bg:#07050d;--bg2:#120a24;--ink:#f4f1ff;--muted:#a49cc0;--a:#8900ff;--b:#64cefb;--old:#5b8cff;--line:#2a2145}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:608px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:608px;background:radial-gradient(900px 500px at 50% 60%,var(--bg2),var(--bg) 75%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:20px 20px}
+  svg#g{position:absolute;inset:0}
+  .ab{position:absolute}
+  .lane{position:absolute;left:24px;width:150px;text-align:center}
+  .lane .ic{width:54px;height:54px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;border:2px solid}
+  .lane .ic svg{width:26px;height:26px;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .lane .nm{font-size:17px;font-weight:800}
+  .pill{border-radius:24px;padding:0 16px;height:44px;display:flex;align-items:center;gap:8px;font-size:17px;white-space:nowrap;font-weight:700;border:2px solid var(--old);color:#dfe7ff;background:rgba(91,140,255,.08)}
+  .row{position:absolute;left:470px;width:235px;height:18px;border-radius:6px;border:1.5px solid rgba(91,140,255,.35);background:rgba(91,140,255,.06);
+    font-size:12px;font-weight:700;color:#8fa9ff;display:flex;align-items:center;padding-left:7px;gap:8px}
+  .row i{display:block;height:6px;border-radius:3px;background:var(--old);opacity:.7}
+  .box{border-radius:12px;border:1.5px solid rgba(91,140,255,.45);background:rgba(91,140,255,.07);padding:0 12px;height:40px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#cfdcff;width:170px}
+  .cap{font-size:14px;font-weight:600}
+  .chip{position:absolute;border-radius:18px;height:34px;padding:0 14px;display:flex;align-items:center;font-size:15px;font-weight:700;border:1.5px solid var(--line);color:var(--muted);background:#130e24;white-space:nowrap}
+  .buyer{width:160px;height:92px;border-radius:14px;border:2px solid var(--line);background:#130e24;padding:12px 14px;font-size:17px;font-weight:700;line-height:1.3;display:flex;align-items:center}
+  .q{width:240px;height:76px;border-radius:12px;border:1.5px solid var(--line);background:#130e24;padding:9px 12px}
+  .q .tx{font-size:14.5px;font-weight:700;line-height:1.25}
+  .q .tg{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;border:1.5px solid var(--line);border-radius:10px;padding:1px 9px;color:var(--muted)}
+  .rec{width:132px;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;font-weight:800;line-height:1.2;border:2px solid var(--line);background:#130e24;padding:0 8px}
+  .divider{position:absolute;left:0;right:0;top:302px;height:1px;background:linear-gradient(90deg,transparent,#2a2145 20%,#2a2145 80%,transparent)}
+  .wm{position:absolute;right:18px;bottom:10px;font-size:12px;font-weight:900;letter-spacing:2px;color:#4a4068}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <div class="divider"></div>
+  <svg id="g" width="1080" height="608"></svg>
+  <div id="ui"></div>
+  <div class="wm" id="wm"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const DEFAULT={
+  colors:{a:"#8900ff",b:"#64cefb",old:"#5b8cff",bg:"#07050d",bg2:"#120a24"},
+  top:{name:"Phễu Google",query:"spa trị mụn quận 1",results:"Google trả về 10 kết quả",actions:["mở từng trang","so sánh","đọc review"],loop:"Không ưng thì tìm lại."},
+  bottom:{name:"Phễu ChatGPT",buyer:"Khách mô tả điều họ cần.",capChips:"5 yếu tố quyết định",
+    chips:["đối tượng","tình huống dùng","tiêu chí chọn","uy tín","liên tưởng thương hiệu"],
+    questions:[{q:"Ngân sách và loại da của bạn?",tag:"tiêu chí chọn"},{q:"Bạn muốn trị mụn hay dưỡng sáng?",tag:"tình huống dùng"},{q:"Bạn cần spa gần khu nào?",tag:"tình huống dùng"}],
+    loop:"hỏi lại khi khách thêm chi tiết",rec:"Gợi ý thương hiệu"},
+  watermark:"LATIO", duration:8
+};
+const C=Object.assign({},DEFAULT,window.CONFIG||{});
+for(const k of ['colors','top','bottom']) C[k]=Object.assign({},DEFAULT[k],(window.CONFIG||{})[k]||{});
+const rs=document.documentElement.style; for(const k of ['a','b','old','bg','bg2']) rs.setProperty('--'+k,C.colors[k]);
+const NS='http://www.w3.org/2000/svg', G=document.getElementById('g'), UI=document.getElementById('ui');
+document.getElementById('wm').textContent=C.watermark;
+const svg=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||G).appendChild(e);return e};
+const el=(cls,html,x,y,style='')=>{const d=document.createElement('div');d.className='ab '+cls;d.innerHTML=html;d.style.cssText+=`left:${x}px;top:${y}px;`+style;UI.appendChild(d);return d};
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+const box=e=>{const r=e.getBoundingClientRect();return{l:r.left,r:r.right,t:r.top,b:r.bottom,cx:(r.left+r.right)/2,cy:(r.top+r.bottom)/2}};
+const curve=(x1,y1,x2,y2,attrs={})=>{const h=Math.max(20,(x2-x1)/2);return svg('path',Object.assign({d:`M${x1},${y1} C${x1+h},${y1} ${x2-h},${y2} ${x2},${y2}`,fill:'none',stroke:'#2a2145','stroke-width':1.6},attrs))};
+const IC={search:'<circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/>',spark:'<path d="M12 3v6M12 15v6M3 12h6M15 12h6M6 6l3 3M15 15l3 3M18 6l-3 3M9 15l-3 3"/>'};
+
+/* ---------- Làn trên: phễu cũ ---------- */
+const lt=el('lane',`<div class="ic" style="border-color:var(--old)"><svg viewBox="0 0 24 24" style="stroke:var(--old)">${IC.search}</svg></div><div class="nm" style="color:#9fb6ff">${C.top.name}</div>`,24,100);
+const q=el('pill',`<svg viewBox="0 0 24 24" width="20" height="20" style="fill:none;stroke:#9fb6ff;stroke-width:2.4">${IC.search}</svg>${C.top.query}`,186,123);
+const rows=[];for(let k=0;k<10;k++){const w=[200,140,110,85,70,60,50,42,36,30][k];
+  rows.push(el('row',`#${k+1}<i style="width:${w*0.9}px"></i>`,470,16+k*22))}
+el('cap',C.top.results,470,244,'color:#7f9cff');
+const acts=C.top.actions.map((a,i)=>el('box',a,770,58+i*58));
+el('cap',C.top.loop,972,118,'color:#7f9cff;width:100px;line-height:1.35');
+const Q=box(q), topLines=rows.map((r,k)=>{const R=box(r);return curve(Q.r,Q.cy,R.l,R.cy,{stroke:hexA(C.colors.old,.25)})});
+const actLines=acts.map((a,i)=>{const R=box(rows[i]),A=box(a);return curve(R.r,R.cy,A.l,A.cy,{stroke:hexA(C.colors.old,.25)})});
+const A2=box(acts[1]);
+const tLoop=svg('path',{d:`M${A2.r},${A2.cy} L${A2.r+26},${A2.cy} L${A2.r+26},282 L${Q.cx},282 L${Q.cx},${Q.b+4}`,fill:'none',stroke:hexA(C.colors.old,.5),'stroke-width':1.8,'stroke-dasharray':'3 5'});
+svg('path',{d:`M${Q.cx-6},${Q.b+12} L${Q.cx},${Q.b+3} L${Q.cx+6},${Q.b+12}`,fill:'none',stroke:C.colors.old,'stroke-width':2});
+
+/* ---------- Làn dưới: phễu AI ---------- */
+const lb=el('lane',`<div class="ic" style="border-color:var(--a)"><svg viewBox="0 0 24 24" style="stroke:var(--b)">${IC.spark}</svg></div><div class="nm">${C.bottom.name}</div>`,24,402);
+const buyer=el('buyer',C.bottom.buyer,186,418);
+el('cap',C.bottom.capChips,392,356,'color:var(--b);font-weight:800');
+const chipPos=[[392,382],[506,382],[392,426],[548,426],[430,470]];
+const chips=C.bottom.chips.map((c,i)=>el('chip',c,...chipPos[i%chipPos.length]));
+const qs=C.bottom.questions.map((x,i)=>el('q',`<div class="tx">${x.q}</div><span class="tg">${x.tag}</span>`,690,344+i*86));
+const rec=el('rec',C.bottom.rec,930,436);
+const B=box(buyer), chipLines=chips.map(c=>{const R=box(c);return curve(B.r,B.cy,R.l,R.cy)});
+const qLines=qs.map((qq,i)=>{const R=box(chips[[1,0,3][i]||0]),Qb=box(qq);return curve(R.r,R.cy,Qb.l,Qb.cy)});
+const recLines=qs.map(qq=>{const Qb=box(qq),Rc=box(rec);return curve(Qb.r,Qb.cy,Rc.l,Rc.cy)});
+const Q0=box(qs[0]),CH=box(chips[1]);
+const bLoop=svg('path',{d:`M${Q0.cx+60},${Q0.t} L${Q0.cx+60},330 L${CH.cx},330 L${CH.cx},${CH.t-3}`,fill:'none',stroke:hexA(C.colors.a,.6),'stroke-width':1.8,'stroke-dasharray':'3 5'});
+svg('path',{d:`M${CH.cx-6},${CH.t-11} L${CH.cx},${CH.t-2} L${CH.cx+6},${CH.t-11}`,fill:'none',stroke:C.colors.a,'stroke-width':2});
+el('cap',C.bottom.loop,(CH.cx+Q0.cx+60)/2-130,310,'color:var(--b);width:260px;text-align:center;font-size:13px');
+
+/* hạt chuyển động */
+const sparks=[];const mk=(c)=>{const s=svg('circle',{r:4.5,fill:c,opacity:0});sparks.push(s);return s};
+const allPaths=[...topLines,...actLines,tLoop,...chipLines,...qLines,...recLines,bLoop];
+allPaths.forEach(p=>p._len=p.getTotalLength());
+
+/* ---------- timeline ---------- */
+const T=C.duration;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const pool=[];for(let i=0;i<40;i++)pool.push(mk('#fff'));
+const tl={q:0.3,rows:0.6,act:2.2,loop:3.3,buyer:0.9,chips:1.3,qs:3.0,rec:4.6,bloop:5.3};
+window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[{t:tl.q,type:'pop',pan:-.6},{t:tl.rows,type:'whoosh',pan:-.2}];
+  rows.forEach((_,k)=>c.push({t:tl.rows+0.08*k+0.3,type:'tick',pitch:.2+k*.03,pan:-.1}));
+  acts.forEach((_,i)=>c.push({t:tl.act+i*0.25,type:'pop',pan:.4}));
+  c.push({t:tl.loop,type:'whoosh',pan:.2},{t:tl.buyer,type:'pop',pan:-.5});
+  chips.forEach((_,i)=>c.push({t:tl.chips+i*0.25,type:'pluck',pitch:.3+i*.08,pan:-.1}));
+  qs.forEach((_,i)=>c.push({t:tl.qs+i*0.45,type:'pop',pan:.3},{t:tl.qs+i*0.45,type:'tick',pitch:.7,pan:.3}));
+  c.push({t:tl.rec,type:'chime',pan:.6},{t:tl.bloop,type:'whoosh',pan:.1});return c};
+
+function flow(p,t0,dur,color,k){/* hạt đi dọc path trong [t0,t0+dur] */
+  return {p,t0,dur,color,k}}
+window.renderAt=function(t){
+  const on=(t0)=>ease((t-t0)/0.35);
+  /* trên */
+  q.style.boxShadow=`0 0 ${24*on(tl.q)}px ${hexA(C.colors.old,.6)}`;
+  rows.forEach((r,k)=>{const p=on(tl.rows+0.08*k+0.3);const top3=k<3&&t>=tl.act-0.2;
+    r.style.borderColor=hexA(C.colors.old,.35+.55*(top3?1:p*0.4));r.style.background=hexA(C.colors.old,top3?.18:.06);});
+  topLines.forEach((l,k)=>l.setAttribute('stroke',hexA(C.colors.old,.2+.45*on(tl.rows+0.08*k))));
+  acts.forEach((a,i)=>{const p=on(tl.act+i*0.25);a.style.borderColor=hexA(C.colors.old,.45+.5*p);a.style.boxShadow=`0 0 ${18*p}px ${hexA(C.colors.old,.45)}`;a.style.color=p>0.5?'#fff':'#cfdcff'});
+  actLines.forEach((l,i)=>l.setAttribute('stroke',hexA(C.colors.old,.2+.5*on(tl.act-0.3+i*0.25))));
+  /* dưới */
+  const bp=on(tl.buyer);buyer.style.borderColor=bp>0?C.colors.a:'#2a2145';buyer.style.boxShadow=`0 0 ${26*bp}px ${hexA(C.colors.a,.5)}`;
+  chips.forEach((c,i)=>{const p=on(tl.chips+i*0.25);c.style.borderColor=p>0?hexA(C.colors.b,.4+.5*p):'#2a2145';c.style.color=p>0.4?'#fff':'#a49cc0';c.style.background=p>0?hexA(C.colors.a,.25*p):'#130e24'});
+  chipLines.forEach((l,i)=>l.setAttribute('stroke',t>=tl.chips+i*0.25-0.3?hexA(C.colors.a,.6):'#2a2145'));
+  qs.forEach((x,i)=>{const p=on(tl.qs+i*0.45);x.style.borderColor=p>0?C.colors.a:'#2a2145';x.style.background=p>0?hexA(C.colors.a,.18*p+.02):'#130e24';
+    x.style.boxShadow=`0 0 ${20*p}px ${hexA(C.colors.a,.35)}`;const tg=x.querySelector('.tg');tg.style.borderColor=p>0?C.colors.b:'#2a2145';tg.style.color=p>0?C.colors.b:'#a49cc0'});
+  qLines.forEach((l,i)=>l.setAttribute('stroke',t>=tl.qs+i*0.45-0.3?hexA(C.colors.a,.6):'#2a2145'));
+  recLines.forEach((l,i)=>l.setAttribute('stroke',t>=tl.rec-0.4?hexA(C.colors.b,.6):'#2a2145'));
+  const rp=on(tl.rec);rec.style.background=rp>0?`linear-gradient(135deg,${C.colors.a},${C.colors.b})`:'#130e24';rec.style.borderColor=rp>0?C.colors.b:'#2a2145';
+  rec.style.boxShadow=`0 0 ${40*rp*(1+0.25*Math.sin(t*6))}px ${hexA(C.colors.a,.6)}`;rec.style.color=rp>0?'#fff':'#a49cc0';
+  /* hạt: dòng chảy liên tục theo pha */
+  const flows=[];
+  topLines.forEach((l,k)=>flows.push([l,tl.rows+0.08*k,0.5,C.colors.old]));
+  actLines.forEach((l,i)=>flows.push([l,tl.act-0.4+i*0.25,0.45,C.colors.old]));
+  flows.push([tLoop,tl.loop,1.6,C.colors.old]);
+  chipLines.forEach((l,i)=>flows.push([l,tl.chips+i*0.25-0.35,0.4,C.colors.b]));
+  qLines.forEach((l,i)=>flows.push([l,tl.qs+i*0.45-0.4,0.45,C.colors.b]));
+  recLines.forEach((l,i)=>flows.push([l,tl.rec-0.45+i*0.05,0.45,C.colors.b]));
+  flows.push([bLoop,tl.bloop,1.4,C.colors.a]);
+  pool.forEach(s=>s.setAttribute('opacity',0));
+  flows.forEach(([p,t0,d,c],i)=>{const u=(t-t0)/d;if(u<0||u>1||!pool[i])return;const pt=p.getPointAtLength(p._len*ease(u));
+    const s=pool[i];s.setAttribute('cx',pt.x);s.setAttribute('cy',pt.y);s.setAttribute('fill',c);s.setAttribute('opacity',1)});
+  tLoop.setAttribute('stroke-dashoffset',-t*20); bLoop.setAttribute('stroke-dashoffset',-t*20);
+  document.getElementById('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+renderAt(0);
+if(location.hash==='#play'){const s0=performance.now();(function f(){renderAt(((performance.now()-s0)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>
