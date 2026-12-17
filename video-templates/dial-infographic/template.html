@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Dial Infographic</title>
+<style>
+  :root{
+    --bg:#07050d; --bg2:#120a24; --ink:#f4f1ff; --muted:#a49cc0;
+    --a:#8900ff; --b:#64cefb; --card:#151027; --line:#2a2145;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter","Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:1350px;
+    background:radial-gradient(900px 700px at 50% 52%,var(--bg2),var(--bg) 70%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.035) 1px,transparent 1px);background-size:22px 22px}
+  .pill{position:absolute;top:36px;left:50%;transform:translateX(-50%);height:42px;padding:0 22px;border-radius:21px;
+    border:1px solid var(--line);background:rgba(255,255,255,.03);display:flex;align-items:center;gap:8px;
+    font-size:19px;font-weight:600;color:var(--muted);white-space:nowrap}
+  .pill b{color:var(--b);font-weight:700}
+  h1{position:absolute;top:98px;width:100%;text-align:center;font-size:80px;line-height:1;font-weight:800;letter-spacing:-2.5px}
+  h1 .l2{display:block;margin-top:6px;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
+  .sub{position:absolute;top:282px;left:110px;right:110px;text-align:center;font-size:26px;line-height:1.38;color:var(--muted);font-weight:500}
+  .sub b{color:var(--ink);font-weight:700}
+  .chips{position:absolute;top:378px;width:100%;display:flex;justify-content:center;gap:12px}
+  .chip{height:38px;padding:0 16px;border-radius:19px;border:1px solid var(--line);font-size:17px;font-weight:600;color:var(--muted);
+    display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.02)}
+  .chip i{width:8px;height:8px;border-radius:50%;background:var(--b);display:block}
+  svg#wires{position:absolute;inset:0}
+  .card{position:absolute;width:300px;height:96px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:12px 14px}
+  .card .row{display:flex;gap:10px;align-items:flex-start}
+  .card .n{flex:none;width:30px;height:24px;border-radius:7px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;
+    background:#221a3a;color:var(--muted)}
+  .card .t{font-size:18px;line-height:1.18;font-weight:700;height:43px}
+  .card .dots{display:flex;gap:5px;margin-top:10px;padding-left:40px}
+  .card .dots i{width:10px;height:10px;border-radius:50%;background:#2a2145;display:block}
+  #dial{position:absolute;left:390px;top:570px;width:300px;height:300px}
+  #dial .core{position:absolute;left:62px;top:62px;width:176px;height:176px;border-radius:50%;
+    background:radial-gradient(circle at 50% 35%,#24124a,#0b0716 75%);border:2px solid #3a2a66;
+    display:flex;flex-direction:column;align-items:center;justify-content:center}
+  #num{font-size:76px;font-weight:800;letter-spacing:-3px;line-height:1;font-variant-numeric:tabular-nums}
+  #dial .lbl{font-size:12px;font-weight:800;letter-spacing:1.2px;white-space:nowrap;color:var(--b);margin-top:6px}
+  #dial .lbl2{font-size:12px;color:var(--muted);margin-top:3px;font-weight:600}
+  .out{position:absolute;top:1028px;width:318px;height:112px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);padding:14px 16px}
+  .out .h{font-size:19px;font-weight:800}
+  .out .s{font-size:15px;color:var(--muted);margin-top:4px;font-weight:500}
+  .bar{margin-top:14px;height:10px;border-radius:5px;background:#2a2145;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a),var(--b))}
+  .cnt{margin-top:10px;font-size:15px;font-weight:700;color:var(--b)}
+  .btn{margin-top:10px;height:38px;border-radius:10px;background:#2a2145;color:var(--muted);font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center}
+  #cursor{position:absolute;width:34px;height:34px;pointer-events:none}
+  .cta{position:absolute;left:50px;right:50px;top:1176px;height:116px;border-radius:58px;
+    background:linear-gradient(90deg,var(--a),#5b3bff 55%,var(--b));display:flex;align-items:center;justify-content:center;
+    font-size:46px;font-weight:800;letter-spacing:-1px;color:#fff;box-shadow:0 18px 60px rgba(137,0,255,.35)}
+  .cta span{color:#07050d;background:#fff;border-radius:14px;padding:2px 16px;margin-left:14px}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <svg id="wires" width="1080" height="1350"></svg>
+  <div class="pill" id="pill"></div>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <div class="chips" id="chips"></div>
+  <div id="cards"></div>
+  <div id="dial">
+    <svg id="ring" width="300" height="300"></svg>
+    <div class="core"><div id="num">0</div><div class="lbl" id="dlbl"></div><div class="lbl2" id="dlbl2"></div></div>
+  </div>
+  <div id="outs"></div>
+  <div class="cta" id="cta"></div>
+  <svg id="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2 4 8-3 1.5-4-8-6 5z" fill="#fff" stroke="#07050d" stroke-width="1.5" stroke-linejoin="round"/></svg>
+  <div id="fade"></div>
+</div>
+<script>
+/* ===== Cấu hình mặc định (render.mjs có thể ghi đè bằng window.CONFIG) ===== */
+const DEFAULT = {
+  colors:{a:"#8900ff", b:"#64cefb", bg:"#07050d", bg2:"#120a24"},
+  pill:'10 vai trò · 150 kỹ năng · <b>bạn duyệt mọi thứ</b>',
+  title1:"Phòng Marketing AI", title2:"của LATIO",
+  sub:'Tìm ra điều khách hàng quan tâm, <b>biến nó thành nội dung</b> và mang về <b>cuộc trò chuyện bán hàng</b> mỗi tuần.',
+  chips:["Phản đối của khách","Câu hỏi khách hàng","Tương tác bài đăng","Tín hiệu mua hàng"],
+  items:["Insight & câu hỏi khách hàng","Định vị & thông điệp","Câu chuyện thương hiệu & founder","Bắt trend & nội dung thời điểm","Case study & bằng chứng",
+         "Lead magnet & phễu chuyển đổi","Chiến dịch ra mắt & ưu đãi","Phân phối, KOL & KOC","Quảng cáo Meta, TikTok, Google","Đo lường & báo cáo doanh thu"],
+  dotsPerItem:15, dialLabel:"KỸ NĂNG HOẠT ĐỘNG", dialLabel2:"Phòng Marketing AI",
+  outputs:[{h:"Kế hoạch 30 ngày",s:"Xây từ câu hỏi của khách"},
+           {h:"Họp pipeline hàng tuần",s:"Phản đối → bài đăng → cuộc gọi",count:12,countLabel:"cuộc trò chuyện mới"},
+           {h:"Mỗi bài & follow-up",s:"Bạn chỉ cần bấm duyệt",btn:"Xem & duyệt",done:"✓ Bạn đã duyệt"}],
+  ctaText:"Bình luận", ctaWord:"LATIO",
+  duration:12
+};
+const C = Object.assign({}, DEFAULT, window.CONFIG||{});
+C.colors = Object.assign({}, DEFAULT.colors, (window.CONFIG||{}).colors||{});
+const r=document.documentElement.style;
+r.setProperty('--a',C.colors.a); r.setProperty('--b',C.colors.b); r.setProperty('--bg',C.colors.bg); r.setProperty('--bg2',C.colors.bg2);
+
+const $=id=>document.getElementById(id);
+$('pill').innerHTML=C.pill;
+$('title').innerHTML=C.title1+'<span class="l2">'+C.title2+'</span>';
+$('sub').innerHTML=C.sub;
+$('chips').innerHTML=C.chips.map(c=>'<div class="chip"><i></i>'+c+'</div>').join('');
+$('dlbl').textContent=C.dialLabel; $('dlbl2').textContent=C.dialLabel2;
+$('cta').innerHTML=C.ctaText+' <span>“'+C.ctaWord+'”</span>';
+
+const N=C.items.length, half=Math.ceil(N/2), D=C.dotsPerItem, TOTAL=N*D;
+const cardsEl=$('cards'), cards=[];
+C.items.forEach((t,i)=>{
+  const left=i<half, k=left?i:i-half;
+  const x=left?40:740, y=446+k*116;
+  const el=document.createElement('div'); el.className='card';
+  el.style.left=x+'px'; el.style.top=y+'px';
+  el.innerHTML='<div class="row"><div class="n">'+String(i+1).padStart(2,'0')+'</div><div class="t">'+t+'</div></div><div class="dots">'+'<i></i>'.repeat(D)+'</div>';
+  cardsEl.appendChild(el);
+  cards.push({el,x,y,left,dots:[...el.querySelectorAll('.dots i')],n:el.querySelector('.n')});
+});
+/* dây nối card -> dial */
+const NS='http://www.w3.org/2000/svg', wires=$('wires'), cx=540, cy=720;
+cards.forEach(c=>{
+  const sx=c.left?c.x+300:c.x, sy=c.y+48;
+  const ang=Math.atan2(sy-cy,sx-cx), ex=cx+Math.cos(ang)*152, ey=cy+Math.sin(ang)*152;
+  const mx=(sx+ex)/2;
+  const p=document.createElementNS(NS,'path');
+  p.setAttribute('d',`M${sx},${sy} C${mx},${sy} ${mx},${ey} ${ex},${ey}`);
+  p.setAttribute('fill','none'); p.setAttribute('stroke','#2a2145'); p.setAttribute('stroke-width','2');
+  wires.appendChild(p);
+  const dot=document.createElementNS(NS,'circle'); dot.setAttribute('r','6'); dot.setAttribute('fill',C.colors.b); dot.style.opacity=0;
+  wires.appendChild(dot);
+  c.path=p; c.len=p.getTotalLength(); c.spark=dot;
+});
+/* vòng vạch quanh dial */
+const ring=$('ring'), ticks=[];
+for(let i=0;i<TOTAL;i++){
+  const a=-Math.PI/2+i/TOTAL*Math.PI*2, r1=118, r2=146;
+  const l=document.createElementNS(NS,'line');
+  l.setAttribute('x1',150+Math.cos(a)*r1); l.setAttribute('y1',150+Math.sin(a)*r1);
+  l.setAttribute('x2',150+Math.cos(a)*r2); l.setAttribute('y2',150+Math.sin(a)*r2);
+  l.setAttribute('stroke','#2a2145'); l.setAttribute('stroke-width','3'); l.setAttribute('stroke-linecap','round');
+  ring.appendChild(l); ticks.push(l);
+}
+/* output cards */
+const outsEl=$('outs'), outs=[];
+C.outputs.forEach((o,i)=>{
+  const el=document.createElement('div'); el.className='out'; el.style.left=(40+i*341)+'px';
+  let inner='<div class="h">'+o.h+'</div><div class="s">'+o.s+'</div>';
+  if(o.btn) inner+='<div class="btn">'+o.btn+'</div>';
+  else if(o.count) inner+='<div class="cnt">0 '+o.countLabel+'</div>';
+  else inner+='<div class="bar"><i></i></div>';
+  el.innerHTML=inner; outsEl.appendChild(el); outs.push({el,o});
+});
+
+/* ===== Timeline xác định theo thời gian t (giây) ===== */
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2};
+const lerp=(a,b,v)=>a+(b-a)*v;
+const T=C.duration, START=0.6, STEP=7.2/N, OUT0=START+N*STEP+0.2;
+const CLICK=OUT0+1.5;
+
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+
+window.renderAt=function(t){
+  let lit=0;
+  cards.forEach((c,i)=>{
+    const p=clamp((t-START-i*STEP)/STEP);
+    const filled=Math.round(p*D); lit+=filled;
+    const on=p>0;
+    c.el.style.borderColor=on?hexA(C.colors.a,.9):'#2a2145';
+    c.el.style.boxShadow=on?`0 0 ${lerp(0,26,clamp(p*3))}px ${hexA(C.colors.a,.35)}`:'none';
+    c.el.style.background=on?'#1b1235':'#151027';
+    c.n.style.background=on?`linear-gradient(135deg,${C.colors.a},${C.colors.b})`:'#221a3a';
+    c.n.style.color=on?'#fff':'#a49cc0';
+    c.dots.forEach((d,j)=>d.style.background=j<filled?(j%2?C.colors.b:C.colors.a):'#2a2145');
+    c.path.setAttribute('stroke',on?hexA(C.colors.a,.75):'#2a2145');
+    const sp=clamp(p*1.6);
+    if(p>0&&sp<1){const pt=c.path.getPointAtLength(c.len*ease(sp));c.spark.setAttribute('cx',pt.x);c.spark.setAttribute('cy',pt.y);c.spark.style.opacity=1}
+    else c.spark.style.opacity=0;
+  });
+  $('num').textContent=lit;
+  ticks.forEach((l,i)=>{l.setAttribute('stroke',i<lit?(i/TOTAL<.5?C.colors.a:C.colors.b):'#2a2145')});
+  const pulse=lit>=TOTAL?1+0.04*Math.sin((t-OUT0)*6):1;
+  $('dial').style.transform=`scale(${pulse})`;
+  $('dial').style.filter=lit?`drop-shadow(0 0 ${lerp(0,40,lit/TOTAL)}px ${hexA(C.colors.a,.6)})`:'none';
+  /* outputs */
+  outs.forEach((u,i)=>{
+    const p=clamp((t-OUT0-i*0.25)/0.6);
+    u.el.style.opacity=lerp(.35,1,p);
+    u.el.style.borderColor=p>0?hexA(C.colors.b,.6):'#2a2145';
+    const bar=u.el.querySelector('.bar i'); if(bar) bar.style.width=(ease(p)*100)+'%';
+    const cnt=u.el.querySelector('.cnt'); if(cnt) cnt.textContent=Math.round(ease(p)*u.o.count)+' '+u.o.countLabel;
+    const btn=u.el.querySelector('.btn');
+    if(btn){
+      const done=t>=CLICK;
+      btn.textContent=done?u.o.done:u.o.btn;
+      btn.style.background=done?`linear-gradient(90deg,${C.colors.a},${C.colors.b})`:(p>0?'#f4f1ff':'#2a2145');
+      btn.style.color=done?'#fff':(p>0?'#07050d':'#a49cc0');
+      btn.style.transform=`scale(${Math.abs(t-CLICK)<.12?0.94:1})`;
+    }
+  });
+  /* con trỏ */
+  const cur=$('cursor'), tx=40+2*341+262, ty=1028+92;
+  const cp=ease((t-(CLICK-1.0))/0.8);
+  cur.style.left=lerp(1120,tx,cp)+'px'; cur.style.top=lerp(1380,ty,cp)+'px';
+  cur.style.opacity=(t>CLICK-1.0&&t<T-0.7)?1:0;
+  /* CTA nhịp */
+  $('cta').style.transform=`scale(${t>CLICK?1+0.025*Math.sin((t-CLICK)*7):1})`;
+  /* fade lặp vòng */
+  $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+window.TEMPLATE_DURATION=T;
+renderAt(window.PREVIEW_T!==undefined?window.PREVIEW_T:0);
+/* xem trực tiếp trong trình duyệt: mở file với #play */
+if(location.hash==='#play'){const s=performance.now();(function f(){renderAt(((performance.now()-s)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>

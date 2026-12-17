@@ -1,0 +1,25 @@
+{
+  "colors": { "a": "#8900ff", "b": "#64cefb", "bg": "#07050d", "bg2": "#120a24" },
+  "pill": "10 vai trò · 150 kỹ năng · <b>bạn duyệt mọi thứ</b>",
+  "title1": "Phòng Marketing AI",
+  "title2": "của LATIO",
+  "sub": "Tìm ra điều khách hàng quan tâm, <b>biến nó thành nội dung</b> và mang về <b>cuộc trò chuyện bán hàng</b> mỗi tuần.",
+  "chips": ["Phản đối của khách", "Câu hỏi khách hàng", "Tương tác bài đăng", "Tín hiệu mua hàng"],
+  "items": [
+    "Insight & câu hỏi khách hàng", "Định vị & thông điệp", "Câu chuyện thương hiệu & founder",
+    "Bắt trend & nội dung thời điểm", "Case study & bằng chứng", "Lead magnet & phễu chuyển đổi",
+    "Chiến dịch ra mắt & ưu đãi", "Phân phối, KOL & KOC", "Quảng cáo Meta, TikTok, Google",
+    "Đo lường & báo cáo doanh thu"
+  ],
+  "dotsPerItem": 15,
+  "dialLabel": "KỸ NĂNG HOẠT ĐỘNG",
+  "dialLabel2": "Phòng Marketing AI",
+  "outputs": [
+    { "h": "Kế hoạch 30 ngày", "s": "Xây từ câu hỏi của khách" },
+    { "h": "Họp pipeline hàng tuần", "s": "Phản đối → bài đăng → cuộc gọi", "count": 12, "countLabel": "cuộc trò chuyện mới" },
+    { "h": "Mỗi bài & follow-up", "s": "Bạn chỉ cần bấm duyệt", "btn": "Xem & duyệt", "done": "✓ Bạn đã duyệt" }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "LATIO",
+  "duration": 12
+}
