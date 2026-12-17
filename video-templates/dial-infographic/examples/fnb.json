@@ -1,0 +1,25 @@
+{
+  "colors": { "a": "#ff5a1f", "b": "#ffd23f", "bg": "#0a0604", "bg2": "#22120a" },
+  "pill": "10 vai trò · 150 kỹ năng · <b>bạn duyệt mọi thứ</b>",
+  "title1": "Phòng Marketing AI",
+  "title2": "cho Nhà hàng & F&B",
+  "sub": "Biết khách thèm gì, <b>biến món ngon thành nội dung</b> và kéo <b>khách quay lại</b> mỗi tuần.",
+  "chips": ["Review của khách", "Món bán chạy", "Lượt check-in", "Giờ cao điểm"],
+  "items": [
+    "Insight khẩu vị & thói quen", "Định vị quán & món signature", "Câu chuyện bếp trưởng & chủ quán",
+    "Trend ẩm thực & dịp lễ", "Review, check-in & UGC", "Ưu đãi lần đầu & thẻ thành viên",
+    "Ra mắt món mới & combo", "Food reviewer, KOL & KOC", "Quảng cáo TikTok, Meta, Grab",
+    "Đo lường đơn & khách quay lại"
+  ],
+  "dotsPerItem": 15,
+  "dialLabel": "KỸ NĂNG HOẠT ĐỘNG",
+  "dialLabel2": "Nhà hàng & F&B",
+  "outputs": [
+    { "h": "Lịch nội dung 30 ngày", "s": "Xây từ món bán chạy" },
+    { "h": "Báo cáo doanh số tuần", "s": "Video → check-in → đơn hàng", "count": 320, "countLabel": "đơn từ mạng xã hội" },
+    { "h": "Mỗi video & ưu đãi", "s": "Bạn chỉ cần bấm duyệt", "btn": "Xem & duyệt", "done": "✓ Bạn đã duyệt" }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "MENU",
+  "duration": 12
+}

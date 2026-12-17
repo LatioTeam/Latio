@@ -5,6 +5,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, rmSync, readFileSync, existsSync } from 'node:fs';
 import { dirname, resolve, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { muxAudio } from './add-audio.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -38,5 +39,6 @@ execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '
   '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4]);
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', mp4, '-vf',
   'fps=20,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer:bayer_scale=4', gif]);
+if (process.env.NO_AUDIO !== '1') muxAudio(mp4, config);
 rmSync(frames, { recursive: true, force: true });
 console.log('Xong:', mp4, gif);

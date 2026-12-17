@@ -1,0 +1,25 @@
+{
+  "colors": { "a": "#e0457b", "b": "#ffc6a8", "bg": "#0a0508", "bg2": "#24101a" },
+  "pill": "10 vai trò · 150 kỹ năng · <b>bạn duyệt mọi thứ</b>",
+  "title1": "Phòng Marketing AI",
+  "title2": "cho Spa & Thẩm mỹ",
+  "sub": "Biến nỗi lo của khách thành <b>nội dung tạo niềm tin</b> và lấp đầy <b>lịch hẹn</b> mỗi tuần.",
+  "chips": ["Nỗi lo của khách", "Câu hỏi inbox", "Review & feedback", "Mùa cao điểm"],
+  "items": [
+    "Insight & nỗi lo của khách", "Định vị dịch vụ chủ lực", "Câu chuyện bác sĩ & chuyên gia",
+    "Trend làm đẹp & mùa cưới, Tết", "Before–after & review thật", "Ưu đãi trải nghiệm lần đầu",
+    "Chiến dịch liệu trình mới", "KOL, KOC & beauty blogger", "Quảng cáo Meta, TikTok, Zalo",
+    "Đo lường lịch hẹn & doanh thu"
+  ],
+  "dotsPerItem": 15,
+  "dialLabel": "KỸ NĂNG HOẠT ĐỘNG",
+  "dialLabel2": "Spa & Thẩm mỹ",
+  "outputs": [
+    { "h": "Lịch nội dung 30 ngày", "s": "Xây từ câu hỏi inbox" },
+    { "h": "Báo cáo lịch hẹn tuần", "s": "Inbox → tư vấn → đặt lịch", "count": 48, "countLabel": "lịch hẹn mới" },
+    { "h": "Mỗi bài & tin nhắn", "s": "Bạn chỉ cần bấm duyệt", "btn": "Xem & duyệt", "done": "✓ Bạn đã duyệt" }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "SPA",
+  "duration": 12
+}

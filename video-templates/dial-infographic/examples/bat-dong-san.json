@@ -1,0 +1,25 @@
+{
+  "colors": { "a": "#d4a017", "b": "#3ddc97", "bg": "#05070a", "bg2": "#0f1a1c" },
+  "pill": "10 vai trò · 150 kỹ năng · <b>bạn duyệt mọi thứ</b>",
+  "title1": "Phòng Marketing AI",
+  "title2": "cho Bất động sản",
+  "sub": "Tìm đúng người mua, <b>nuôi dưỡng niềm tin</b> và đưa về <b>lịch xem nhà</b> đều đặn mỗi tuần.",
+  "chips": ["Băn khoăn pháp lý", "Câu hỏi giá & vay", "Tương tác tin đăng", "Tín hiệu xuống tiền"],
+  "items": [
+    "Chân dung người mua & nhà đầu tư", "Định vị dự án & USP", "Câu chuyện chủ đầu tư & vị trí",
+    "Tin thị trường & quy hoạch", "Bằng chứng pháp lý & tiến độ", "Lead magnet: bảng giá, tính vay",
+    "Chiến dịch mở bán & sự kiện", "Môi giới, đối tác & KOL", "Quảng cáo Meta, Google, Zalo",
+    "Đo lường lead & giao dịch"
+  ],
+  "dotsPerItem": 15,
+  "dialLabel": "KỸ NĂNG HOẠT ĐỘNG",
+  "dialLabel2": "Bất động sản",
+  "outputs": [
+    { "h": "Kế hoạch mở bán 30 ngày", "s": "Xây từ băn khoăn người mua" },
+    { "h": "Họp nguồn khách hàng tuần", "s": "Lead → gọi tư vấn → xem nhà", "count": 26, "countLabel": "lịch xem nhà" },
+    { "h": "Mỗi tin đăng & follow-up", "s": "Bạn chỉ cần bấm duyệt", "btn": "Xem & duyệt", "done": "✓ Bạn đã duyệt" }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "NHÀ",
+  "duration": 12
+}
