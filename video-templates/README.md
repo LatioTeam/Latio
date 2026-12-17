@@ -9,6 +9,8 @@ Hướng dẫn đầy đủ (chọn dạng theo loại thông tin, dựng dạng
 | `dial-infographic` | Đội/phòng ban N vai trò x M kỹ năng | 1080x1350, 12 giây |
 | `fan-playbook` | Playbook nhiều giai đoạn, mỗi giai đoạn 4 việc | 1080x1350, 14 giây |
 | `funnel-compare` | So sánh 2 hành trình | 1080x608, 8 giây |
+| `roadmap-track` | Lộ trình theo mốc (30-60-90 ngày) | 1080x1350, 13 giây |
+| `flywheel` | Vòng lặp tăng trưởng | 1080x1080, 12 giây |
 
 ## Xuất video
 ```bash

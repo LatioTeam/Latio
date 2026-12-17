@@ -1,0 +1,93 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "pill": "3 giai đoạn · 9 cột mốc ·<b>bạn duyệt từng bước</b>",
+  "title1": "Lộ trình 90 ngày",
+  "title2": "triển khai Marketing AI",
+  "sub": "Từ dữ liệu rời rạc đến <b>cỗ máy nội dung và khách hàng</b> chạy đều mỗi tuần.",
+  "days": 90,
+  "dayLabel": "Ngày",
+  "phases": [
+    {
+      "name": "NỀN MÓNG",
+      "range": "Ngày 1-30",
+      "items": [
+        {
+          "t": "Chẩn đoán kênh & dữ liệu",
+          "d": "Website, fanpage, ads, CRM"
+        },
+        {
+          "t": "Chân dung khách & thông điệp",
+          "d": "Insight từ inbox và đội sales"
+        },
+        {
+          "t": "Cài đặt đo lường",
+          "d": "Pixel, sự kiện, dashboard doanh thu"
+        }
+      ]
+    },
+    {
+      "name": "TĂNG TỐC",
+      "range": "Ngày 31-60",
+      "items": [
+        {
+          "t": "Cỗ máy nội dung AI",
+          "d": "20 bài và 12 video mỗi tháng"
+        },
+        {
+          "t": "Quảng cáo thử nghiệm",
+          "d": "Meta, TikTok, Google, A/B mỗi tuần"
+        },
+        {
+          "t": "Phễu thu lead",
+          "d": "Lead magnet, Zalo, chăm sóc tự động"
+        }
+      ]
+    },
+    {
+      "name": "NHÂN RỘNG",
+      "range": "Ngày 61-90",
+      "items": [
+        {
+          "t": "Dồn ngân sách vào kênh thắng",
+          "d": "Cắt nhóm quảng cáo lỗ"
+        },
+        {
+          "t": "KOL, KOC & đối tác",
+          "d": "Mở rộng tệp khách mới"
+        },
+        {
+          "t": "Báo cáo CEO & kế hoạch quý",
+          "d": "Một trang, số liệu có nguồn"
+        }
+      ]
+    }
+  ],
+  "kpiCaption": "MỤC TIÊU NGÀY 90",
+  "kpis": [
+    {
+      "v": 40,
+      "pre": "+",
+      "suf": "%",
+      "l": "lead đủ điều kiện"
+    },
+    {
+      "v": 3,
+      "suf": "x",
+      "l": "sản lượng nội dung"
+    },
+    {
+      "v": 25,
+      "pre": "-",
+      "suf": "%",
+      "l": "chi phí mỗi lead"
+    }
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "90",
+  "duration": 13
+}

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi" data-size="1080x1080">
+<head>
+<meta charset="utf-8">
+<title>LATIO – Flywheel</title>
+<style>
+  :root{--bg:#07050d;--bg2:#120a24;--ink:#f4f1ff;--muted:#a49cc0;--a:#8900ff;--b:#64cefb;--card:#130e24;--line:#2a2145}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1080px;overflow:hidden;background:var(--bg)}
+  body{font-family:"Inter",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  #stage{position:relative;width:1080px;height:1080px;background:radial-gradient(700px 700px at 50% 58%,var(--bg2),var(--bg) 72%);overflow:hidden}
+  .grain{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:22px 22px}
+  h1{position:absolute;top:34px;width:100%;text-align:center;font-size:62px;line-height:1.04;font-weight:800;letter-spacing:-2px}
+  h1 .l2{display:block;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+  .sub{position:absolute;top:178px;left:100px;right:100px;text-align:center;font-size:20px;line-height:1.4;color:var(--muted);font-weight:500}
+  .sub b{color:var(--ink)}
+  svg#g{position:absolute;inset:0}
+  .node{position:absolute;width:212px;height:76px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);
+    transform:translate(-50%,-50%);padding:9px 12px;display:flex;gap:10px;align-items:center}
+  .node .n{flex:none;width:34px;height:34px;border-radius:10px;background:#221a3a;color:var(--muted);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .node .t{font-size:17px;font-weight:800;line-height:1.15}
+  .node .d{font-size:13px;color:var(--muted);margin-top:2px;line-height:1.2}
+  #hub{position:absolute;left:420px;top:480px;width:240px;height:240px;border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  #hub .k{font-size:12.5px;font-weight:800;letter-spacing:2px;color:var(--b)}
+  #mult{font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.05;font-variant-numeric:tabular-nums}
+  #loop{font-size:14px;color:var(--muted);font-weight:700}
+  .cta{position:absolute;left:130px;right:130px;top:976px;height:78px;border-radius:39px;
+    background:linear-gradient(90deg,var(--a),#5b3bff 55%,var(--b));display:flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:800;color:#fff;box-shadow:0 14px 50px rgba(137,0,255,.35)}
+  .cta span{color:#07050d;background:#fff;border-radius:12px;padding:1px 14px;margin-left:12px}
+  #fade{position:absolute;inset:0;background:var(--bg);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="grain"></div>
+  <h1 id="title"></h1>
+  <div class="sub" id="sub"></div>
+  <svg id="g" width="1080" height="1080"></svg>
+  <div id="hub"><div class="k" id="hk"></div><div id="mult">x1.0</div><div id="loop"></div></div>
+  <div id="nodes"></div>
+  <div class="cta" id="cta"></div>
+  <div id="fade"></div>
+</div>
+<script>
+const DEFAULT={
+  colors:{a:"#8900ff",b:"#64cefb",bg:"#07050d",bg2:"#120a24"},
+  title1:"Bánh đà tăng trưởng", title2:"Marketing AI của LATIO",
+  sub:'Mỗi vòng quay nhanh hơn vòng trước: <b>khách hài lòng tạo ra nội dung</b> cho vòng sau.',
+  hubLabel:"ĐÀ TĂNG TRƯỞNG", loopLabel:"Vòng",
+  stages:[
+    {t:"Nội dung",d:"AI viết, người duyệt"},
+    {t:"Thu hút",d:"SEO, AI search, quảng cáo"},
+    {t:"Chuyển đổi",d:"Lead, inbox, đặt lịch"},
+    {t:"Hài lòng",d:"Chăm sóc sau bán"},
+    {t:"Review & giới thiệu",d:"Khách nói thay bạn"},
+    {t:"Dữ liệu",d:"Biết điều gì hiệu quả"}
+  ],
+  loops:[4.0,3.0,2.2], mults:[1.0,1.6,2.4,3.5],
+  ctaText:"Bình luận", ctaWord:"FLYWHEEL", duration:12
+};
+const C=Object.assign({},DEFAULT,window.CONFIG||{});C.colors=Object.assign({},DEFAULT.colors,(window.CONFIG||{}).colors||{});
+const rs=document.documentElement.style;for(const k of['a','b','bg','bg2'])rs.setProperty('--'+k,C.colors[k]);
+const $=id=>document.getElementById(id),NS='http://www.w3.org/2000/svg',G=$('g');
+const svg=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||G).appendChild(e);return e};
+function hexA(h,a){const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`}
+$('title').innerHTML=C.title1+'<span class="l2">'+C.title2+'</span>';$('sub').innerHTML=C.sub;$('hk').textContent=C.hubLabel;
+$('cta').innerHTML=C.ctaText+' <span>“'+C.ctaWord+'”</span>';
+
+const CX=540,CY=600,R=280,N=C.stages.length,rad=d=>d*Math.PI/180;
+const angOf=i=>-90+i*360/N;
+const defs=svg('defs',{});const lg=svg('linearGradient',{id:'gr',x1:0,y1:0,x2:1,y2:1},defs);
+lg.innerHTML=`<stop offset="0" stop-color="${C.colors.a}"/><stop offset="1" stop-color="${C.colors.b}"/>`;
+const ring=svg('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'#2a2145','stroke-width':6});
+const trail=svg('circle',{cx:CX,cy:CY,r:R,fill:'none',stroke:'url(#gr)','stroke-width':6,'stroke-linecap':'round',transform:`rotate(-90 ${CX} ${CY})`});
+const CIRC=2*Math.PI*R;
+/* mũi tên trên vòng giữa các nút */
+const arrows=[];for(let i=0;i<N;i++){const a=angOf(i)+180/N,x=CX+R*Math.cos(rad(a)),y=CY+R*Math.sin(rad(a));
+  arrows.push(svg('path',{d:'M-7,-9 L5,0 L-7,9',fill:'none',stroke:'#2a2145','stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',transform:`translate(${x},${y}) rotate(${a+90})`}))}
+/* bánh đà trung tâm: nan quay */
+const wheel=svg('g',{});
+svg('circle',{cx:0,cy:0,r:150,fill:'none',stroke:'#2a2145','stroke-width':2},wheel);
+const spokes=[];for(let k=0;k<24;k++){const a=k*15;spokes.push(svg('line',{x1:128*Math.cos(rad(a)),y1:128*Math.sin(rad(a)),x2:150*Math.cos(rad(a)),y2:150*Math.sin(rad(a)),stroke:'#2a2145','stroke-width':4,'stroke-linecap':'round'},wheel))}
+const hubBg=svg('circle',{cx:CX,cy:CY,r:118,fill:'#0f0a1e',stroke:'#3a2a66','stroke-width':2});
+const comet=svg('circle',{r:11,fill:'#fff'});
+const nodes=C.stages.map((s,i)=>{const a=angOf(i),x=CX+R*Math.cos(rad(a)),y=CY+R*Math.sin(rad(a));
+  const el=document.createElement('div');el.className='node';el.style.left=x+'px';el.style.top=y+'px';
+  el.innerHTML=`<div class="n">${i+1}</div><div><div class="t">${s.t}</div><div class="d">${s.d}</div></div>`;$('nodes').appendChild(el);
+  return{el,n:el.querySelector('.n')}});
+
+/* timeline: các vòng nhanh dần */
+const T=C.duration,S0=0.6,L=C.loops;const starts=[S0];L.forEach((d,i)=>starts.push(starts[i]+d));const SPIN_END=starts[L.length];
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=clamp(v);return v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2},lerp=(a,b,v)=>a+(b-a)*v;
+function progress(t){/* số vòng đã quay (thực) */
+  if(t<S0)return 0;for(let i=0;i<L.length;i++){if(t<starts[i+1])return i+(t-starts[i])/L[i]}return L.length}
+const passT=[];/* thời điểm sao chổi đi qua nút i ở vòng l */
+for(let l=0;l<L.length;l++)for(let i=0;i<N;i++)passT.push({t:starts[l]+L[l]*i/N,i,l});
+window.TEMPLATE_DURATION=T;
+window.getCues=()=>{const c=[];
+  passT.forEach(p=>{const a=angOf(p.i),pan=Math.cos(rad(a))*.7;
+    c.push({t:p.t,type:'pluck',pitch:clamp(p.i/N*0.6+p.l*0.2),pan},{t:p.t,type:'tick',pitch:.4+p.l*.2,pan})});
+  starts.slice(1,-1).forEach(t=>c.push({t,type:'whoosh'}));
+  c.push({t:SPIN_END,type:'chime'},{t:SPIN_END+0.9,type:'ding'});return c};
+window.renderAt=function(t){
+  const pr=progress(t),lap=Math.min(L.length-1,Math.floor(pr)),frac=pr-Math.floor(pr),done=t>=SPIN_END;
+  const ang=angOf(0)+(done?0:frac)*360;
+  comet.setAttribute('cx',CX+R*Math.cos(rad(ang)));comet.setAttribute('cy',CY+R*Math.sin(rad(ang)));
+  comet.style.opacity=t<S0-0.2?0:1;comet.style.filter=`drop-shadow(0 0 ${12+lap*6}px ${C.colors.b})`;
+  /* vệt sáng theo vòng hiện tại; sau khi xong thì sáng trọn */
+  const arc=done?1:(pr>=1?1:frac);
+  trail.setAttribute('stroke-dasharray',`${CIRC*arc} ${CIRC}`);
+  trail.setAttribute('stroke-width',6+Math.min(pr,L.length)*2);
+  trail.style.opacity=pr>=1&&!done?0.55+0.45*frac:1;
+  ring.setAttribute('stroke',pr>=1?hexA(C.colors.a,.35):'#2a2145');
+  /* bánh đà quay: góc = tích phân vận tốc, vận tốc tăng theo vòng */
+  const rot=pr*360*1.5+(done?(t-SPIN_END)*400:0);
+  wheel.setAttribute('transform',`translate(${CX},${CY}) rotate(${rot})`);
+  spokes.forEach((s,k)=>s.setAttribute('stroke',k%2?hexA(C.colors.b,.25+.2*Math.min(pr,3)):hexA(C.colors.a,.3+.2*Math.min(pr,3))));
+  hubBg.setAttribute('stroke',pr>0?C.colors.a:'#3a2a66');
+  hubBg.style.filter=`drop-shadow(0 0 ${10+Math.min(pr,3)*14}px ${hexA(C.colors.a,.6)})`;
+  /* hệ số đà: nội suy giữa các mốc */
+  const M=C.mults,mi=Math.min(Math.floor(pr),M.length-2),mv=lerp(M[mi],M[mi+1],ease(pr-mi));
+  $('mult').textContent='x'+mv.toFixed(1);
+  $('loop').textContent=C.loopLabel+' '+Math.min(L.length,Math.floor(pr)+1)+'/'+L.length;
+  $('hub').style.transform=`scale(${done?1+0.04*Math.sin((t-SPIN_END)*6):1})`;
+  nodes.forEach((n,i)=>{let last=-1;passT.forEach(p=>{if(p.i===i&&t>=p.t)last=Math.max(last,p.t)});
+    const on=last>=0,g=on?Math.exp(-(t-last)*3):0;
+    n.el.style.borderColor=on?hexA(C.colors.b,.45+.55*g):'#2a2145';
+    n.el.style.background=on?`linear-gradient(${hexA(C.colors.a,.08+.25*g)},${hexA(C.colors.a,.08+.25*g)}),#130e24`:'#130e24';
+    n.el.style.boxShadow=on?`0 0 ${8+30*g}px ${hexA(C.colors.a,.5)}`:'none';
+    n.el.style.transform=`translate(-50%,-50%) scale(${1+0.06*g})`;
+    n.n.style.background=on?`linear-gradient(135deg,${C.colors.a},${C.colors.b})`:'#221a3a';n.n.style.color=on?'#fff':'#a49cc0'});
+  arrows.forEach((a,i)=>a.setAttribute('stroke',pr*N>=i+0.5?C.colors.b:'#2a2145'));
+  $('cta').style.transform=`scale(${done?1+0.03*Math.sin((t-SPIN_END)*7):1})`;
+  $('fade').style.opacity=t>T-0.6?ease((t-(T-0.6))/0.6)*0.85:(t<0.3?(1-t/0.3)*0.85:0);
+};
+renderAt(0);
+if(location.hash==='#play'){const s0=performance.now();(function f(){renderAt(((performance.now()-s0)/1000)%T);requestAnimationFrame(f)})()}
+</script>
+</body>
+</html>

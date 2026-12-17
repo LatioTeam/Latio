@@ -1,0 +1,53 @@
+{
+  "colors": {
+    "a": "#8900ff",
+    "b": "#64cefb",
+    "bg": "#07050d",
+    "bg2": "#120a24"
+  },
+  "title1": "Bánh đà tăng trưởng",
+  "title2": "Marketing AI của LATIO",
+  "sub": "Mỗi vòng quay nhanh hơn vòng trước: <b>khách hài lòng tạo ra nội dung</b> cho vòng sau.",
+  "hubLabel": "ĐÀ TĂNG TRƯỞNG",
+  "loopLabel": "Vòng",
+  "stages": [
+    {
+      "t": "Nội dung",
+      "d": "AI viết, người duyệt"
+    },
+    {
+      "t": "Thu hút",
+      "d": "SEO, AI search, quảng cáo"
+    },
+    {
+      "t": "Chuyển đổi",
+      "d": "Lead, inbox, đặt lịch"
+    },
+    {
+      "t": "Hài lòng",
+      "d": "Chăm sóc sau bán"
+    },
+    {
+      "t": "Review & giới thiệu",
+      "d": "Khách nói thay bạn"
+    },
+    {
+      "t": "Dữ liệu",
+      "d": "Biết điều gì hiệu quả"
+    }
+  ],
+  "loops": [
+    4,
+    3,
+    2.2
+  ],
+  "mults": [
+    1,
+    1.6,
+    2.4,
+    3.5
+  ],
+  "ctaText": "Bình luận",
+  "ctaWord": "FLYWHEEL",
+  "duration": 12
+}

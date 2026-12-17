@@ -18,9 +18,9 @@ Mọi thứ nằm trong `video-templates/` của repo này:
 | Một "đội/phòng ban" gồm N vai trò x M kỹ năng, các đầu ra, bước duyệt | Dial: đồng hồ đếm kỹ năng ở giữa, thẻ sáng dần, con trỏ bấm Duyệt | `dial-infographic` | 1080x1350, 12 giây | Có sẵn |
 | Playbook/framework gồm 3-6 giai đoạn, mỗi giai đoạn 4 việc | Fan Playbook: rẻ quạt giai đoạn, hàng thẻ quy trình sáng theo từng giai đoạn | `fan-playbook` | 1080x1350, 14 giây | Có sẵn |
 | So sánh 2 hành trình/2 cách làm (cũ - mới, Google - AI, trước - sau) | So sánh 2 phễu: sơ đồ luồng 2 làn, hạt sáng chạy dọc đường nối | `funnel-compare` | 1080x608, 8 giây | Có sẵn |
-| Lộ trình theo mốc (30-60-90 ngày, roadmap quý) | Roadmap: đường ray ngang, mốc bật lần lượt | `roadmap-track` | 1080x1350 | Chưa dựng |
+| Lộ trình theo mốc (30-60-90 ngày, roadmap quý): các giai đoạn, mỗi giai đoạn 2-4 cột mốc, kèm mục tiêu cuối kỳ | Roadmap: trục dọc có bộ đếm ngày chạy xuống, cột mốc trượt vào hai bên, mục tiêu đếm lên | `roadmap-track` | 1080x1350, 13 giây | Có sẵn |
 | Ma trận ưu tiên/định vị 2x2 | Matrix: 4 ô, các chấm bay vào đúng ô | `matrix-2x2` | 1080x1080 | Chưa dựng |
-| Vòng lặp tăng trưởng/flywheel | Flywheel: vòng tròn quay, mỗi khâu sáng khi đi qua | `flywheel` | 1080x1080 | Chưa dựng |
+| Vòng lặp tăng trưởng/flywheel: 4-8 khâu nối vòng | Flywheel: sao chổi chạy quanh vòng, mỗi vòng nhanh hơn, hệ số "đà" ở giữa tăng dần | `flywheel` | 1080x1080, 12 giây | Có sẵn |
 | Bộ công cụ theo tầng (tech stack, kiến trúc agent) | Stack: các tầng xếp chồng, dữ liệu chảy lên | `stack-layers` | 1080x1350 | Chưa dựng |
 | Bộ prompt/checklist nhiều mục | Grid: lưới thẻ lật/tick lần lượt, bộ đếm | `checklist-grid` | 1080x1350 | Chưa dựng |
 | Số liệu kết quả, case study | Stat counters: các số đếm lên, biểu đồ mọc | `stat-counters` | 1080x1350 | Chưa dựng |
@@ -35,9 +35,12 @@ Nếu không chắc, hỏi người dùng một câu, kèm 2 dạng gợi ý.
    - Dial: mỗi vai trò tối đa ~32 ký tự.
    - Fan: tiêu đề thẻ ~24 ký tự, mô tả ~40 ký tự.
    - Funnel: câu hỏi ~38 ký tự.
+   - Roadmap: tiêu đề cột mốc ~30 ký tự, mô tả ~40 ký tự, một dòng.
+   - Flywheel: tên khâu ~18 ký tự, mô tả ~26 ký tự.
+4. Mục tiêu và hệ số trong Roadmap, Flywheel là số minh họa. Gọi là "mục tiêu", không gọi là "kết quả".
 3. Không đặt số liệu như thể là kết quả thật nếu người dùng không đưa. Ghi rõ là số minh họa và nhắc người dùng duyệt.
-4. Màu mặc định là màu LATIO (`#8900ff`, `#64cefb` trên nền `#07050d`). Làm cho ngành/khách khác thì đổi `colors`.
-5. Từ khóa CTA ngắn, viết hoa (ví dụ "SPA", "SEO"). Không dùng logo hay thương hiệu của bên khác.
+5. Màu mặc định là màu LATIO (`#8900ff`, `#64cefb` trên nền `#07050d`). Làm cho ngành/khách khác thì đổi `colors`.
+6. Từ khóa CTA ngắn, viết hoa (ví dụ "SPA", "SEO"). Không dùng logo hay thương hiệu của bên khác.
 
 ## Bước 3: xem trước rồi xuất
 
